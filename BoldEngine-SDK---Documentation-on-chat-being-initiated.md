@@ -1,3 +1,14 @@
+#### Our docs are under:
+
+> Android
+
+https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_android_introduction.html
+
+> iOS
+
+https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration.html
+
+
 # Start chat with bold agent
 
 1. Create the bold session
