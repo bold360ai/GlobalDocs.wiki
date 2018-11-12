@@ -3,7 +3,7 @@
 1. Create the bold session
 
 > Android
-Chat session creation:
+Chat session creation:   
 Chat object (session) will be provided on the onChatCreated event.
 ```
 Account.createChat(...)
