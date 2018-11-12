@@ -2,7 +2,8 @@
 
 1. Create the bold session
 
-> Android .  
+> Android  
+  
 Chat session creation:   
 Chat object (session) will be provided on the onChatCreated event.
 ```
