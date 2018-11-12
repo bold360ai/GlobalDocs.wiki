@@ -14,9 +14,9 @@
 
 ```
 
-> Note:
 
-The chat creation may success or fail and you will get 
+#### Note: The chat creation may success or fail and you will get 
+
 
 > Android
 
