@@ -13,7 +13,12 @@ Chat object (session) will be provided on the CreateChatListener.onChatCreated e
 > iOS
 
 ```
-
+    _createChatCancelable = [_account createChatSessionWithDelegate:self
+                                                           language:@"en-US"
+                                                          visitorId:visitorId
+                                                     // Make sure to set relevant bool
+                                                        skipPreChat:NO
+                                                     externalParams:self.extraParams];
 ```
 
 
@@ -30,16 +35,18 @@ CreateChatListener.onChatUnavailable
 
 > iOS
 
+Implement following delegate:
+ 
 ```
+BCCreateChatSessionDelegate
 ```
 
-respectively.
-
-2. Once chat session was created successfully we need to activate `startChat`.
-
-Chat start may success or fail and you will get
+2. Once chat session was created successfully we need to
 
 > Android
+
+activate `startChat`,
+Chat start may success or fail and you will get.
 
 ```
 ChatStartListener.onChatStarted
@@ -49,10 +56,17 @@ ChatStartListener.onChatUnavailable
 
 > iOS
 
+First make sure session created, when created you should:
+
 ```
+[self.chatSession.chat addChatStateDelegate:self];
 ```
 
-respectively.
+Then implement following delegate:
+
+```
+BCChatStateDelegate
+```
 
 3. At this point we can display a message to the user, notifying his call is in waiting state.
 
@@ -71,5 +85,11 @@ you need to listen to `ChatListener.onChatUpdated` event.
 Once the `Chat.answered` property is no longer `null`, it means that the agent accepted the user chat.
 
 > iOS
+
+Under `BCChatStateDelegate` you have a method:
+
+```
+- (void)bcChatDidAccept:(id<BCChat>)chat
+```
 
 5. At this point the user can start the actual chat with the agent.
