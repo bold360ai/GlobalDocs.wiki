@@ -5,8 +5,9 @@
 > Android
 
 ```
-
+Account.createChat(...)
 ```
+Chat object (session) will be provided on the chatCreated event.
 
 > iOS
 
@@ -22,7 +23,7 @@
 
 ```
 CreateChatListener.onChatCreated
-CreateChatListener .onChatCreateFailed
+CreateChatListener.onChatCreateFailed
 CreateChatListener.onChatUnavailable
 ```
 
