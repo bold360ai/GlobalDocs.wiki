@@ -3,11 +3,11 @@
 1. Create the bold session
 
 > Android
-
+Chat session creation:
 ```
 Account.createChat(...)
 ```
-Chat object (session) will be provided on the chatCreated event.
+Chat object (session) will be provided on the onChatCreated event.
 
 > iOS
 
