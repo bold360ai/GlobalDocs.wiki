@@ -5,10 +5,10 @@
 > Android  
   
 Chat session creation:   
-Chat object (session) will be provided on the onChatCreated event.
 ```
 Account.createChat(...)
 ```
+Chat object (session) will be provided on the CreateChatListener.onChatCreated event.   
 
 > iOS
 
