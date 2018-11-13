@@ -8,7 +8,7 @@ Chat session creation:
 ```
 Account.createChat(...)
 ```
-Chat object (session) will be provided on the CreateChatListener.onChatCreated event.   
+> Chat object (session) will be provided on the `CreateChatListener.onChatCreated` event.   
 
 > iOS
 
@@ -20,6 +20,7 @@ Chat object (session) will be provided on the CreateChatListener.onChatCreated e
                                                         skipPreChat:NO
                                                      externalParams:self.extraParams];
 ```
+> Chat object will be provided on `(void)bcAccount:(BCAccount *)account didCreateChat` under `BCCreateChatSessionDelegate`
 
 
 #### Note: The chat creation may success or fail and you will get 
