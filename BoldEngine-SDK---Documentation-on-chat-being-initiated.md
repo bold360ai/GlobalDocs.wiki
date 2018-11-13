@@ -94,7 +94,7 @@ Under `BCChatStateDelegate` you have a method:
 
 5. At this point the user can start the actual chat with the agent.
 
-#### For mote documentation checkout our docs portal:
+#### For more documentation checkout our docs portal:
 
 > Android
 
