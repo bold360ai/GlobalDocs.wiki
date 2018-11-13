@@ -1,14 +1,3 @@
-#### Our docs are under:
-
-> Android
-
-https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_android_introduction.html
-
-> iOS
-
-https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration.html
-
-
 # Start chat with bold agent
 
 1. Create the bold session
@@ -104,3 +93,13 @@ Under `BCChatStateDelegate` you have a method:
 ```
 
 5. At this point the user can start the actual chat with the agent.
+
+#### For mote documentation checkout our docs portal:
+
+> Android
+
+https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_android_introduction.html
+
+> iOS
+
+https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration.html
