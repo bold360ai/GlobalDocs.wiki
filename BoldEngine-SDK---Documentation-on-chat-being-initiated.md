@@ -2,7 +2,7 @@
 
 1. Create the bold session
 
-> Android  
+> **Android**  
   
 Chat session creation:   
 ```
@@ -10,7 +10,7 @@ Account.createChat(...)
 ```
 > Chat object (session) will be provided on the `CreateChatListener.onChatCreated` event.   
 
-> iOS
+> **iOS**
 
 ```
     _createChatCancelable = [_account createChatSessionWithDelegate:self
