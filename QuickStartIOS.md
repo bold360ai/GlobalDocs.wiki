@@ -22,7 +22,7 @@ Go to the desired file (e.g., `ViewController.swift`) and add the line below:
 >swift
 
 ```swift
-import NanorepUI
+import Bold360AI
 ```
 
 >objc
