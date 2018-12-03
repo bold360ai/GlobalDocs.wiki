@@ -7,7 +7,7 @@
 * With the release of iOS 9 and Xcode 7, a new feature called [App Transport Security (ATS)](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW35) was introduced.
 * [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).
 
-#### Setup
+## Setup
 
 >Note: Using CocoaPods on an existing Xcode project will modify the project file, so you may want to make a backup before doing this.
 1. Create a file named `Podfile` in the root directory of your project
