@@ -7,13 +7,13 @@ In this section, you'll learn how to build a basic conversation application usin
 ### Set Up a Project in Xcode  
 
 1. Open Xcode and click **start new Xcode Project**:
-        ![](images/conversation/newProj.png)
+        ![](images/iOS/conversation/newProj.png)
 
 2. Next, select **Single View Application** and click **Next**:
-        ![](images/conversation/singleView.png)
+        ![](images/iOS/conversation/singleView.png)
 
 3. In the dialog screen displayed, enter the relevant details:
-        ![](images/conversation/projDetails.png)
+        ![](images/iOS/conversation/projDetails.png)
 
 ### Import the Native SDK
 
