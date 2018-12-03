@@ -7,7 +7,7 @@
 
 ## **2. Installation dependencies**
 
-   In the build.gradle file, add this line to the dependencies:
+   In the `build.gradle` file, add this line to the dependencies:
 
 ```java
    compile 'xxx'
