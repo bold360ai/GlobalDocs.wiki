@@ -1,10 +1,10 @@
 ### iOS
 
-[Introduction](IntroductioniOS)
+[Introduction](Introduction)
 
-[Getting Started](GettingStartedIOS)
+[Getting Started](GettingStarted)
 
-[Quick Start](QuickStartIOS)
+[Quick Start](QuickStart)
 
 [Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
@@ -12,10 +12,14 @@
 
 ### Android
 
-[Introduction](IntroductionAndroid)
+[Overview](Overview)
 
-[Getting Started](GettingStartedAndroid)
+[System Requirements](System Requirements)
 
-[Quick Start](QuickStartAndroid)
+[Setup](Setup)
+
+[Installation dependencies](Installation dependencies)
+
+[Create chat](Create chat)
 
 [Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
