@@ -14,8 +14,6 @@
 
 [Introduction](IntroductionAndroid)
 
-[Overview](Overview)
-
 [Getting Started](GettingStartedAndroid)
 
 [Quick Start](QuickStartAndroid)
