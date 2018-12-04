@@ -14,6 +14,4 @@
 
 [Overview](Overview)
 
-[Setup](Setup)
-
 [Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
