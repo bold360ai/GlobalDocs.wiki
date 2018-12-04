@@ -21,7 +21,7 @@
 In the build.gradle file, add this line to the dependencies:
 
 ```java
-   compile 'xxx'
+   compile 'com.nanorep.devconversation:ui:rc1-2.2'
 ```  
 
 In the strings.xml file, fill in the required values for account_name, knowledge_base, api_key, and server
