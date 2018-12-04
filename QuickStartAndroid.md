@@ -33,7 +33,7 @@ see the example below
 
 **c) Add the chat fragment to the activity.**
 
-In order to receive and add the chat fragment, we need to implement the ChatLoadedListener interface and pass its implementation to the build() method.
+In order to receive and add the chat fragment, we need to implement the ChatLoadedListener interface. We pass the implementation to the build() method.
 
 ```java
 new ChatController.Builder(Context).build(botAccount, new ChatLoadedListener() {
