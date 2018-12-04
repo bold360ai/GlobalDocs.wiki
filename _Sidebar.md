@@ -1,10 +1,10 @@
 ### iOS
 
-[Introduction](Introduction)
+[Introduction](IntroductioniOS)
 
-[Getting Started](GettingStarted)
+[Getting Started](GettingStartedIOS)
 
-[Quick Start](QuickStart)
+[Quick Start](QuickStartIOS)
 
 [Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
