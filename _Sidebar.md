@@ -6,7 +6,7 @@
 
 [Quick Start](QuickStartIOS)
 
-[Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
+[Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
 [Release Notes]()
 
@@ -19,5 +19,7 @@
 [Getting Started](GettingStartedAndroid)
 
 [Quick Start](QuickStartAndroid)
+
+[Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
 [Release Notes]()
