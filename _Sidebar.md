@@ -12,6 +12,8 @@
 
 ### Android
 
+[Introduction](IntroductionAndroid)
+
 [Overview](Overview)
 
 [Getting Started](GettingStartedAndroid)
