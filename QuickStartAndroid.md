@@ -1,8 +1,8 @@
-# Starting Chat
+# How to use the Android SDK
 
 ### Starting Chat  
 
-**a) Create BotAccount object and add the chat fragment to the activity.**
+**a) Create BotAccount object that provides the data of the target bot.**
 
 ```java
 BotAccount botAccount = new BotAccount(api_key, account_name,
@@ -25,7 +25,7 @@ BotAccount botAccount = new BotAccount(api_key, account_name,
 
 **b) Create ChatController object.**
 
- chatController object is used for interacting between the application and the chat SDK.
+ChatController handles the chat creation and is used for interacting with the chat SDK.
 
 see the example below
 
