@@ -1,4 +1,4 @@
-> This article will help you get started with the development of Bold360AI SDK for Android.
+## Getting Started
 
 ## System Requirements  
 
