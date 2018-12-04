@@ -1,10 +1,6 @@
-# Quick Start
+# Starting Chat
 
-In this section, you'll learn how to build a basic conversation application using the bold360ai SDK for Android.
-
-## Create a Project  
-
-### Starting chat with bot  
+### Starting Chat  
 
 **a) Create BotAccount object and add the chat fragment to the activity.**
 
