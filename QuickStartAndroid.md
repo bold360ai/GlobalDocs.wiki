@@ -25,7 +25,7 @@ BotAccount botAccount = new BotAccount(api_key, account_name,
 
 **b) Create ChatController object.**
 
-ChatController handles the chat creation and is used for interacting with the chat SDK.
+ChatController handles the creation of the chat and is used for interactions with the chat SDK.
 
 see the example below
 
