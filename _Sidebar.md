@@ -8,7 +8,7 @@
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
-[Release Notes]()
+[Release Notes](ReleaseNotesIOS)
 
 ---
 
@@ -22,4 +22,4 @@
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
-[Release Notes]()
+[Release Notes](ReleaseNotesAndroid)
