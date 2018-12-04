@@ -8,6 +8,8 @@
 
 [Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
+[Release Notes]()
+
 ---
 
 ### Android
@@ -18,4 +20,4 @@
 
 [Quick Start](QuickStartAndroid)
 
-[Basic Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
+[Release Notes]()
