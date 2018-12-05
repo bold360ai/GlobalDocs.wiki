@@ -7,3 +7,5 @@ This release contains the following Bold360 iOS SDK Features:
 * Request and submit answers to pre-chat
 * Identify customers
 * Send and receive chat messages
+* Bot Support
+* Feedback & Escalation 
