@@ -8,3 +8,5 @@ This release contains the following Bold360 Android SDK Features:
 * Identify customers
 * Send and receive chat messages
 * Localization
+* Bot Support
+* Feedback & Escalation 
