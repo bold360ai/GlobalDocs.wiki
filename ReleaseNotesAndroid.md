@@ -1,4 +1,4 @@
-Version 3.0.0
+### Version 3.0.0
 
 Release date: December 5, 2018
 
