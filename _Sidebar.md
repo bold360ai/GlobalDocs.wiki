@@ -6,8 +6,8 @@
 
 [Quick Start](QuickStartIOS)
 
-<details open>
-<summary>[Advanced Topics](AdvancedTopics)</summary>
+<details>
+<summary>Advanced Topics</summary>
 <br>
 [Chat View Configuration](ChatViewConfiguration)
 <details>
