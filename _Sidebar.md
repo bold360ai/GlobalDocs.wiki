@@ -11,7 +11,7 @@
 <ul>
 <li>
 <a href="http://www.ironspider.ca/format_text/fontstyles.htm">
-Useful Source</a>
+Chat View Configuration</a>
 </li>
 <ul>
 </details>
