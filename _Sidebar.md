@@ -9,11 +9,8 @@
 <details>
 <summary>Heading</summary>
 <ul>
-<li>Advanced Topics</li>
+<li>[Advanced Topics](hhtp://www.gmail.com)</li>
 <ul>
-<li>[x](y)</li>
-</ul>
-</ul>
 </details>
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
