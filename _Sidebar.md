@@ -14,7 +14,6 @@
 Useful Source</a>
 </li>
 <ul>
-<br>
 </details>
 <br>
 
