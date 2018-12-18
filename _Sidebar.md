@@ -10,7 +10,7 @@
 <summary>Advanced Topics</summary>
 <ul>
 <li>
-<a href="http://www.ironspider.ca/format_text/fontstyles.htm">
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationIOS">
 Chat View Configuration</a>
 </li>
 <ul>
