@@ -14,7 +14,7 @@
 Useful Source</a>
 </li>
 <ul>
-</br>
+<br>
 </details>
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
