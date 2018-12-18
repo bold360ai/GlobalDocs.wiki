@@ -6,7 +6,15 @@
 
 [Quick Start](QuickStartIOS)
 
-[Advanced Topics](AdvancedTopicsIOS)
+<details>
+<summary>Heading</summary>
+<ul>
+<li>Advanced Topics</li>
+<ul>
+<li>[x](y)</li>
+</ul>
+</ul>
+</details>
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
