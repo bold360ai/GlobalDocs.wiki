@@ -7,9 +7,12 @@
 [Quick Start](QuickStartIOS)
 
 <details>
-<summary>Heading</summary>
+<summary>Advanced Topics</summary>
 <ul>
-<li>[Advanced Topics](hhtp://www.gmail.com)</li>
+<li>
+<a href="http://www.ironspider.ca/format_text/fontstyles.htm">
+Useful Source</a>
+</li>
 <ul>
 </details>
 
