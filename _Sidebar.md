@@ -6,11 +6,7 @@
 
 [Quick Start](QuickStartIOS)
 
-<details>
-<summary>Advanced Topics</summary>
-<br>
-[Chat View Configuration](ChatViewConfiguration)
-<details>
+[Advanced Topics](AdvancedTopicsIOS)
 
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
