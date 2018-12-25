@@ -13,6 +13,10 @@
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationIOS">
 Chat View Configuration</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleIOS">
+Chat Lifecycle</a>
+</li>
 <ul>
 </details>
 <br>
