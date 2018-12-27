@@ -1,6 +1,6 @@
 > This article will help you to manage the lifecycle of chat controller.
 
-## LifeCycle Events
+## Lifecycle Events
 
 To get lifecycle events firstly register to `ChatControllerDelegate` then implement `didUpdate` method.
 
@@ -24,7 +24,7 @@ func didUpdate(_ state: ChatState, with agentType: AgentType) {
 
 TBD
 
-## LifeCycle Methods
+## Lifecycle Methods
 
 ### End Chat
 
