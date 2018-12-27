@@ -1,0 +1,63 @@
+> This article will help you to manage the lifecycle of chat controller.
+
+## LifeCycle Events
+
+To get lifecycle events firstly register to `ChatControllerDelegate` then implement `didUpdate` method.
+
+>ChatState: Lifecycle events are declared under `ChatControllerDelegate` as `ChatState`.
+
+>AgentType: To get `AgentType` options open `AgentType.h` file.
+
+```swift
+func didUpdate(_ state: ChatState, with agentType: AgentType) {
+        if (agentType == AgentType.Live) {
+            if (ChatState.started == state) {
+                // add the 'end chat' button.
+            } else if (ChatState.ChatEnded == state) {
+                // remove the `end chat` button.
+        }
+    }
+}
+```
+
+>objc
+
+TBD
+
+## LifeCycle Methods
+
+### End Chat
+
+To end the current chat you can call the `endChat` method under `ChatController`.
+
+>Note: `endChat` will end current chat only, means, if you started with bot and then moved to live agent when calling `endChat` only the chat with live agent will be ended.
+
+>swift
+
+```swift
+self.chatController.endChat()
+```
+
+>objc
+
+TBD
+
+### Terminate Chat
+
+To terminate the chat you can call the `terminate` method under `ChatController`.
+
+>Note: `terminate` will terminate whole chat controller.
+
+>swift
+
+```swift
+self.chatController.terminate()
+```
+
+>objc
+
+TBD
+
+### Code Sample
+
+[bold360ai samples](https://github.com/bold360ai/bold360ai-mobile-samples)
