@@ -2,7 +2,7 @@
 
 ## Lifecycle Events
 
-To get lifecycle events firstly implement the interfacce `ChatEventListener`
+To get lifecycle events implement the interface `ChatEventListener`
 
 ```java
 
