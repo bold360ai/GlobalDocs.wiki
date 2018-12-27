@@ -35,6 +35,21 @@ Chat Lifecycle</a>
 
 [Quick Start](QuickStartAndroid)
 
+<details>
+<summary>Advanced Topics</summary>
+<ul>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationAndroid">
+Chat View Configuration</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
+Chat Lifecycle</a>
+</li>
+<ul>
+</details>
+<br>
+
 [Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
 
 [Release Notes](ReleaseNotesAndroid)
