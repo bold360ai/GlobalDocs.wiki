@@ -35,7 +35,7 @@ In order to terminate the chat you can call the `destruct` method under `ChatCon
 chatController.destruct()
 ```
 
-To terminate the chat with a condition function, call the `destructIf` method and enter anonymous `Function0` in it
+To terminate the chat with a condition function, call the `destructIf` method and enter anonymous `Function0` inside.
 
 ### Implementation example
 
