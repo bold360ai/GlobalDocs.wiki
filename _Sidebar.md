@@ -39,10 +39,6 @@ Chat Lifecycle</a>
 <summary>Advanced Topics</summary>
 <ul>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationAndroid">
-Chat View Configuration</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
 Chat Lifecycle</a>
 </li>
