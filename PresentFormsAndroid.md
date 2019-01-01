@@ -21,6 +21,7 @@ fun presentForm(formData: FormData, formListener: FormListener)
 ```java
 formListener.onComplete(formData.form)
 ```
+##### NOTE: If `formData.form` is null the presented forms would be the BoldAI SDK's defaults
 
 `formData.form` - an object that contains the formFields data, this object should be updated according to the the user's input
 
