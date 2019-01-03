@@ -10,6 +10,7 @@ interface FormProvider {
     fun presentForm(formData: FormData, callback: FormListener)
 }
 
+//passing FormProvider
 new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
 ```
 
