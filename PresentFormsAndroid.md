@@ -2,28 +2,31 @@
 
 ## Form Events
 
-To controll the form presentation firstly implement the interface `FormProvider`.
-##### NOTE: If `FormProvider` won't be implemented, the presented forms would be the BoldAI SDK's defaults
+The Sdk provieds some of the Forms implementations. In order to change provided implemenations, or add 
+implementations were not available, an implementation of `FormProvider` interface should be passed on `ChatController` build.
 
-```java
-fun presentForm(formData: FormData, formListener: FormListener)
+```kotlin
+interface FormProvider {
+    fun presentForm(formData: FormData, callback: FormListener)
+}
+
+new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
 ```
 
-`FormData` - contains all the data needed to present the form:
+- `FormData` - contains all the data needed to present the form:
 
-* `fields`: A list of `FormField` objects
-* `FormField`: An object that includes data used to create a form field
-* `strings`: The brandings map
-* `Form`: Includes the form data recieved from the server
-* `Context`: The context of the app
+    * `fields`: A list of `FormField` objects
+    * `FormField`: An object that includes data used to create a form field
+    * `strings`: The brandings map
+    * `Form`: Includes the form data recieved from the server
+    * `Context`: The context of the app
 
-`FormListener` - The form completion - to be called when the form is submitted.
-```java
-formListener.onComplete(formData.form)
-```
-##### NOTE: If `formData.form` is null the presented forms would be the BoldAI SDK's defaults
-
-`formData.form` - an object that contains the formFields data, this object should be updated according to the the user's input
+- `FormListener` - The form completion block - to be called when the form is submitted.
+    The submitted form will contain the user inputs.
+    ```kotlin
+    formListener.onComplete(formData.form)
+    ```
+##### NOTE: Call completion callback with null to get the SDKs form implementation.
 
 
 ## Implementation example
