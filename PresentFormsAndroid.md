@@ -14,12 +14,7 @@ interface FormProvider {
 new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
 ```
 
-* `FormData` - contains all the data needed to present the form:
-* `fields`: A list of `FormField` objects
-* `FormField`: An object that includes data used to create a form field
-* `strings`: The brandings map
-* `Form`: Includes the form data recieved from the server
-* `Context`: The context of the app
+* `FormData` - contains all the data needed to present the form: fields, branding, string etc...
 
 * `FormListener` - The form completion block
     *  To be called when the form is submitted:
