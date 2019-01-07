@@ -2,7 +2,7 @@
 
 ## Form Events
 
-The Sdk provieds some of the Forms implementations. In order to change provided implemenations, or add 
+The SDK provides some of the Forms implementations. In order to change provided implemenations, or add 
 implementations were not available, an implementation of `FormProvider` interface should be passed on `ChatController` build.
 
 ```kotlin
