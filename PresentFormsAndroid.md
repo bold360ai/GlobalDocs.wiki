@@ -27,13 +27,13 @@ new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(
     ```kotlin
     formListener.onComplete(formData.form)
     ```
-    ####### formData.form - The submitted form, will contain the user inputs.
+    ###### formData.form - The submitted form, will contain the user inputs.
 
     *  To be called at the form cancelation
     ```kotlin
     formListener.onCancel(formType)
     ```
-    ####### formType is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
+    ###### formType is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
 ##### NOTE: Call completion callback with null to get the SDKs form implementation.
 
 
