@@ -35,7 +35,6 @@ new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(
     ##### `formType` is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
 ##### NOTE: Call completion callback with null to get the SDKs form implementation.
 
-
 ## Implementation example
 
 ### Form Implementation
@@ -99,6 +98,7 @@ class PreChatFormDummy: Fragment(), FormPresenter {
 ```
 
 ### The `FormProvider` interface Implementation
+
 ```java
     @Override
     public void presentForm(@Nullable FormData formData, @Nullable FormListener formListener) {
