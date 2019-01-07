@@ -16,20 +16,22 @@ new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(
 
 * `FormData` - contains all the data needed to present the form: fields, branding, string etc...
 
-* `FormListener` - The form completion block
-    *  To be called when the form is submitted:
-    ```kotlin
-    formListener.onComplete(formData.form)
-    ```
-    ##### `formData.form` Is the submitted form, will contain the user inputs.
+* `FormListener` - The form completion block 
+  
+    - `onComplete` will be called when the form is submitted.    
+      As parameter we pass the form to submit, which should contain the user inputs.
+      ```kotlin
+      formListener.onComplete(formData.form)
+      ```
+      > NOTE: If called with `null` value, indicates there is no implementation for the form, and the    
+    SDK should display its default form, if available.   
 
-    *  To be called at the form cancelation:
-    ```kotlin
-    formListener.onCancel(formType)
-    ```
-    ##### `formType` is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
-##### NOTE: Call completion callback with null to get the SDKs form implementation.
-
+    - `onCancel` will be called if the form submission was canceled.
+      ```kotlin
+      formListener.onCancel(formType)
+      ```
+      ##### `formType` - One of the following constants: PreChatForm / PostChatForm / UnavailabilityForm  
+---
 ## Implementation example
 
 ### Form Implementation
