@@ -14,26 +14,25 @@ interface FormProvider {
 new ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
 ```
 
-- `FormData` - contains all the data needed to present the form:
+* `FormData` - contains all the data needed to present the form:
+* `fields`: A list of `FormField` objects
+* `FormField`: An object that includes data used to create a form field
+* `strings`: The brandings map
+* `Form`: Includes the form data recieved from the server
+* `Context`: The context of the app
 
-    * `fields`: A list of `FormField` objects
-    * `FormField`: An object that includes data used to create a form field
-    * `strings`: The brandings map
-    * `Form`: Includes the form data recieved from the server
-    * `Context`: The context of the app
-
-- `FormListener` - The form completion block
+* `FormListener` - The form completion block
     *  To be called when the form is submitted:
     ```kotlin
     formListener.onComplete(formData.form)
     ```
-    ###### formData.form - The submitted form, will contain the user inputs.
+    #### `formData.form` Is the submitted form, will contain the user inputs.
 
-    *  To be called at the form cancelation
+    *  To be called at the form cancelation:
     ```kotlin
     formListener.onCancel(formType)
     ```
-    ###### formType is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
+    #### `formType` is the string of one of the constants: PreChatForm / PostChatForm / UnavailabilityForm
 ##### NOTE: Call completion callback with null to get the SDKs form implementation.
 
 
@@ -51,7 +50,7 @@ class PreChatFormDummy: Fragment(), FormPresenter {
 
     var listener: WeakReference<FormListener>? = null
     private var formConfiguration: FormConfiguration? = null
-    private var isSubmited: Boolean = false
+    private var isSubmitted = false
     lateinit var formData: FormData
 
     companion object {
@@ -83,17 +82,18 @@ class PreChatFormDummy: Fragment(), FormPresenter {
     }
 
     override fun submit() {
-        isSubmited = true
-        listener?.get()?.onComplete(formData.form)
+        isSubmitted = true
+        listener?.get()?.onComplete(data?.chatForm)
         fragmentManager?.popBackStack()
     }
 
-    override fun onStop() {
-        super.onStop()
+     override fun onStop() {
 
-        if(!isSubmited){
-            listener?.get()?.onComplete(null)
+        if (!isSubmitted) {
+            listener?.get()?.onCancel(data?.formType)
         }
+
+        super.onStop()
     }
 }
 ```
