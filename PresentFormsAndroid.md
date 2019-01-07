@@ -47,20 +47,15 @@ interface FormPresenter {
 
 class PreChatFormDummy: Fragment(), FormPresenter {
 
-    var listener: WeakReference<FormListener>? = null
-    private var formConfiguration: FormConfiguration? = null
+    private var data: FormData? = null
     private var isSubmitted = false
-    lateinit var formData: FormData
+    private var listener: WeakReference<FormListener>? = null
 
     companion object {
-
-        @JvmStatic fun  create(formData: FormData, configuration: FormConfiguration = FormConfiguration.FormDefaults(),
-                formListener: FormListener? = null): Fragment{
-
-            return PreChatFormDummy().apply {
-                formConfiguration = configuration
-                listener = formListener?.weakRef()
-                this.formData = formData
+        @JvmStatic fun create(data: FormData, listener: FormListener) : Fragment {
+            return FormDummy().apply {
+                this.data = data
+                this.listener = listener.weakRef()
             }
         }
     }
@@ -108,7 +103,7 @@ class PreChatFormDummy: Fragment(), FormPresenter {
          if (formData != null) {
             Fragment fragment = null;
             if (formData instanceof PreChatData) {
-                fragment = PreChatFormDummy.create((PreChatData) formData, formListener);
+                fragment = FormDummy.create(formData, callback)
             } else if (formData instanceof PostChatData) {
                 .....
             }
