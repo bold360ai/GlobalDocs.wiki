@@ -1,34 +1,23 @@
 > This article will help you customize initial chat view UI.
 
-## Setup Chat Configuration
-
-Create `ChatConfiguration` instance and set the properties you are interested in.
+### Set Chat View UI Configuration
 
 >Note: For all `ChatConfiguration` properties, open the header file.
 
->swift
-
 ```swift
-let viewConfig = ChatConfiguration();
-viewConfig.backgroundColor = UIColor.red;
-viewConfig.incomingBotConfig.backgroundColor = UIColor.red;
+        /// Example for configurations
+        self.chatController.viewConfiguration.chatViewConfig.backgroundColor = UIColor.lightBlue()
+        self.chatController.viewConfiguration.chatViewConfig.backgroundImage = UIImage(named: "ww_back_light")
+        self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.black
+        self.chatController.viewConfiguration.outgoingConfig.dateStampColor = UIColor.black
+        self.chatController.viewConfiguration.incomingBotConfig.dateStampColor = UIColor.black
+        self.chatController.viewConfiguration.outgoingConfig.avatar = UIImage(named: "icon")
+        self.chatController.viewConfiguration.incomingBotConfig.avatar = UIImage(named: "nrIcon")
+        self.chatController.viewConfiguration.incomingBotConfig.textColor = UIColor.blue
+        self.chatController.viewConfiguration.incomingBotConfig.backgroundColor = UIColor.white
+        self.chatController.viewConfiguration.outgoingConfig.backgroundColor = UIColor.purple
+        self.chatController.viewConfiguration.quickOptionConfig.backgroundColor = UIColor.cyan;
 ```
-
->objc
-
-TBD
-
-## Set Chat Configuration
-
-After `ChatConfiguration` creation assign it to `viewConiguration` under `NRChatController`.
-
-```swift
-self.chatController.viewConiguration = viewConfig;
-```
-
->objc
-
-TBD
 
 ### Code Sample
 
