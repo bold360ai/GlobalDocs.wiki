@@ -51,6 +51,7 @@ extension ViewController {
         self.chatController.delegate = self
     }
 }
+```
 
 ### Setup Bot Chat
 
