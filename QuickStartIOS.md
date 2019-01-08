@@ -25,145 +25,73 @@ Go to the desired file (e.g., `ViewController.swift`) and add the line below:
 import Bold360AI
 ```
 
->objc
-
-```objc
-#import "Bold360AI.h"
-```
-
-### Code the Conversation Application 
-
-You're now ready to code the conversation application.
-
-#### Declare a `NRChatController` Variable
+### Setup Chat Controller
 
 >swift
 
 ```swift
-var chatController: NRChatController?
+    var chatController: ChatController!
+    var chatControllerDelegate: ChatControllerDelegate!
+    var chatHandlerProvider: ChatHandlerProvider!
+    var chatViewController: UIViewController!
 ```
 
->objc
-
-```objc
-TBD
-```
-
-#### Declare a `AccountParams` Variable
+### Setup Live Chat
 
 >swift
 
 ```swift
-var accountParams: AccountParams?
-```
-
->objc
-
-```objc
-TBD
-```
-
-`AccountParams` exposes many properties, for more info click [here](https://github.com/bold360ai/bold360ai_ios_sdk/wiki/Account-Params)
-
-#### Setup Bot Configuration
-
->swift
-
-```swift
-let config: NRBotConfiguration = NRBotConfiguration()
-```
-
->objc
-
-```objc
-TBD
-```
-
-`NRBotConfiguration` exposes many configurations, for more info click [here](https://github.com/bold360ai/bold360ai_ios_sdk/wiki/Bot-Configuration)
-
-#### Setup Account Params
-
->swift
-
-```swift
-func setupAccountParams() -> AccountParams {
-    let params = AccountParams()
-    params.account = _account_
-    params.knowledgeBase = _knowledge_base_
-    params.apiKey = _api_key_
-    params.nanorepContext = _context_
-    params.perform(Selector.init(("setServer:")), with: _server_])
-        
-    return params
+// setup Bold Chat
+extension ViewController {
+    @IBAction func setupBoldChat(_ sender: Any) {
+        // 1. create account & set
+        let account = BCAccount(accessKey: "YOUR_KEY")
+        self.chatController = ChatController(account: account)
+        // 2.  set controller delegate
+        self.chatController.delegate = self
+    }
 }
-```
 
->objc
-
-```objc
-TBD
-```
-
-#### Set a `NRChatController` Instance
+### Setup Bot Chat
 
 >swift
 
 ```swift
-self.chatController = NRChatController(account: self.accountParams)
-```
-
->objc
-
-```objc
-TBD
-```
-
-#### Set `NRBotConfiguration` on `NRChatController`
-
->swift
-
-```swift
-self.chatController.uiConfiguration = self.config
-```
-
->objc
-
-```objc
-TBD
-```
-
-#### Set Delegates
-
->swift
-
-```swift
-self.chatController.delegate = self
-// self.chatController.handOver = self
-// self.chatController.speechReconitionDelegate = self
-```
-
->objc
-
-```objc
-TBD
-```
-
-#### Set `initialize`
-
->swift
-
-```swift
-self.chatController.initialize = { controller, configuration, error in
-    if let vc = controller {
-        self.navigationController?.pushViewController(vc, animated: true)
+// Setup Bot Chat
+extension ViewController {
+    @IBAction func setupBotChat(_ sender: Any) {
+        // 1. create account & set
+        let account = self.createAccount()
+        self.chatController = ChatController(account: account)
+        // 2.  set controller delegate
+        self.chatController.delegate = self
+    }
+    
+    func createAccount() -> AccountParams {
+        let account = AccountParams()
+        account.account = "ACCOUNT"
+        account.knowledgeBase = "KNOWLEDGE_BASE"
+        account.apiKey = "API_KEY"
+        return account;
     }
 }
 ```
 
->objc
+### Add Chat View Controller by Implementing Delegate Methods  
 
-```objc
-TBD
+>swift
+
+```swift
+extension ViewController: ChatControllerDelegate {
+    func didFailLoadChatWithError(_ error: Error!) {
+        print(error.localizedDescription)
+    }
+    
+    func shouldPresentChatViewController(_ viewController: UIViewController!) {
+        // 4. get chat view controller and show
+        self.navigationController?.pushViewController(viewController, animated: true)
+    }
+}
 ```
 
 ### Code Sample
