@@ -4,7 +4,7 @@ Release date: January 8, 2019
 
 This release contains the following Bold360 iOS SDK Features:
 
-* End Chat API.
+* Chat Life Cycle (endChat, terminate).
 * Override Forms (precaht, postchat).
 * Basic Chat UI Configurations.
 * Start Directly with Live Agent (No Bot first).
