@@ -151,9 +151,9 @@ This provider currently contains the `feedbackUIProvider` thats allows the custo
 ### chatElementsUIProvider
 
 Contains:
-`incomingUIProvider` - The Incoming elements provider
-`outgoingUIProvider` - The Outgoing elements provider
-`systemUIProvider` - The System elements provider
+* `incomingUIProvider` - The Incoming elements provider
+* `outgoingUIProvider` - The Outgoing elements provider
+* `systemUIProvider` - The System elements provider
 
 One can get those providers as the following example:
 
@@ -197,15 +197,15 @@ This method is to be used with data dependancy.
 Meanning, this method apply customizations on the `BubbleContentAdapter`, with the knowledge of the chatElement data depandancy on the current Element data called the `ElementModel`.
 The `ElementModel` contains the next:
 
-- `elemTimestamp` - the timestamp of the element
-- `elemContent` - the content of the element
-- `elemScope` - the scope
+* `elemTimestamp` - the timestamp of the element
+* `elemContent` - the content of the element
+* `elemScope` - the scope
 
 In addition, there are extantions for this interface:
 
-- `OutgoingElementModel`
-- `IncomingElementModel`
-- `CarouselElementModel`
+* `OutgoingElementModel`
+* `IncomingElementModel`
+* `CarouselElementModel`
 
 each contains specific components for the `elementModel`.
 
