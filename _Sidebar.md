@@ -50,6 +50,10 @@ Chat Lifecycle</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
 Present Forms</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
+Android chat customizations</a>
+</li>
 <ul>
 </details>
 <br>
