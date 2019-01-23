@@ -4,7 +4,7 @@
 
 In order to customize the SDK, one should create an instance of the `ChatUIProvider`.
 
-After such an instance was created, it needs to be passed to the `ChatController` by its builder:
+After such an instance has been created, it needs to be passed to the `ChatController` by its builder:
 
 ```java
 
@@ -136,6 +136,7 @@ This class is the Base class for all UI providers.
 It includes all the passible customization options, Configurable properties and the components UI providers to be configured.
 
 General configurations:
+
 `chatBackground` - set the background of the SDK (ConversationFragment)
 
 `ChatUIFactory` - UI Factory of global chat components
@@ -155,7 +156,7 @@ Contains:
 * `outgoingUIProvider` - The Outgoing elements provider
 * `systemUIProvider` - The System elements provider
 
-One can get those providers as the following example:
+One can get those providers as presented at the following example:
 
 ```java
 IncomingElementUIProvider incomingUIProvider = uiProvider.getChatElementsUIProvider().getIncomingUIProvider();
@@ -194,7 +195,7 @@ Here we set the same avatar to all the incoming chat elemets.
 #### `setCustomize:`
 
 This method is to be used with data dependancy.
-Meanning, this method apply customizations on the `BubbleContentAdapter`, with the knowledge of the chatElement data depandancy on the current Element data called the `ElementModel`.
+Meaning, this method apply customizations on the `BubbleContentAdapter`, with the knowledge of the chatElement data dependency on the current Element data called the `ElementModel`.
 The `ElementModel` contains the next:
 
 * `elemTimestamp` - the timestamp of the element
