@@ -1,10 +1,12 @@
-## Customize UI components 
+> This article will help you customize initial chat view UI, and instruct you how to change UI on runtime according to live data.   
+
+## Customizing UI components 
 ChatController expects to have an instance of `ChatUIProvider`. This class defines the chat UI components; Creates and customize the views used by the SDK.   
 In order to change and override provided SDK implementations and customizations, one need to provide his own changed `ChatUIProvider` instance on `ChatController.Builder`. 
 ```java
     // creating the provider instance:
     ChatUIProvider uiProvider = new ChatUIProvider(this);
-    // change the chat screen backgroiund:
+    // change the chat screen background:
     uiProvider.setChatBackground(getResources().getDrawable(R.drawable.bkg_bots));
     // ... apply more changes 
 
@@ -14,28 +16,28 @@ In order to change and override provided SDK implementations and customizations,
                         .build(...) 
 ```
 All UI providers extends `UIProvider` abstract class. This class dictates the
-3 available ways to influance the display of UI components:   
+3 available ways to influence the display of UI components:   
 - #### Configure -   
-  Enebles to set values to the configuration adapter. Those values will be used on View creation for all views of 
+  Enables to set values to the configuration adapter. Those values will be used on View creation for all views of 
   the specific type. In order to change provided SDK configurations, change the `configure` method implementation.
   ```kotlin
   // method signature:
   open var configure: ((Adapter) -> Adapter)
 
-  // applying customed implementation
+  // applying custom implementation
   chatUIProvider.chatElementsUIProvider.incomingUIProvider.configure = { adapter ->
       adapter.setAvatar(Context.resources.getDrawable(R.drawable.my_avatar))
   }
   ```
 - #### Customize -   
   Set values to the customizations adapter on runtime according to the live data that should be displayed by this 
-  view. Those changes will be applied to viewes on data bind. (Views will be created as `Configured` and will be 
+  view. Those changes will be applied to views on data bind. (Views will be created as `Configured` and will be 
   changed as `Customized` if customizations should be applied.) 
   ```kotlin
   // method signature:
   open var customize: ((Adapter, DataElement?) -> Adapter)?
 
-  // applying customed implementation
+  // applying custom implementation
   chatUIProvider.chatElementsUIProvider.incomingUIProvider.customize = { adapter, element ->
       element?.takeIf { it.elemScope.isLive() }?.run {
           adapter.setAvatar(Context.resources.getDrawable(R.drawable.agent_avatar))
