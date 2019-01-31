@@ -51,6 +51,10 @@ Chat Lifecycle</a>
 Present Forms</a>
 </li>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/FormSubmissionAndroid">
+Form submission results</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
 Android chat customizations</a>
 </li>
