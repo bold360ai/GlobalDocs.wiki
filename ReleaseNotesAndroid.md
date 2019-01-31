@@ -1,12 +1,40 @@
-### Version 3.0.0
+### Version 3.2.1
 
-Release date: December 5, 2018
+Release date: December 31, 2018
 
 This release contains the following Bold360 Android SDK Features:
 
-* Request and submit answers to pre-chat
-* Identify customers
-* Send and receive chat messages
-* Localization
-* Bot Support
-* Feedback & Escalation 
+* Bold live chat with agent:
+  - Identify customers and continuation of chats
+  - Chat forms display. SDK provides default implementation for the preChat form. SDK enables forms override
+    and display by app side. 
+  - Localization
+
+* lifecycle state events and notifications subscription.
+
+* Bot chat support:
+  - Feedback & Escalation on bot responses.
+  - Responses types - Carousel, Options, Channels, videos, etc.
+
+**Notice.** Current limitations:   
+Imports are needed to all of listed below:
+```gradle
+implementation "com.nanorep.conversation:ui:3.2.1"
+
+implementation "com.nanorep.conversation:chatintegration:3.2.1"
+implementation "com.nanorep.conversation:engine:3.2.0"
+implementation "com.nanorep.core:sdkcore:3.2.0"
+implementation "com.nanorep.core:accessibility:3.2.0"
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.20"
+implementation "org.jetbrains.anko:anko-commons:0.10.8"
+
+implementation "com.android.support:appcompat-v7:28.0.0"
+implementation "com.android.support:design:28.0.0"
+implementation "com.android.support.constraint:constraint-layout:1.1.3"
+implementation "com.makeramen:roundedimageview:2.3.0"
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:0.27.0-eap13"
+implementation "com.google.code.gson:gson:2.8.2"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+ 
