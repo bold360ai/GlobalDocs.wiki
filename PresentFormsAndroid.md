@@ -2,40 +2,45 @@
 
 ## Forms
 
-the current supported forms are: preChat, postChat, unavailable.   
-The SDK provides some of the forms implementations. In order to change provided implementation, or add 
-implementations that are not available, one need to implement the `FormProvider` interface, and pass it on `ChatController` build. `resentForm` will be called once a form should be displayed to the user. 
-
-```kotlin
-interface FormProvider {
-    fun presentForm(formData: FormData, callback: FormListener)
-}
-
-//passing FormProvider 
-ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
-```
-
-* `FormData` - contains all the data needed to present the form: fields, branding map, etc...
-
-* `FormListener` - The form completion block 
-  ```kotlin
-  interface FormListener : Completion<Form?> {
-      fun onCancel(@FormType formType: String?)
-  }
-  ```
-  - `onComplete` will be called when the form is submitted.    
-    As parameter we pass the form to submit, which should contain the user inputs.
+Supported forms are: preChat, postChat, unavailable. 
+### Using custom forms
+In order to change SDK provided implementation, or add implementations that are not available .  
+1. Implement the `FormProvider` interface.    
+When a form should be displayed, the `presentForm` method will be called. 
+   ```kotlin
+   interface FormProvider {
+       fun presentForm(formData: FormData, callback: FormListener)
+   }
+   ```  
+  * `FormData` - contains all the data needed to present the form: fields, branding map, etc...
+  * `FormListener` - The form completion block 
     ```kotlin
-    formListener.onComplete(formData.form)
+    interface FormListener : Completion<Form?> {
+        fun onCancel(@FormType formType: String?)
+    }
     ```
-    > **_NOTE:_** If called with `null` value, indicates there is no implementation for the form, and the    
-    SDK should display its default form, if available.   
+    - `onComplete` will be called when the form is submitted.    
+      As parameter we pass the form to submit, which should contain the user inputs.
+      ```kotlin
+      formListener.onComplete(formData.form)
+      ```
+      > **_NOTE:_** If called with `null` value, indicates there is no implementation for the form, and the    
+      SDK should display its default form, if available.   
+  
+    - `onCancel` should be called if the form submission was canceled.
+      ```kotlin
+      formListener.onCancel(formType) //One of the following constants: PreChatForm / PostChatForm / UnavailabilityForm
+      ```
+  
+2. Pass implementation on `ChatController` build. 
+   ```kotlin
+   //passing FormProvider 
+   ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
+   ```
 
-  - `onCancel` should be called if the form submission was canceled.
-    ```kotlin
-    formListener.onCancel(formType)
-    ```
-  - `formType` - One of the following constants: PreChatForm / PostChatForm / UnavailabilityForm  
+  
+
+
 ---
 ## Implementation example
 
