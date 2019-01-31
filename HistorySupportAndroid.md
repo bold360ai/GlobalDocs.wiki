@@ -57,6 +57,7 @@ Elements that should be stored in history implements the `StorableChatElement` i
 **_Notice_** - Storable element contains a `storageKey`, this key should NOT be changed nor deleted, otherwise
 history will not be fetched properly.
 When history should be loaded the SDK passes a `fetch` request with the position history should be fetched from. The HistoryProvider implementation defines the amount of data that will be fetched.  
+History data is identified by the `StorableChatElement.getTimestamp()` value
 
 
 
