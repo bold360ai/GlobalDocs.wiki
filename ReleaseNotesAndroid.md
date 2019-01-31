@@ -16,7 +16,7 @@ This release contains the following Bold360 Android SDK Features:
   - Feedback & Escalation on bot responses.
   - Responses types - Carousel, Options, Channels, videos, etc.
 
-**Notice.** Current limitations:   
+**Notice.** Current limitations   
 Imports are needed to all of listed below:
 ```gradle
 implementation "com.nanorep.conversation:ui:3.2.1"
