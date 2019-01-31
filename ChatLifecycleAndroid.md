@@ -1,28 +1,32 @@
-> This article will help you to manage the lifecycle of chat controller.
+> This article will take you through the lifecycle of chat controller.
 
 ## Lifecycle Events
 
-To get lifecycle events implement the interface `ChatEventListener`
+To get lifecycle events implement the interface `ChatEventListener`, and pass it on the `ChatController` builder.
 
-```java
-
-void onChatStarted(@Nullable final StatementScope currentScope)
-
-void onChatEnded(@Nullable final StatementScope currentScope)
-
+```kotlin
+fun onChatStateChanged(stateEvent: StateEvent)
 ```
 
-## Lifecycle Methods
+## Lifecycle Events
 
-### End Chat
+### Preparing
+Once the chat creation has started, StateEvent will be passed on method `onChatStateChanged` with state `StateEvent.Preparing`
 
-To end the current chat you can call the `endChat` method under `ChatController`.
+### Started
+When the chat was successfully started (not yet accepted by agent) a `StateEvent.Started` event will be passed.   
+At this point the User can start posting messages on the chat, those will be received by the accepting agent.   
 
->Note: `endChat` will end current chat only, means, if you started with bot and then moved to live agent when calling `endChat` only the chat with live agent will be ended.
+### Accepted
+When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.   
 
-```java
-chatController.endChat()
-```
+### Ended
+When the chat was ended an event `StateEvent.Ended` will be passed.
+
+### There are 2 extra events that will be passed to `onChatStateChanged`:
+- ### `StateEvent.ChatWindowLoaded`   
+  will be triggered once the chat fragment was loaded and ready to display chat elements and receive injections.
+- ### `StateEvent.ChatWindowDetached` .  
 
 ### Terminate Chat
 
