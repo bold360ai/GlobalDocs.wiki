@@ -10,57 +10,67 @@ fun onChatStateChanged(stateEvent: StateEvent)
 
 ## Lifecycle Events
 
-### Preparing
+#### Preparing
 Once the chat creation has started, StateEvent will be passed on method `onChatStateChanged` with state `StateEvent.Preparing`
 
-### Started
+#### Started
 When the chat was successfully started (not yet accepted by agent) a `StateEvent.Started` event will be passed.   
 At this point the User can start posting messages on the chat, those will be received by the accepting agent.   
 
-### Accepted
+#### Accepted
 When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.   
 
-### Ended
+#### Ended
 When the chat was ended an event `StateEvent.Ended` will be passed.
 
-### There are 2 extra events that will be passed to `onChatStateChanged`:
-- ### `StateEvent.ChatWindowLoaded`   
+#### There are 2 extra events that will be passed to `onChatStateChanged`:
+- #### ChatWindowLoaded   
   will be triggered once the chat fragment was loaded and ready to display chat elements and receive injections.
-- ### `StateEvent.ChatWindowDetached` .  
+- #### ChatWindowDetached 
+  Will be triggered once the chat window should be removed from its activity. (triggered when all active chats were terminated or when user _"backed"_ from the chat screen)
 
-### Terminate Chat
+**To end current chat** use `chatcontroller.endChat` method. If you don't want to display the postChat form activate this method with forceClose = true, `chatController.endChat(true)`   
 
-In order to terminate the chat you can call the `destruct` method under `ChatController`.
+**To end All chats at once** use `chatController.terminateChat` method. this will end all active chats.
+an event will be passed to `onChatStateChanged` `StateEvent.ChatWindowDetached` indicating that chat fragment should be removed since we're no longer has an active chat.   
+   
+> **_Notice:_** Since app inserted the chat fragment to its activity with `ChatLoadedListener` on the chatController build, it should be the one to remove it. so this event tells the developer, that its time to remove the chat fragment from the activity.
 
->Note: `destruct` will terminate all the open chats.
-
-
-```java
-chatController.destruct()
-```
-
-To terminate the chat with a condition function, call the `destructIf` method and enter anonymous `Function0` inside.
-
-### Implementation example
+### States handling example:
 
 ```java
     @Override
-    public void onChatEnded(@Nullable final StatementScope currentScope) {
-        if (currentScope != null) {
-            boolean destructed = chatController.destructIf(new Function0<Boolean>() {
-                @Override
-                public Boolean invoke() {
-                    return !chatController.hasOpenChats();
+    public void onChatStateChanged(@NotNull StateEvent stateEvent) {
+
+        switch (stateEvent.getState()) {
+
+            case Preparing:
+                // do something
+                break;
+
+            case Started:
+                // do something
+                break;
+
+            case ChatWindowLoaded:
+                // do something
+                break;
+
+            case Unavailable:
+                // do something
+                break;
+
+            case Ended:
+                // do something
+                break;
+
+            case ChatWindowDetached:
+                // removing chat fragment from its activity:
+                FragmentManager fragmentManager = getSupportFragmentManager();
+                if (fragmentManager != null) {
+                    fragmentManager.popBackStack(CONVERSATION_FRAGMENT_TAG, FragmentManager.POP_BACK_STACK_INCLUSIVE);
                 }
-            });
-
-            if (currentScope == StatementScope.BoldScope()) {
-                menu.getItem(0).setVisible(false);
-            }
-
-            if (destructed) {
-                getFragmentManager().popBackStack();
-            }
+                break;
         }
     }
 ```
