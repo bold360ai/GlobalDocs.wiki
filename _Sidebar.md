@@ -58,6 +58,10 @@ Form submission results</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
 Android chat customizations</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
+History support</a>
+</li>
 <ul>
 </details>
 <br>
