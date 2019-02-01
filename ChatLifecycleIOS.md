@@ -25,6 +25,12 @@ func didUpdateState(_ event: ChatStateEvent!) {
     }
 ```
 
+### Unavailable Case
+
+>Note: For `unavailable` state you will get `ChatStateUnavailableEvent`
+
+On this case you should use casting to get from `ChatStateEvent` the `ChatStateUnavailableEvent`.
+
 ## Lifecycle Methods
 
 ### End Chat
