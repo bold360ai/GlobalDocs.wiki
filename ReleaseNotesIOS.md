@@ -1,6 +1,4 @@
-### Version 3.2.0.rc4
-
->Note: Not official release (it's release candidate)
+### Version 3.2.0
 
 Release date: January 8, 2019
 
