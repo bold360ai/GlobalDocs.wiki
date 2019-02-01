@@ -1,6 +1,6 @@
 ### Version 3.2.0
 
-Release date: January 8, 2019
+Release date: January 30, 2019
 
 This release contains the following bold360ai iOS SDK Features:
 
