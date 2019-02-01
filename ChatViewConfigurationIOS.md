@@ -1,6 +1,6 @@
 > This article will help you customize initial chat view UI.
 
-### Set Chat View UI Configuration
+### Set Chat View UI Customizations
 
 >Note: For all `ChatConfiguration` properties, open the header file.
 
