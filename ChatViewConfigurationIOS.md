@@ -1,22 +1,47 @@
-> This article will help you customize initial chat view UI.
+> This article will help you customize initial chat view UI, and instruct you how to change UI on runtime according to live data.
 
-### Set Chat View UI Customizations
+## Customizing UI components 
 
->Note: For all `ChatConfiguration` properties, open the header file.
+In order to change and override provided SDK implementations and customizations, one need to provide his own changed `ChatConfiguration` instance on `ChatController.viewConfiguration`. 
+
+### Supported Configurations
+
+
+| Configuration Class Name     | Configuration Options                                                                                                               |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| `ChatViewConfiguration`      | backgroundColor, backgroundImage, dateStampColor, customFont                                                                        |
+| `IncomingBotConfiguration`   | quickOptionConfig, persistentOptionConfig                                                                                           |
+| `IncomingLiveConfiguration`  | backgroundColor, backgroundImage, dateStampColor, customFont, avatar, textColor                                                     |
+| `OutgoingConfiguration`      | backgroundColor, backgroundImage, dateStampColor, customFont, avatar, textColor, sentSuccessfullyIcon, sentFailureIcon, pendingIcon |
+| `CarouselConfiguration`      | backgroundColor, backgroundImage, dateStampColor, customFont, avatar, textColor                                                     |
+| `SystemMessageConfiguration` | backgroundColor, backgroundImage, dateStampColor, customFont, avatar, textColor    
+
+
+### Hot To Set Configuration
+
+In following sample we will customize chat view.
 
 ```swift
-        /// Example for configurations
-        self.chatController.viewConfiguration.chatViewConfig.backgroundColor = UIColor.lightBlue()
-        self.chatController.viewConfiguration.chatViewConfig.backgroundImage = UIImage(named: "ww_back_light")
-        self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.black
-        self.chatController.viewConfiguration.outgoingConfig.dateStampColor = UIColor.black
-        self.chatController.viewConfiguration.incomingBotConfig.dateStampColor = UIColor.black
-        self.chatController.viewConfiguration.outgoingConfig.avatar = UIImage(named: "icon")
-        self.chatController.viewConfiguration.incomingBotConfig.avatar = UIImage(named: "nrIcon")
-        self.chatController.viewConfiguration.incomingBotConfig.textColor = UIColor.blue
-        self.chatController.viewConfiguration.incomingBotConfig.backgroundColor = UIColor.white
-        self.chatController.viewConfiguration.outgoingConfig.backgroundColor = UIColor.purple
-        self.chatController.viewConfiguration.quickOptionConfig.backgroundColor = UIColor.cyan;
+self.chatController.viewConfiguration.chatViewConfig.backgroundImage = UIImage(named: "ww_back_light")
+self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.black
+```
+
+### Set Custom Font
+
+To set custom font first make sure to add the relevant file to project, then:
+
+```swift
+// For example our custom font is: `waltographUI.ttf`
+let font = CustomFont()
+font.fontFileName = "waltographUI.ttf"
+font.font = UIFont(name: "WaltographUI-Bold", size: 15)
+let font1 = CustomFont()
+font1.fontFileName = "Monotype Sabon Italic.otf"
+font1.font = UIFont(name: "MonotypeSabonW04-Italic", size: 20)
+self.chatController.viewConfiguration.outgoingConfig.customFont = font
+self.chatController.viewConfiguration.incomingBotConfig.customFont = font1
+self.chatController.viewConfiguration.incomingLiveConfig.customFont = font
+
 ```
 
 ### Code Sample
