@@ -10,16 +10,20 @@
 <summary>Advanced Topics</summary>
 <ul>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationIOS">
-Chat View Customizations</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleIOS">
 Chat Lifecycle</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsIOS">
 Present Forms</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationIOS">
+Chat View Customizations</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
+History support</a>
 </li>
 <ul>
 </details>
