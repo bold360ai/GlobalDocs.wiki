@@ -4,20 +4,25 @@
 
 To get lifecycle events firstly register to `ChatControllerDelegate` then implement `didUpdate` method.
 
->ChatState: Lifecycle events are declared under `ChatControllerDelegate` as `ChatState`.
-
->AgentType: To get `AgentType` options open `AgentType.h` file.
+>ChatStateEvent: To get `ChatStateEvent` options open `ChatStateEvent.h` file.
 
 ```swift
-func didUpdate(_ state: ChatState, with agentType: AgentType) {
-        if (agentType == AgentType.Live) {
-            if (ChatState.started == state) {
-                // add the 'end chat' button.
-            } else if (ChatState.ChatEnded == state) {
-                // remove the `end chat` button.
+func didUpdateState(_ event: ChatStateEvent!) {
+        switch event.state {
+        case .preparing:
+            print("ChatPreparing")
+        case .started:
+            print("ChatStarted")
+        case .accepted:
+            print("ChatAccepted")
+        case .ending:
+            print("ChatEnding")
+        case .ended:
+            print("ChatEnded")
+        case .unavailable:
+            print("ChatUnavailable")
         }
     }
-}
 ```
 
 >objc
