@@ -1,6 +1,6 @@
 ### Version 3.2.1
 
-Release date: December 31, 2018
+Release date: January 31, 2019
 
 This release contains the following Bold360 Android SDK Features:
 
