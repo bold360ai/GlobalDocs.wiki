@@ -56,7 +56,7 @@ Notifications Subscription</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
-Android chat customizations</a>
+Chat View Customizations</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
