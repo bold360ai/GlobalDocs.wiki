@@ -25,10 +25,6 @@ func didUpdateState(_ event: ChatStateEvent!) {
     }
 ```
 
->objc
-
-TBD
-
 ## Lifecycle Methods
 
 ### End Chat
@@ -43,10 +39,6 @@ To end the current chat you can call the `endChat` method under `ChatController`
 self.chatController.endChat()
 ```
 
->objc
-
-TBD
-
 ### Terminate Chat
 
 To terminate the chat you can call the `terminate` method under `ChatController`.
@@ -58,10 +50,6 @@ To terminate the chat you can call the `terminate` method under `ChatController`
 ```swift
 self.chatController.terminate()
 ```
-
->objc
-
-TBD
 
 ### Code Sample
 
