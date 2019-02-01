@@ -17,7 +17,7 @@ This section describes the different operations you can perform with the history
 
 ### Simple Flow  
 
-![](images/history_SD.png)
+![](images/iOS/history_SD.png)
 <details>
   <summary>UML internal code</summary>
 
