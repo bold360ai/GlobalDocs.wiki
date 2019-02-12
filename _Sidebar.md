@@ -25,6 +25,10 @@ Chat View Customizations</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
 History support</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ErrorHandlingiOS">
+Error Handling</a>
+</li>
 <ul>
 </details>
 <br>
