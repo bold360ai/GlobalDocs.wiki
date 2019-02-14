@@ -1,3 +1,13 @@
+### Version 3.2.1
+
+Release date: February 14, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+* Error Handling Support.
+* Typing indication Support.
+* Minor search view input fixes.
+
 ### Version 3.2.0
 
 Release date: January 30, 2019
