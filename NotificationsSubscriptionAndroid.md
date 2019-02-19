@@ -7,6 +7,7 @@ chatController.subscribeNotifications(NotifiableImpl, notification, notification
 **Currently we support the following notifications:**
 - ChatNotifications.PostChatFormSubmissionResults
 - ChatNotifications.UnavailabilityFormSubmissionResults
+- TrackingEvent.OperatorTyping
 
 In order to subscribe to notifications you need to implement the `Notifiable` interface, and pass it on the subscription request.
 ```java
