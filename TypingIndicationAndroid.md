@@ -9,7 +9,7 @@ The defualt state of the typing indication is `enabled`. In order to disable it,
 There are Notifications that being sent on typing state change.
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/NotificationsSubscriptionAndroid)
 
-## Customizing the Typing indication UI component
+## Customising the Typing indication UI component
 
 Configuration and override of the `TypingUIProvider()` is available.
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
