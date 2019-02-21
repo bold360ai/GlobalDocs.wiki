@@ -1,5 +1,29 @@
 ### Version 3.2.1
 
+Release date: February 21, 2019
+
+In this version:
+
+1. we have some improvements - requests dispatching mechanism was upgraded and improved.
+
+2. Bugs fixes: app crashes, carousel sizing, some regressions fixes.
+
+3. We've upgraded kotlin coroutines version which is now `1.1.1`
+
+4. We're now using the new gradle import methods,`api` and `implementation`
+
+```gradle
+implementation "com.nanorep.core:sdkcore:3.2.1"
+implementation "com.nanorep.conversation:engine:3.2.1"
+implementation "com.nanorep.conversation:chatintegration:3.2.1"
+implementation "com.nanorep.conversation:ui:3.2.1"
+implementation "com.nanorep.core:accessibility:3.2.1"
+```
+---
+
+
+### Version 3.2.0
+
 Release date: January 31, 2019
 
 This release contains the following Bold360 Android SDK Features:
@@ -19,9 +43,9 @@ This release contains the following Bold360 Android SDK Features:
 >**Notice.** Current limitations   
 Imports are needed to all of listed below:
 ```gradle
-implementation "com.nanorep.conversation:ui:3.2.1"
+implementation "com.nanorep.conversation:ui:3.2.0"
 
-implementation "com.nanorep.conversation:chatintegration:3.2.1"
+implementation "com.nanorep.conversation:chatintegration:3.2.0"
 implementation "com.nanorep.conversation:engine:3.2.0"
 implementation "com.nanorep.core:sdkcore:3.2.0"
 implementation "com.nanorep.core:accessibility:3.2.0"
