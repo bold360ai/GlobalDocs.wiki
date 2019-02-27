@@ -16,8 +16,8 @@ Implement `uploadFile` provider function.
         @Override
         public void uploadFile(@NotNull UploadListener callback) {
 
-            // Here open the file picker
-            // After the file successfully uploaded:
+            // Here, open the file picker and select a file
+            // After the file has been successfully uploaded:
             callback.onComplete("file " + filePath + "submitted successfully");
 
             // if there was an error:
