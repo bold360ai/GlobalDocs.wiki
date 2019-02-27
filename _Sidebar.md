@@ -74,6 +74,14 @@ Chat View Customizations</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
 History support</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
+File Upload</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/TypingIndicationAndroid">
+Typing Indication</a>
+</li>
 <ul>
 </details>
 <br>
