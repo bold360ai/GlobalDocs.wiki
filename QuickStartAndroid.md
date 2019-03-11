@@ -5,9 +5,6 @@
 **a) Create BotAccount object that provides the data of the target bot.**
 
 ```java
-Map<String, String> context = new HashMap<>();
-conversationContext.put("ContextKey", "ContextValue");
-
 BotAccount botAccount = new BotAccount(api_key, account_name,
                         knowledge_base, server, context);
 ```  
@@ -22,7 +19,11 @@ BotAccount botAccount = new BotAccount(api_key, account_name,
 
 **server** is the server the requests are being sent to
 
-**context** (optional) is used to filter results depending on user's parameters.
+**context** (optional) is used to filter results depending on user's parameters, for example:
+```java
+Map<String, String> conversationContext = new HashMap<>();
+conversationContext.put("ContextKey", "ContextValue");
+```
 
 ---
 
