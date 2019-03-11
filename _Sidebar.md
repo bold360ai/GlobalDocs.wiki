@@ -8,6 +8,23 @@
 
 <details>
 <summary>Advanced Topics</summary>
+<details>
+<summary>Bold AI</summary>
+<ul>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/UseContextiOS">
+Use Context</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/PersonalInformationiOS">
+Personal Information</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
+History support</a>
+</li>
+<ul>
+</details>
 <ul>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleIOS">
@@ -22,10 +39,6 @@ Present Forms</a>
 Chat View Customizations</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
-History support</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ErrorHandlingiOS">
 Error Handling</a>
 </li>
@@ -33,10 +46,7 @@ Error Handling</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadiOS">
 File Upload</a>
 </li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/UseContextiOS">
-Use Context</a>
-</li>
+<br>
 <ul>
 </details>
 <br>
@@ -77,10 +87,6 @@ Notifications Subscription</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
 Chat View Customizations</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
-History support</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
