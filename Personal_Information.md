@@ -36,4 +36,4 @@ Square brackets will trigger the missing entities listener:
     }
 ```
 
-![](personalInfo.png)
+(![](images/Android/personalInfo.png)
