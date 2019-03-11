@@ -55,6 +55,9 @@ File Upload</a>
 <summary>Advanced Topics</summary>
 <ul>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Personal_Information">
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
 Chat Lifecycle</a>
 </li>
