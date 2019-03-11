@@ -8,6 +8,7 @@
 
 <details>
 <summary>Advanced Topics</summary>
+<ul>
 <details>
 <summary>Bold AI</summary>
 <ul>
@@ -25,7 +26,6 @@ History support</a>
 </li>
 <ul>
 </details>
-<ul>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleIOS">
 Chat Lifecycle</a>
