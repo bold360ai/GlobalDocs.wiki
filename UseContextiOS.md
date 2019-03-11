@@ -1,4 +1,4 @@
-Bold360 AI context is a key-value parameter, so when you create the `AccountParams` object you can set `NSDictionary` which contains the related context (in this case the `AccounParams` is being created in the `AppDelegate` class).
+Bold AI context is a key-value parameter, so when you create the `AccountParams` object you can set `NSDictionary` which contains the related context (in this case the `AccounParams` is being created in the `AppDelegate` class).
 
 ``` swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: (UIApplicationLaunchOptionsKey: Any]?) -> Bool {
