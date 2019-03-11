@@ -6,7 +6,7 @@
 
 ```java
 BotAccount botAccount = new BotAccount(api_key, account_name,
-                        knowledge_base, server, context);
+                        knowledge_base, server, contexts);
 ```  
 
 >BotAccount constructor receives the following parameters: account_name, knowledge_base, api_key and server.
@@ -19,10 +19,11 @@ BotAccount botAccount = new BotAccount(api_key, account_name,
 
 **server** is the server the requests are being sent to
 
-**context** (optional) is used to filter results depending on user's parameters, for example:
+**contexts** (optional) is used to filter results depending on user's parameters, for example:
 ```java
 Map<String, String> conversationContext = new HashMap<>();
 conversationContext.put("ContextKey", "ContextValue");
+botAccount.setContexts(conversationContext)
 ```
 
 ---
