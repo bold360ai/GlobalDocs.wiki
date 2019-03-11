@@ -56,6 +56,7 @@ File Upload</a>
 <ul>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Personal_Information">
+Personal Information</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
