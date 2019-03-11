@@ -5,6 +5,9 @@
 **a) Create BotAccount object that provides the data of the target bot.**
 
 ```java
+Map<String, String> context = new HashMap<>();
+conversationContext.put("ContextKey", "ContextValue");
+
 BotAccount botAccount = new BotAccount(api_key, account_name,
                         knowledge_base, server, context);
 ```  
@@ -13,13 +16,13 @@ BotAccount botAccount = new BotAccount(api_key, account_name,
 
 **api_key** (mandatory) is the key that is being sent to the server for authorization.
 
-**account_name** (mandatory) is the name used to identify the account (for example: Jio).
+**account_name** (mandatory) is the name used to identify the account
 
 **knowledge_base** (mandatory) is used to identify the knowledge base we are trying to access.
 
 **server** is the server the requests are being sent to
 
-**context** (optional) is used to filter results depending on user's parameters
+**context** (optional) is used to filter results depending on user's parameters.
 
 ---
 
