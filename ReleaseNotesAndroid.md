@@ -1,3 +1,33 @@
+### Version 3.2.2
+Release date March 12, 2019
+   
+**In this version:**
+1. SDK default UI configurations and customisations upgrade.   
+
+2. Typing indication when bold live agent starts typing.   
+
+3. File upload enabling support. You can now integrate your existing file upload mechanism with 
+the Bold360ai SDK.   
+
+4. Upgrade to Bot V2 API.   
+
+5. Bugs fixes - among them:
+   - big images on responses handling to prevent crashes and reduce memory usage. 
+   - Bot timed feedback not stopping when live chat starts
+   - outgoing message status indication updates to "ok" only if was passed successfully to an agent.
+   - Adding chat disconnected message when a chat with live agent was disconnected, and can't be reconnected.
+
+
+```gradle
+implementation "com.nanorep.core:sdkcore:3.2.2"
+implementation "com.nanorep.conversation:engine:3.2.2"
+implementation "com.nanorep.conversation:chatintegration:3.2.2"
+implementation "com.nanorep.conversation:ui:3.2.2"
+implementation "com.nanorep.core:accessibility:3.2.2"
+```
+
+---
+
 ### Version 3.2.1
 
 Release date: February 21, 2019
