@@ -12,7 +12,7 @@ the Bold360ai SDK.
 4. Upgrade to Bot V2 API.   
 
 5. Bugs fixes - among them:
-   - big images on responses handling to prevent crashes and reduce memory usage. 
+   - big images in responses, handling, prevents crashes and reduces memory usage. 
    - Bot timed feedback not stopping when live chat starts
    - outgoing message status indication updates to "ok" only if was passed successfully to an agent.
    - Adding chat disconnected message when a chat with live agent was disconnected, and can't be reconnected.
