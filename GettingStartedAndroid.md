@@ -19,7 +19,7 @@
 ## Installation dependencies
 
 #### build.gradle dependencies:
-_**Notice, due to use of new gradle import mechanism, using `implementation`, the following imports are needed:**_
+<sup>_**Notice, due to use of new gradle import mechanism, using `implementation`, the following imports are needed:**_</sup>
 
 ```gradle
 implementation "com.bold360ai-sdk.conversation:ui:3.2.2"
