@@ -1,5 +1,5 @@
 ### Version 3.2.2
-Release date March 12, 2019
+Release date March 13, 2019
    
 **In this version:**
 1. SDK default UI configurations and customisations upgrade.   
