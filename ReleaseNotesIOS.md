@@ -1,3 +1,14 @@
+### Version 3.3.0
+
+Release date: March 14, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+* File upload API.
+* Fixed article view presentation bug.
+* Native typing indication by design.
+* New default bot/ agent icons.
+
 ### Version 3.2.1
 
 Release date: February 14, 2019
