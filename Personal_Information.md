@@ -8,7 +8,7 @@
 ### Init chat with `Balance` scenario
 
 ```java
-    NRAccount account = new NRAccount();
+    NRAccount account = new BotAccount();
     account.setAccount("ACCOUNT");
     account.setApiKey("API KEY");
     account.setKnowledgeBase("KNOWLEDGEBASE");
