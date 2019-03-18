@@ -27,7 +27,7 @@ public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<Arr
   
 2. Pass implementation on `ChatController` build. 
    ```kotlin
-   //passing FormProvider 
+   //passing EntitiesProvider 
    ChatController.Builder(getContext()).entitiesProvider(EntitiesProviderImpl)...build(...)
    ```
 ---
