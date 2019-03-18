@@ -16,18 +16,18 @@
 ```
 In order to provide personal information and entities to according to the SDK's providers requests:  
 1. Implement the `EntitiesProvider` interface.    
-When personal information is requested by the SDK, it should be provided by the next `provide` method: 
+When **personal information** is requested by the SDK, it should be provided by the next `provide` method: 
 ```java
 public void provide(@NotNull PersonalInfoRequest personalInfoRequest, @NotNull PersonalInfoRequest.Callback callback)
 ```
-When missing entities are requested by the SDK, it should be provided by the next `provide` method: 
+When **missing entities** are requested by the SDK, it should be provided by the next `provide` method: 
 ```java
 public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<ArrayList<Entity>> onReady)
 ```
   
 2. Pass implementation on `ChatController` build. 
    ```kotlin
-   //passing FormProvider 
+   //passing EntitiesProvider 
    ChatController.Builder(getContext()).entitiesProvider(EntitiesProviderImpl)...build(...)
    ```
 ---
@@ -60,7 +60,7 @@ public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<Arr
                     return;
             }
 
-            callback.onInfoReady(balance + "$", null);
+            callback.onInfoReady(balance +"$", null);
         }
 ```
 
