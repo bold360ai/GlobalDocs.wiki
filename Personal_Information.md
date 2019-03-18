@@ -14,26 +14,54 @@
     account.setKnowledgeBase("KNOWLEDGEBASE");
     account.setEntities(new String[]{"USER_ACCOUNTS", "BALANCE"});
 ```
+In order to provide personal information and entities to according to the SDK's providers requests:  
+1. Implement the `EntitiesProvider` interface.    
+When personal information is requested by the SDK, it should be provided by the next `provide` method: 
+```java
+public void provide(@NotNull PersonalInfoRequest personalInfoRequest, @NotNull PersonalInfoRequest.Callback callback)
+```
+When missing entities are requested by the SDK, it should be provided by the next `provide` method: 
+```java
+public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<ArrayList<Entity>> onReady)
+```
+  
+2. Pass implementation on `ChatController` build. 
+   ```kotlin
+   //passing FormProvider 
+   ChatController.Builder(getContext()).entitiesProvider(EntitiesProviderImpl)...build(...)
+   ```
+---
+## Implementation example
 
-
-Square brackets will trigger the missing entities listener:
+#### The `EntitiesProvider` interface Implementation
 
 ```java
-@Override
-    public void onMissingEntities(StatementResponse response, NRConversationEngine.MissingEntitiesHandler handler) {
-        NRConversationMissingEntities missingEntities = new NRConversationMissingEntities(response.getStatement());
-        for (String missingEntity: response.getMissingEntities()) {
-            Entity entity = new Entity(Entity.PERSISTENT, Entity.TEXT, "ACCOUNT", missingEntity, "1");
-            
-            missingEntities.addEntity(entity);
-        }
-        handler.onMissingEntitiesReady(missingEntities);
-    }
+  @Override
+        public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<ArrayList<Entity>> onReady) {
+            NRConversationMissingEntities missingEntities = new NRConversationMissingEntities();
+            for (String missingEntity : entities) {
+                switch (missingEntity) {
+                    case "SUBSCRIBERS":
+                        missingEntities.addEntity(createEntity(missingEntity));
+                        break;
+                }
+            }
 
-    @Override
-    public void handlePersonalInformation(String methodName, NRPrivateInfo privateInfo) {
-        Log.d("Test", methodName);
-    }
+            onReady.onComplete(new ArrayList<Entity>(missingEntities.getEntities()));
+        }
+
+        @Override
+        public void provide(@NotNull PersonalInfoRequest personalInfoRequest, @NotNull PersonalInfoRequest.Callback callback) {
+            String balance = "0";
+            switch (personalInfoRequest.getId()) {
+                case "balance":
+                   balance = String.format("%10.2f$", Math.random() * 10000);
+                    callback.onInfoReady(balance, null);
+                    return;
+            }
+
+            callback.onInfoReady(balance + "$", null);
+        }
 ```
 
 (![](images/Android/personalInfo.png)
