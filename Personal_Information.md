@@ -54,7 +54,7 @@ public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<Arr
         public void provide(@NotNull PersonalInfoRequest personalInfoRequest, @NotNull PersonalInfoRequest.Callback callback) {
             String balance = "0";
             switch (personalInfoRequest.getId()) {
-                case "balance":
+                case "BALANCE":
                    balance = String.format("%10.2f$", Math.random() * 10000);
                     callback.onInfoReady(balance, null);
                     return;
