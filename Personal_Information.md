@@ -60,7 +60,7 @@ public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<Arr
                     return;
             }
 
-            callback.onInfoReady(balance + "$", null);
+            callback.onInfoReady(balance +"$", null);
         }
 ```
 
