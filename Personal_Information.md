@@ -64,4 +64,4 @@ public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<Arr
         }
 ```
 
-(![](images/Android/personalInfo.png)
+![](images/Android/personalInfo.png)
