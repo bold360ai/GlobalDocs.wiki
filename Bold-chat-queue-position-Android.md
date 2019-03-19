@@ -4,9 +4,9 @@ When user starts a bold chat session until and agent is assigned to the users ch
 User can end the chat while in the queue (`StateEvent.InQueue`) or while waiting for acceptance (`StateEvent.Pending`). The user will be presented with unavailability form if enabled otherwise a message.
 
 ### How to enable support
-1. Enable "automatic distribution" is bold console.   
+1. Enable `[automatic distribution]` in bold console.   
 Some configurations can be changed, like queue limit, agent concurrent chat limit etc.
-2. Enable `Show queue position` in order to be notified on user position in queue.
+2. Enable `[Show queue position]` in bold console, in order to be notified on user position in queue.
 
 ### Queue Component
 Queue position UI display is provided by the SDK. The component can be configured (text size font etc) or be override if programmer wants his own implementation.
