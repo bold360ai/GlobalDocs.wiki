@@ -1,0 +1,89 @@
+# Bold chat Queue
+## Info
+When user starts a bold chat session until and agent is assigned to the users chat and accept it . the chat can be added to a queue. When previous chats will end the users chat will be promoted in the queue until position 0, means the chat is no longer in the queue and the chat is waiting for agent acceptance.
+User can end the chat while in the queue (`StateEvent.InQueue`) or while waiting for acceptance (`StateEvent.Pending`). The user will be presented with unavailability form if enabled otherwise a message.
+
+### How to enable support
+1. Enable "automatic distribution" is bold console.   
+Some configurations can be changed, like queue limit, agent concurrent chat limit etc.
+2. Enable `Show queue position` in order to be notified on user position in queue.
+
+### Queue Component
+Queue position UI display is provided by the SDK. The component can be configured (text size font etc) or be override if programmer wants his own implementation.
+`QueueCmpAdapter` interface should be implemented by the overriding component.    
+
+#### How to Configure
+provide `configure` method for `ChatUIProvider.queueCmpUIProvider`
+```kotlin
+chatUIProvider.queueCmpUIProvider.configure = { adapter -> 
+    adapter.setBackground(drawable)
+    adapter.setStyleConfig(StyleConfig(12, context.resources.getColor(R.color.colorTextLight)))
+...
+}
+```
+#### How to override
+Set a new `QueueFactory` implementation for the overrideFactory member.
+```kotlin
+chatUIProvider.queueCmpUIProvider.overrideFactory = MyQueueFactory()
+
+class LoggerQueueFactory : QueueFactory{
+    
+    val tag = "QueueCmpLogger"
+
+    override fun create(context: Context): QueueCmpAdapter {
+        return object :QueueCmpAdapter{
+            override fun setStyleConfig(styleConfig: StyleConfig) {
+                Log.i(tag, "got styleConfig: $styleConfig")
+            }
+
+            override fun setBackground(background: Drawable?) {
+                 Log.i(tag, "got background drawable: $background")
+            }
+
+            override fun setPosition(left: Int, top: Int, right: Int, bottom: Int) {
+                 Log.i(tag, "got cmp position: [$left,$right,$")
+            }
+
+            override fun positionOnTop() {
+                  Log.i(tag, "got position cmp at top")
+            }
+
+            override fun enable(enable: Boolean) {
+                  Log.i(tag, "got enable = $enable")
+            }
+
+            override fun getNotifier(): Notifiable? {
+                  return object : Notifiable {
+                       override fun onNotify(notification: Notification, dispatcher: DispatchContinuation) {
+                           if (notification.notification == Notifications.QueuePosition) {
+                               val data = notification.data as? Map<String, Any>
+                               data?.run {
+                                   Log.i(tag, "got position update: position=${data["position"]}, enableCancel=${data["enableCancel"]}")
+                               }
+                            }
+                       }
+
+                       override fun notifications(): ArrayList<String> {
+                           return arrayListOf(Notifications.QueuePosition)
+                       }
+                    }
+              }
+
+              override var onCancelWait : (()->Unit)? = {
+                  Log.i(tag, "user wants to cancel waiting in queue")
+              }
+
+              override fun clear() {
+                  Log.i(tag, "activating clear")
+              }
+
+              override fun pause() {
+                  Log.i(tag, "activating pause")
+              }
+
+          }
+     }
+}
+
+```
+
