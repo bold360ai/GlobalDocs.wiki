@@ -6,7 +6,7 @@ User can end the chat while in the queue (`StateEvent.InQueue`) or while waiting
 ### How to enable support
 1. Enable `[automatic distribution]` in bold console.   
 Some configurations can be changed, like queue limit, agent concurrent chat limit etc.
-2. Enable `[Show queue position]` in bold console, in order to be notified on user position in queue.
+2. Enable `[Show queue position]` in bold console, in order to be notified of user position in queue.
 
 ### Queue Component
 Queue position UI display is provided by the SDK. The component can be configured (text size font etc) or be override if programmer wants his own implementation.
