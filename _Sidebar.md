@@ -98,7 +98,7 @@ Typing Indication</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android">
-Typing Indication</a>
+Chat queue position</a>
 </li>
 <ul>
 </details>
