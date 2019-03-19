@@ -17,6 +17,13 @@ Once the chat creation has started, StateEvent will be passed on method `onChatS
 When the chat was successfully started (not yet accepted by agent) a `StateEvent.Started` event will be passed.   
 At this point the User can start posting messages on the chat, those will be received by the accepting agent.   
 
+#### Pending
+User chat was assigned to an agent, and waiting for an agent acceptance.
+
+#### InQueue
+User chat is in the waiting queue, and waiting to be assigned to an agent.   
+In this event the position in the queue is passed.
+
 #### Accepted
 When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.   
 
