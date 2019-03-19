@@ -21,5 +21,7 @@ chatUIProvider.queueCmpUIProvider.configure = { adapter ->
 ...
 }
 ```
+#### How to override
+Set a new implementation for the overrideFactory member.
 
 
