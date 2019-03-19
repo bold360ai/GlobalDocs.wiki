@@ -96,6 +96,10 @@ File Upload</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/TypingIndicationAndroid">
 Typing Indication</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold chat queue position Android">
+Typing Indication</a>
+</li>
 <ul>
 </details>
 <br>
