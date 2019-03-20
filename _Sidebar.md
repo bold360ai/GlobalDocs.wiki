@@ -101,7 +101,7 @@ Typing Indication</a>
 Chat queue position</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/SkippingPrechat">
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
 Skip Prechat Form</a>
 </li>
 <ul>
