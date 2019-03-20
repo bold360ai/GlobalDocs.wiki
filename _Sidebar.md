@@ -100,6 +100,10 @@ Typing Indication</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android">
 Chat queue position</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/SkippingPrechat">
+Skipping Prechat</a>
+</li>
 <ul>
 </details>
 <br>
