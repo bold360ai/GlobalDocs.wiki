@@ -1,6 +1,6 @@
 > This article will help you to preform seamless pre-chat info submission
 
-## SkipPrechat
+## Skip Prechat form
 
 In order to skip the prechat, add the following implementation:
 
