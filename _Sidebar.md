@@ -102,7 +102,7 @@ Chat queue position</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/SkippingPrechat">
-Skipping Prechat</a>
+Skip Prechat Form</a>
 </li>
 <ul>
 </details>
