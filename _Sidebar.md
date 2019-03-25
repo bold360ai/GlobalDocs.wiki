@@ -89,6 +89,10 @@ Notifications Subscription</a>
 Chat View Customizations</a>
 </li>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Configurable-components-Android">
+Chat components</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
 File Upload</a>
 </li>
