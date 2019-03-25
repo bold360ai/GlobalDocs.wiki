@@ -1,8 +1,8 @@
-> This article will help you display and override the typing indecation view. 
+> This article will help you display and override the typing indication view. 
 
 ## Disable The Typing indication
 
-The defualt state of the typing indication is `enabled`. In order to disable it, add `.disableTypingIndication()` at the current `ConversationSettings`.
+The default state of the typing indication is `enabled`. In order to disable it, add `.disableTypingIndication()` at the current `ConversationSettings`.
 
 ## Typing indication Notifications
 
