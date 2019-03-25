@@ -18,5 +18,5 @@ IncomingElementUIProvider incomingUIProvider = uiProvider.getChatElementsUIProvi
     }
 });
 ```
-> In order to change the readmore written text override string resource with id "R.string.read_more"
+> In order to change the "readmore" indication written text, override string resource with id "R.string.read_more"
    
