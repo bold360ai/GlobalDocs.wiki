@@ -17,7 +17,7 @@ provide `configure` method for `ChatUIProvider.queueCmpUIProvider`
 ```kotlin
 chatUIProvider.queueCmpUIProvider.configure = { adapter -> 
     adapter.setBackground(drawable)
-    adapter.setStyleConfig(StyleConfig(12, context.resources.getColor(R.color.colorTextLight)))
+    adapter.setTextStyle(StyleConfig(12, context.resources.getColor(R.color.colorTextLight)))
 ...
 }
 ```
@@ -32,7 +32,7 @@ class LoggerQueueFactory : QueueFactory{
 
     override fun create(context: Context): QueueCmpAdapter {
         return object :QueueCmpAdapter{
-            override fun setStyleConfig(styleConfig: StyleConfig) {
+            override fun setTextStyle(styleConfig: StyleConfig) {
                 Log.i(tag, "got styleConfig: $styleConfig")
             }
 
@@ -40,11 +40,11 @@ class LoggerQueueFactory : QueueFactory{
                  Log.i(tag, "got background drawable: $background")
             }
 
-            override fun setPosition(left: Int, top: Int, right: Int, bottom: Int) {
+            override fun setLocation(left: Int, top: Int, right: Int, bottom: Int) {
                  Log.i(tag, "got cmp position: [$left,$right,$")
             }
 
-            override fun positionOnTop() {
+            override fun locateOnTop() {
                   Log.i(tag, "got position cmp at top")
             }
 
@@ -67,10 +67,6 @@ class LoggerQueueFactory : QueueFactory{
                            return arrayListOf(Notifications.QueuePosition)
                        }
                     }
-              }
-
-              override var onCancelWait : (()->Unit)? = {
-                  Log.i(tag, "user wants to cancel waiting in queue")
               }
 
               override fun clear() {
