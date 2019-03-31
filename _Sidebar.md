@@ -35,6 +35,10 @@ Chat Lifecycle</a>
 Present Forms</a>
 </li>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/LiveChatQueuePositioniOS">
+Chat Queue Position</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatViewConfigurationIOS">
 Chat View Customizations</a>
 </li>
