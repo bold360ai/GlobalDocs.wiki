@@ -73,6 +73,10 @@ File Upload</a>
 <summary>Advanced Topics</summary>
 <ul>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/On-load-messages-injection-Android">
+On load messages</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Personal_Information">
 Personal Information</a>
 </li>
