@@ -7,7 +7,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 * Support skip `prechat` including extra params.
 * Support queue position component on live chat with agent.
 
-#### Breaking Changes
+>Note: This version contains **breaking changes**
 
 Class name `AccountParams` was replaced by `BotAccount`.
 
