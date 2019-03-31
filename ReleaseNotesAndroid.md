@@ -1,3 +1,31 @@
+### Version: 3.2.3
+
+**In this version:**
+
+1. Bold Chat - Support "Skip prechat" and extra data configurations provided by app side.
+   https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form
+
+2. Bold Chat - Support queue position indication display Queue position UI is both configurable and overridable.
+   https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android
+
+3. LifeCycle events - There were added 2 new state events.
+   - InQueue - raised when chat enters the queue
+   - Pending - raised when chat was assigned to an agent but not yet accepted.
+
+4. Base design implementation for "readmore" indication over the bubbles. 
+   Support configurations change of the readmore indication.
+   - Full article screen redesign, channels redesign.
+
+```gradle
+implementation "com.nanorep.core:sdkcore:3.2.3"
+implementation "com.nanorep.conversation:engine:3.2.3"
+implementation "com.nanorep.conversation:chatintegration:3.2.3"
+implementation "com.nanorep.conversation:ui:3.2.3"
+implementation "com.nanorep.core:accessibility:3.2.2"
+```
+
+---
+
 ### Version 3.2.2
 Release date March 13, 2019
    
