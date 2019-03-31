@@ -17,6 +17,7 @@ fun onChatStateChanged(stateEvent: StateEvent)
 | Pending   | User chat was assigned to an agent, and waiting for an agent acceptance.                                                                                                                                                      |
 | InQueue   | User chat is in the waiting queue, and waiting to be assigned to an agent.,In this event the position in the queue is passed.                                                                                                 |
 | Accepted  | When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.                                                                             |
+| Ending    | When the chat started ending process an event `StateEvent.Ending` will be passed.                                                                                                                                             |
 | Ended     | When the chat was ended an event `StateEvent.Ended` will be passed.                                                                                                                                                           |
 
 ### There are 2 extra events that will be passed to `onChatStateChanged`:
