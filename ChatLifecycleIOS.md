@@ -2,6 +2,18 @@
 
 ## Lifecycle Events
 
+| Name            | Description                                                                                                                        |
+|-----------------|------------------------------------------------------------------------------------------------------------------------------------|
+| ChatPreparing   | Initial state, once the chat creation has started.                                                                                 |
+| ChatStarted     | When the chat was successfully started (not yet accepted by agent). At this point the User can start posting messages on the chat. |
+| ChatPending     | User chat was assigned to an agent, and waiting for an agent acceptance.                                                           |
+| ChatInQueue     | User chat is in the waiting queue, and waiting to be assigned to an agent. In this event the position in the queue is passed.      |
+| ChatAccepted    | Agent accepted & Live chat started.                                                                                                |
+| ChatEnding      | Live Chat ending.                                                                                                                  |
+| ChatEnded       | Live Chat ended.                                                                                                                   |
+| ChatUnavailable | Live Chat unavailable.                                                                                                             |
+
+
 To get lifecycle events firstly register to `ChatControllerDelegate` then implement `didUpdate` method.
 
 >ChatStateEvent: To get `ChatStateEvent` options open `ChatStateEvent.h` file.
