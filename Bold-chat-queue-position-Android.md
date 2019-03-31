@@ -1,3 +1,5 @@
+> This article will explain how to enable queue component and configure/ override it.
+
 # Bold chat Queue
 ## Info
 When user starts a bold chat session, until an agent is assigned to the user's chat and accept it, the chat can be added to a queue.
