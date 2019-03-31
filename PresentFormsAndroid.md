@@ -52,11 +52,11 @@ BoldAccount boldAccount = new BoldAccount(bold api key)
 boldAccount.skipPrechat();
 ```
 
-### Adding Department as extra data
+### Adding extra data
 
-While skippping the prechat, the department is the agent's default department.
-In order to set another deparment, add the following at the BoldAccount creation:
+When skipping prechat is used, you can provide some details regarding the account by using the accounts `extraData`
 
 ```Java
-boldAccount.addExtraData(new Pair<>(VisitorDataKeys.Department, bold department code));
+boldAccount.addExtraData(new Pair<>(VisitorDataKeys.Department, department_id));
 ```
+[see available fields here](https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration_chat_session.html)
