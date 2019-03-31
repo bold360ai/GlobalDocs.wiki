@@ -1,3 +1,16 @@
+### Version 3.3.1
+
+Release date: March 31, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+* Support skip `prechat` including extra params.
+* Support queue position component on live chat with agent.
+
+#### Breaking Changes
+
+Class name `AccountParams` was replaced by `BotAccount`.
+
 ### Version 3.3.0
 
 Release date: March 14, 2019
