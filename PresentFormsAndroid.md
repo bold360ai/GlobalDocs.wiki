@@ -24,8 +24,8 @@ When a form should be displayed, the `presentForm` method will be called.
       ```kotlin
       formListener.onComplete(formData.form)
       ```
-      > **_NOTE:_** If called with `null` value, indicates there is no implementation for the form, and the    
-      SDK should display its default form, if available.   
+      > **_NOTE:_** If called with `null` value, indicates there is no implementation for the form, and the SDK 
+        should display its default form, if available.   
   
     - `onCancel` should be called if the form submission was canceled.
       ```kotlin
