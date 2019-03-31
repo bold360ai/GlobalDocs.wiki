@@ -1,7 +1,10 @@
 # Bold chat Queue
 ## Info
-When user starts a bold chat session until and agent is assigned to the users chat and accept it . the chat can be added to a queue. When previous chats will end the users chat will be promoted in the queue until position 0, means the chat is no longer in the queue and the chat is waiting for agent acceptance.
-User can end the chat while in the queue (`StateEvent.InQueue`) or while waiting for acceptance (`StateEvent.Pending`). The user will be presented with unavailability form if enabled otherwise a message.
+When user starts a bold chat session, until an agent is assigned to the user's chat and accept it, the chat can be added to a queue.
+ 
+When previous chats will end the user's chat will be promoted in the queue until position 0, means the chat is no longer in the queue and the chat is waiting for agent acceptance.
+
+> User can end the chat while in the queue with [life cycle state](https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_sdk_combined_android_adv_chat_lifecycle.html) (`StateEvent.InQueue`) or while waiting for acceptance (`StateEvent.Pending`). The user will be presented with unavailability form if enabled otherwise a message.
 
 ### How to enable support
 1. Enable `[automatic distribution]` in bold console.   
@@ -9,8 +12,9 @@ Some configurations can be changed, like queue limit, agent concurrent chat limi
 2. Enable `[Show queue position]` in bold console, in order to be notified of user position in queue.
 
 ### Queue Component
-Queue position UI display is provided by the SDK. The component can be configured (text size font etc) or be override if programmer wants his own implementation.
-`QueueCmpAdapter` interface should be implemented by the overriding component.    
+Queue position UI display is provided by the SDK. 
+>The component can be configured (text size font etc) or be override if programmer wants his own implementation.
+>`QueueCmpAdapter` interface should be implemented by the overriding component.    
 
 #### How to Configure
 provide `configure` method for `ChatUIProvider.queueCmpUIProvider`
