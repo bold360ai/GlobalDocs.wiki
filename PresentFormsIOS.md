@@ -76,6 +76,26 @@ self.delegate.submitForm(brandedForm)
 ```swift
 self.delegate.didDismissForm(self)
 ```
+
+## How to skip Prechat Form
+
+In order to skip the prechat, add the following implementation:
+
+```swift
+let account = LiveAccount()
+account.apiKey = "{YOUR_API_KEY}"
+account.shouldDisablePreChat = skipPrechat.isOn
+```
+
+### Adding extra data
+
+When skipping prechat is used, you can provide some details regarding the account by using the accounts `extraData`
+
+```swift
+account.info = ["department":"{DEPARTMENT_ID}","name": "{NAME}"]
+
+```
+[see available fields here](https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration_chat_session.html)
  
 ### Code Sample
 
