@@ -9,7 +9,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 >Note: This version contains **breaking changes**
 
-Class name `AccountParams` was replaced by `BotAccount`.
+* Class name `AccountParams` was replaced by `BotAccount`.
 
 ### Version 3.3.0
 
