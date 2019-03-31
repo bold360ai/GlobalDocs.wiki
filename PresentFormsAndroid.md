@@ -37,93 +37,11 @@ When a form should be displayed, the `presentForm` method will be called.
    //passing FormProvider 
    ChatController.Builder(getContext()).formProvider(FormProviderImpl)...build(...)
    ```
-
   
 
+* **[Checkout implementation example](https://github.com/bold360ai/bold360ai-mobile-samples).**
 
 ---
-## Implementation example
-
-### Form Implementation
-
-```kotlin
-interface FormPresenter {
-    fun build()
-    fun submit()
-}
-
-class PreChatFormDummy: Fragment(), FormPresenter {
-
-    private var data: FormData? = null
-    private var isSubmitted = false
-    private var listener: WeakReference<FormListener>? = null
-
-    companion object {
-        @JvmStatic fun create(data: FormData, listener: FormListener) : Fragment {
-            return FormDummy().apply {
-                this.data = data
-                this.listener = listener.weakRef()
-            }
-        }
-    }
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-    return inflater.inflate(R.layout.prechat_layout, container, false)
-}
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        build()
-    }
-
-    override fun build() {
-        .....
-        update the formData.form with form field listeners
-    }
-
-    override fun submit() {
-        isSubmitted = true
-        listener?.get()?.onComplete(data?.chatForm)
-        fragmentManager?.popBackStack()
-    }
-
-     override fun onStop() {
-
-        if (!isSubmitted) {
-            listener?.get()?.onCancel(data?.formType)
-        }
-
-        super.onStop()
-    }
-}
-```
-
-#### The `FormProvider` interface Implementation
-
-```java
-    @Override
-    public void presentForm(@Nullable FormData formData, @Nullable FormListener formListener) {
-
-        // Demo implementation - present a dummy form :
-
-         if (formData != null) {
-            Fragment fragment = null;
-            if (formData instanceof PreChatData) {
-                fragment = FormDummy.create(formData, callback)
-            } else if (formData instanceof PostChatData) {
-                .....
-            }
-
-            getFragmentManager()
-                    .beginTransaction()
-                    .add(R.id.content_main, fragment)
-                    .addToBackStack(null)
-                    .commit();
-        }
-
-    }
-```
 
 ## How to skip Prechat Form
 
