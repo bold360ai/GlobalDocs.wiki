@@ -125,7 +125,7 @@ class PreChatFormDummy: Fragment(), FormPresenter {
     }
 ```
 
-### How to skip Prechat Form
+## How to skip Prechat Form
 
 In order to skip the prechat, add the following implementation:
 
@@ -134,7 +134,7 @@ BoldAccount boldAccount = new BoldAccount(bold api key)
 boldAccount.skipPrechat();
 ```
 
-#### Adding Department as extra data
+### Adding Department as extra data
 
 While skippping the prechat, the department is the agent's default department.
 In order to set another deparment, add the following at the BoldAccount creation:
