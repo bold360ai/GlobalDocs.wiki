@@ -10,31 +10,21 @@ fun onChatStateChanged(stateEvent: StateEvent)
 
 ## Lifecycle Events
 
-#### Preparing
-Once the chat creation has started, StateEvent will be passed on method `onChatStateChanged` with state `StateEvent.Preparing`
+| Name      | Description                                                                                                                                                                                                                   |
+|-----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Preparing | Once the chat creation has started, `StateEvent` will be passed on method `onChatStateChangedwith` state `StateEvent.Preparing`                                                                                               |
+| Started   | When the chat was successfully started (not yet accepted by agent) a `StateEvent.Started` event will be passed.,At this point the User can start posting messages on the chat, those will be received by the accepting agent. |
+| Pending   | User chat was assigned to an agent, and waiting for an agent acceptance.                                                                                                                                                      |
+| InQueue   | User chat is in the waiting queue, and waiting to be assigned to an agent.,In this event the position in the queue is passed.                                                                                                 |
+| Accepted  | When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.                                                                             |
+| Ended     | When the chat was ended an event `StateEvent.Ended` will be passed.                                                                                                                                                           |
 
-#### Started
-When the chat was successfully started (not yet accepted by agent) a `StateEvent.Started` event will be passed.   
-At this point the User can start posting messages on the chat, those will be received by the accepting agent.   
+### There are 2 extra events that will be passed to `onChatStateChanged`:
 
-#### Pending
-User chat was assigned to an agent, and waiting for an agent acceptance.
-
-#### InQueue
-User chat is in the waiting queue, and waiting to be assigned to an agent.   
-In this event the position in the queue is passed.
-
-#### Accepted
-When an agent accepted the users chat initiation, an event will be passed `StateEvent.Accepted`. Agent will receive all previous posted messages.   
-
-#### Ended
-When the chat was ended an event `StateEvent.Ended` will be passed.
-
-#### There are 2 extra events that will be passed to `onChatStateChanged`:
-- #### ChatWindowLoaded   
-  will be triggered once the chat fragment was loaded and ready to display chat elements and receive injections.
-- #### ChatWindowDetached 
-  Will be triggered once the chat window should be removed from its activity. (triggered when all active chats were terminated or when user _"backed"_ from the chat screen)
+| Name               | Description                                                                                                                                                                |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ChatWindowLoaded   | will be triggered once the chat fragment was loaded and ready to display chat elements and receive injections.                                                             |
+| ChatWindowDetached | Will be triggered once the chat window should be removed from its activity. (triggered when all active chats were terminated or when user _"backed"_ from the chat screen) |
 
 **To end current chat** use `chatcontroller.endChat` method. If you don't want to display the postChat form activate this method with forceClose = true, `chatController.endChat(true)`   
 
