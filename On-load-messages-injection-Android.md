@@ -1,5 +1,5 @@
 # Welcome message
-<### "On load article" How to configure:
+### "On load article" How to configure:
 <img alt='Define "on load" article in console' src='images/Android/welcome_article_console.png' width=90%/>
 
 Once configured, article id will be accessible on `cnf` response under `onloadQuestionId` property.   
