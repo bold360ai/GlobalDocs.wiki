@@ -4,7 +4,7 @@
 
 The default state of the end live chat support component is `enabled`. In order to disable it, add `.disableEndLiveChatSupport()` at the current `ConversationSettings`.
 
-## Customising the Typing indication UI component
+## Customising the `End Live Chat Support` UI component
 
 The live chat support component is a part of the `Chat Bar`.
 Configuration and override of the `ChatBarCmpUiProvider()` is available.
