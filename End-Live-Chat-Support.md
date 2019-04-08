@@ -1,20 +1,11 @@
-> This article will help you display and override the typing indication view. 
+> This article will help you apply the `End Live Chat Support` component and override/configure it. 
 
-## Disable The Typing indication
+## Disable The end chat support
 
-The default state of the typing indication is `enabled`. In order to disable it, add `.disableTypingIndication()` at the current `ConversationSettings`.
-
-## Typing indication Notifications
-
-There are Notifications that being sent on typing state change.
-For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/NotificationsSubscriptionAndroid)
+The default state of the end live chat support component is `enabled`. In order to disable it, add `.disableEndLiveChatSupport()` at the current `ConversationSettings`.
 
 ## Customising the Typing indication UI component
 
-Configuration and override of the `TypingUIProvider()` is available.
+The live chat support component is a part of the `Chat Bar`.
+Configuration and override of the `ChatBarCmpUiProvider()` is available.
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
-
-### Typing indication ui components
-
-The typing indication can have text and a drawable.
-The drawable can be an AnimatedVector drawable, as explained at the [Android Developers](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable) website
