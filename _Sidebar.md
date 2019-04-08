@@ -105,7 +105,7 @@ Chat components</a>
 File Upload</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/TypingIndicationAndroid">
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Typing-Indication-Android">
 Typing Indication</a>
 </li>
 <li>
