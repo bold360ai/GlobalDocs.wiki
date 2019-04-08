@@ -6,6 +6,6 @@ The default state of the end live chat support component is `enabled`. In order 
 
 ## Customising the end chat support UI component
 
-The live chat support component is a part of the `Chat Bar`.
+The live chat support component is a part of the **`Chat Bar`**.
 Configuration and override of the `ChatBarCmpUiProvider()` is available.
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
