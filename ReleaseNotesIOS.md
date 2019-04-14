@@ -1,3 +1,11 @@
+### Version 3.3.2
+
+Release date: April 14, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+* Icon Positioning
+
 ### Version 3.3.1
 
 Release date: March 31, 2019
