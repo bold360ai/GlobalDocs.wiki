@@ -44,6 +44,21 @@ self.chatController.viewConfiguration.incomingLiveConfig.customFont = font
 
 ```
 
-### Code Sample
+## Avatar Positioning 
 
-[bold360ai samples](https://github.com/bold360ai/bold360ai-mobile-samples)
+`ChatElementConfiguration` has a property `avatarPosition` of type `AvatarPosition` the default value for outgoing element is `AvatarPositionBottomLeft` and for incoming element is `AvatarPositionBottomRight` for changing the position:
+
+```swift
+self.chatController.viewConfiguration.incomingBotConfig.avatarPosition = .topLeft
+```
+
+### Avatar Position Options
+
+``` Objective C
+typedef NS_ENUM(NSInteger, AvatarPosition) {
+    AvatarPositionTopLeft,
+    AvatarPositionBottomLeft,
+    AvatarPositionTopRight,
+    AvatarPositionBottomRight
+};
+```
