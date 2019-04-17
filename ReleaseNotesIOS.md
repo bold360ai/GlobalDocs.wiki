@@ -1,3 +1,12 @@
+### Version 3.3.9
+
+Release date: April 17, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+ 
+* Support all chat view controller attachments (modal, navigation, child vc...).
+* Framework stabilization.
+
 ### Version 3.3.2
 
 Release date: April 14, 2019
