@@ -16,7 +16,6 @@ Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
 In order to set a starting context use the following:
 HashMap nrContext = new HashMap<String, String>();
 nrContext.put("ContextKey", "ContextValue");
-params.setContext(nrContext);
    
 > **<U>To start chat with Bold create `BoldAccount`:</U>**
 
