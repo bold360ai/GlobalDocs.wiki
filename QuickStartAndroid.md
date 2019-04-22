@@ -12,12 +12,11 @@ Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
 ```  
 ###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(madatory), CONTEXT_MAP(optional)</sup> 
 
-/*
+>CONTEXT_MAP:
 In order to set a starting context use the following:
 HashMap nrContext = new HashMap<String, String>();
 nrContext.put("ContextKey", "ContextValue");
 params.setContext(nrContext);
-*/
    
 > **<U>To start chat with Bold create `BoldAccount`:</U>**
 
