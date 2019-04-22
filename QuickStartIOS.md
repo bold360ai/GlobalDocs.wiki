@@ -78,6 +78,15 @@ extension ViewController {
 }
 ```
 
+#### Use Context
+
+Context is a key-value parameter, so when you create the `BotAccount` object you can set NSDictionary which contains the related context.
+
+``` swift
+// Using the context:
+botAccount.context = ["someKey": "someValue"]
+```
+
 ### Add Chat View Controller by Implementing Delegate Methods  
 
 >swift
