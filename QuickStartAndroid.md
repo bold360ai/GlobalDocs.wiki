@@ -10,7 +10,7 @@
 Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
                         KNOWLEDGE_BASE, SERVER, CONTEXT_MAP);
 
-// Context example:
+// CONTEXT_MAP example:
 HashMap nrContext = new HashMap<String, String>();
 nrContext.put("ContextKey", "ContextValue");
 ```  
