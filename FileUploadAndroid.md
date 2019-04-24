@@ -10,16 +10,15 @@ At the conversation settings, the defualt state of the File Upload is `enabled`.
 
 1. create a custom `FileUploadProvider` that would implement the `UploadProvider` Interface.
 
-2. In order to pass the instance of the `callback` ones can use an interface as presented at the implementation suggestion below.
+2. In order to pass the instance of the `UploadListener` callback ones can use an interface as presented at the implementation suggestion below.
+>`UploadListener` - The file upload completion which includes:
+`onComplete` and `onError`
 
 3. Implement `uploadFile` provider function.
 
 4. Add the created upload provider to the controller builder:
 
 `.uploadProvider(customFileUploadProvider)`.
-
->`UploadListener` - The file upload completion which includs:
-`onComplete` and `onError`
 
 ## Code Example
 
