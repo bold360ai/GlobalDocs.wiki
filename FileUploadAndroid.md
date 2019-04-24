@@ -1,33 +1,86 @@
 > This article will help you to upload file with your own implementation.
 
+## Controlling the File Upload icon Presentation
+
+The file upload icon presentation is dependant on the app's `conversation settings` which needs to support file upload and the bold console configuration.
+
+At the conversation settings, the defualt state of the File Upload is `enabled`. In order to disable it, add `.disableFileUpload()`.
+
 ## Custom File Upload Implementation
 
-1. The defualt state of the typing indication is `enabled`. In order to disable it, add `.disableFileUpload()` at the current `ConversationSettings`.
+1. create a custom `FileUploadProvider` that would implement the `UploadProvider` Interface.
 
-2. create a custom FileUploadProvider class that would implement the UploadProvider Interface.
-Implement `uploadFile` provider function.
+2. In order to pass the instance of the `callback` ones can use an interface as presented at the implementation suggestion below.
+
+3. Implement `uploadFile` provider function.
+
+4. Add the created upload provider to the controller builder:
+
+`.uploadProvider(customFileUploadProvider)`.
 
 >`UploadListener` - The file upload completion which includs:
 `onComplete` and `onError`
 
+## Code Example
+
 ```java
- private class CustomFileUploadProvider implements UploadProvider  {
+static final int FILE_CHOOSER_REQUEST_CODE = randome int;
 
-        @Override
-        public void uploadFile(@NotNull UploadListener callback) {
+CustomFileUploadProvider customFileUploadProvider = new CustomFileUploadProvider();
 
-            // Here, open the file picker and select a file
-            // After the file has been successfully uploaded:
-            callback.onComplete("file " + filePath + "submitted successfully");
+interface uploadListenerProvider {
+    UploadListener getUploadListener();
+}
 
-            // if there was an error:
-            callback.onError(new NRError("444", "file upload failure"));
+private class CustomFileUploadProvider implements uploadListenerProvider, UploadProvider {
+
+    private UploadListener callback;
+
+    @Override
+    public UploadListener getUploadListener() {
+        return callback;
+    }
+
+    @Override
+    public void uploadFile(@NotNull UploadListener callback) {
+        this.callback = callback;
+
+    // Taken from: Android Documentation - https://developer.android.com/guide/topics/providers/document-provider#search:
+
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+        intent.setType("image/*");
+
+        startActivityForResult(intent, READ_REQUEST_CODE);
+    }
+}
+
+@Override
+public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
+    super.onActivityResult(requestCode, resultCode, resultData);
+
+    if (requestCode == FILE_CHOOSER_REQUEST_CODE && resultCode == RESULT_OK && resultData != null) {
+
+        Uri fileUri = resultData.getData();
+
+        if (fileUri != null && customFileUploadProvider != null) {
+            UploadListener uploadListener = customFileUploadProvider.getUploadListener();
+            if (uploadListener != null) {
+                uploadListener.onComplete(fileUri);
+            }
         }
     }
-```
+}
 
-3. Add the created upload provider to the controller builder:
-`.uploadProvider(customFileUploadProvider)`.
+
+ChatController.Builder chatBuider = new ChatController.Builder(getContext())
+                ....
+
+                .uploadProvider(customUploadProvider)
+                ....
+```
 
 ## Customising the File Upload UI component
 
