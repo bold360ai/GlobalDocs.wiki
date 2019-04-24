@@ -14,7 +14,7 @@ At the conversation settings, the defualt state of the File Upload is `enabled`.
 >`UploadListener` - The file upload completion which includes:
 `onComplete` and `onError`
 
-3. Implement `uploadFile` provider function.
+3. Implement the `uploadFile` function in order to present the file chooser.
 
 4. Add the created upload provider to the controller builder:
 
