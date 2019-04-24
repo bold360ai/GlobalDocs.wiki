@@ -8,7 +8,7 @@
 ### Init chat with `Balance` scenario
 
 ```java
-    NRAccount account = new BotAccount();
+    BotAccount account = new BotAccount();
     account.setAccount("ACCOUNT");
     account.setApiKey("API KEY");
     account.setKnowledgeBase("KNOWLEDGEBASE");
@@ -25,7 +25,7 @@ When **missing entities** are requested by the SDK, it should be provided by the
 public void provide(@NonNull ArrayList<String> entities, @NonNull Completion<ArrayList<Entity>> onReady)
 ```
   
-2. Pass implementation on `ChatController` build. 
+2. Pass implementation on `ChatController` build.
    ```kotlin
    //passing EntitiesProvider 
    ChatController.Builder(getContext()).entitiesProvider(EntitiesProviderImpl)...build(...)
