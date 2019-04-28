@@ -1,3 +1,12 @@
+### Version 3.4.0
+
+Release date: April 28, 2019
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+ 
+* Support History
+* Support restore chat
+
 ### Version 3.3.9
 
 Release date: April 17, 2019
