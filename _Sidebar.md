@@ -20,10 +20,6 @@ Use Context</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PersonalInformationiOS">
 Personal Information</a>
 </li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
-History support</a>
-</li>
 <ul>
 </details>
 <li>
@@ -49,6 +45,10 @@ Error Handling</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadiOS">
 File Upload</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
+History support</a>
 </li>
 <br>
 <ul>
