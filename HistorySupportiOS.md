@@ -24,33 +24,30 @@ This section describes the different operations you can perform with the history
 ```
 @startuml
 
-== Load Conversation ==
+== Chat Initialization ==
 
-APP -> NRBotConfiguration: new
-APP -> NRBotConfiguration: set chatContentURL
-NRBotConfiguration --> APP: configuration
-APP -> NRConversationalViewController: new(accountParams)
-NRConversationalViewController --> APP: controller
+APP -> ChatController: init(Account)
+ChatController --> APP: chatController
 
 == Conform to protocol ==
 
-note over APP, NRConversationalViewController #aqua
+note over APP, ChatController #aqua
 	conform to HistoryProvider
 end note
 
-APP -> NRConversationalViewController: set historyProvider
+APP -> ChatController: setHistoryProvider(self)
 
 == Load History ==
 
-NRConversationalViewController -> APP: fetch
-APP --> NRConversationalViewController: array of history elements of type (StorableChatElement)
-NRConversationalViewController -> NRConversationalViewController: Loading History Elements
+ChatController -> APP: fetch
+APP --> ChatController: array of history elements of type (StorableChatElement)
+ChatController -> ChatController: Loading History Elements
 
 == Manage History ==
 
-NRConversationalViewController -> APP: store
+ChatController -> APP: store
 APP -> APP: Add item to DB
-NRConversationalViewController -> APP: update
+ChatController -> APP: update
 APP -> APP: Update item on DB
 
 @enduml
