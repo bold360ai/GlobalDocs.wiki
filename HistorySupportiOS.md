@@ -60,22 +60,12 @@ APP -> APP: Update item on DB
 
 The following classes/interfaces are the public API for history managment:
 
-* **`NRConversationalViewController`** - Use this class to set `HistoryProvider`.
+* **`ChatController`** - Use this class to set `HistoryProvider`.
 *  Implement **`StorableChatElement`** to have your own storable chat element. (**optional**) 
 
 ### Basic Implementation
 
-1. Create conversation view (`[NRConversationalViewController`)
-
-```swift
-let config: NRBotConfiguration = NRBotConfiguration()
-config.chatContentURL = URL.init({YOUR_CONTENT_URL})
-config.withNavBar = true
-
-let controller: NRConversationalViewController =
-NRConversationalViewController(accountParams: {YOUR_ACCOUNT_PARAMS})
-controller.configuration = config
-```
+1. Create conversation view (via `ChatController`)
 
 2. Conform to & Set `HistoryProvider`
  
@@ -102,8 +92,5 @@ func update(_ timestampId: TimeInterval, newTimestamp: TimeInterval, status: Sta
     print("update")
 }
 ``` 
-4. Present `NRConversationalViewController`
+4. Present Chat viewController.
 
-```swift
-self.present(controller, animated: true, completion: nil)
-```
