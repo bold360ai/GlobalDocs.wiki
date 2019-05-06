@@ -2,27 +2,28 @@
 
 ### Custom File Upload Implementation
 
-1. To have upload file implementation firstly register to `FileUploadProvider`.
+1. To have upload file implementation firstly register to `ChatControllerDelegate`.
 
 ```swift
-// Declare upload provider
-ViewController: FileUploadProvider
-// Set controller upload provider
-self.chatController.uploadProvider = self
+// Declare `ChatControllerDelegate`
+ViewController: ChatControllerDelegate
+// Set controller delegate
+self.chatController.delegate = self
 ```
 
-2. Implement `uploadFile` provider function.
+2. Implement `didClickUploadFile` optional delegate function.
 
 >`FileUploadInfo` - The info of uploaded file, should be provided by app.
 
 >`completionHandler` - File upload completion handler. 
 
 ```swift
-extension AccountViewController: FileUploadProvider {
-    func uploadFile(completionHandler: ((FileUploadInfo?) -> Void)!) {
+extension FileUploadDemoViewController: ChatControllerDelegate {
+    func didClickUploadFile(completionHandler: ((FileUploadInfo?) -> Void)!) {
         // Save the handler until file upload process ends
         self.uploadCompletionHandler = completionHandler;
         // Upload file
+        // Your own upload implementation.
         self.uploadFile("someFile")
     }
 }
