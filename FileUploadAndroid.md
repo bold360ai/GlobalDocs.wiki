@@ -35,7 +35,7 @@ class AppUploadProvider {
                     FILE_UPLOAD_REQUEST_CODE);
 
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(getContext(), com.nanorep.convesationui.R.string.FileChooserError, Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), R.string.FileChooserError, Toast.LENGTH_LONG).show();
         }
     }
 }
@@ -83,6 +83,6 @@ create a custom `FileUploadProvider` to handle the presentation of the file sele
 Configuration and override of the `UploadImage` is available at `UserInputUIProvider()`
 If one want to customize the upload view location, he would have to override the user input layout.
 
-#### Importent Note: The file upload container has to be an `ImageView` with the id: `upload_view`
+#### Important Note: The file upload container has to be an `ImageView` with the id: `upload_view`
 
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
