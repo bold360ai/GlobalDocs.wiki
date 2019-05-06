@@ -1,7 +1,5 @@
 > This article will help you to upload file with your own implementation.
 
-There are several ways to handle file upload:
-
 ## File upload default usage
 
 There is a notification `UserEvent.ActionFileUpload` that is being sent from the SDK when the SDK's button is being clicked.
