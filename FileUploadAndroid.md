@@ -1,58 +1,44 @@
 > This article will help you to upload file with your own implementation.
 
-## Controlling the File Upload icon Presentation
+There are several ways to handle file upload:
 
-The file upload icon presentation is dependant on the app's `conversation settings` which needs to support file upload and the bold console configuration.
+## File upload default usage
 
-At the conversation settings, the defualt state of the File Upload is `enabled`. In order to disable it, add `.disableFileUpload()`.
+There is a notification `UserEvent.ActionFileUpload` that is being sent from the SDK when the SDK's button is being clicked.
 
-## Custom File Upload Implementation
+For farther information about the notification subscription [click here](NotificationsSubscriptionAndroid)
 
-1. create a custom `FileUploadProvider` that would implement the `UploadProvider` Interface.
+## Custom upload button
 
-2. In order to pass the instance of the `UploadListener` callback ones can use an interface as presented at the implementation suggestion below.
->`UploadListener` - The file upload completion which includes:
-`onComplete` and `onError`
+The customer can implement his own upload button but he should hide the SDK's button.
 
-3. Implement the `uploadFile` function in order to present the file chooser.
-
-4. Add the created upload provider to the controller builder:
-
-`.uploadProvider(customFileUploadProvider)`.
-
-## Code Example
+In order to hide the SDK's `FileUpload` component, add the following at the apps `ChatUIProvider`:
 
 ```java
-static final int FILE_CHOOSER_REQUEST_CODE = randome int;
+uiProvider.getUserInputUIProvider().setEnableUpload(false);
+```
 
-CustomFileUploadProvider customFileUploadProvider = new CustomFileUploadProvider();
+## Handle the upload
 
-interface uploadListenerProvider {
-    UploadListener getUploadListener();
-}
+The customer will handle the upload and notify the SDK when it has done by a `UploadEvent`.
+The `UploadEvent` inject a system message of the uploaded file.
 
-private class CustomFileUploadProvider implements uploadListenerProvider, UploadProvider {
+```java
+class AppUploadProvider {
 
-    private UploadListener callback;
-
-    @Override
-    public UploadListener getUploadListener() {
-        return callback;
-    }
-
-    @Override
-    public void uploadFile(@NotNull UploadListener callback) {
-        this.callback = callback;
-
-    // Taken from: Android Documentation - https://developer.android.com/guide/topics/providers/document-provider#search:
+    void pickFile() {
 
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-
+        intent.setType("*/*");
         intent.addCategory(Intent.CATEGORY_OPENABLE);
+        try {
+            startActivityForResult(
+                    Intent.createChooser(intent, "Select a File to Upload"),
+                    FILE_UPLOAD_REQUEST_CODE);
 
-        intent.setType("image/*");
-
-        startActivityForResult(intent, READ_REQUEST_CODE);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(getContext(), com.nanorep.convesationui.R.string.FileChooserError, Toast.LENGTH_LONG).show();
+        }
     }
 }
 
@@ -60,28 +46,41 @@ private class CustomFileUploadProvider implements uploadListenerProvider, Upload
 public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
     super.onActivityResult(requestCode, resultCode, resultData);
 
-    if (requestCode == FILE_CHOOSER_REQUEST_CODE && resultCode == RESULT_OK && resultData != null) {
-
+    if (requestCode == FILE_UPLOAD_REQUEST_CODE && resultCode == RESULT_OK && resultData != null) {
         Uri fileUri = resultData.getData();
 
-        if (fileUri != null && customFileUploadProvider != null) {
-            UploadListener uploadListener = customFileUploadProvider.getUploadListener();
-            if (uploadListener != null) {
-                uploadListener.onComplete(fileUri);
-            }
+        if (fileUri != null) {
+
+            // Upload with the app's upload handler from on from the SDK's upload button/ app's upload button:
+            AppUploadHandler uploadHandler = new AppUploadHandler();
+
+            uploadHandler.uploadFile(fileUri, new UploadCompletion(){
+                @Override
+                public void onError(@NotNull NRError error) {
+                    chatController.handleEvent(Upload, new UploadEvent(UploadEvent.failure, error.getReason()));
+                }
+
+                @Override
+                public void onComplete(String result) {
+                    chatController.handleEvent(Upload, new UploadEvent(UploadEvent.success, result));
+                }
+            });
         }
     }
 }
 
-
-ChatController.Builder chatBuider = new ChatController.Builder(getContext())
-                ....
-
-                .uploadProvider(customUploadProvider)
-                ....
+// custom upload implementation
+private class AppUploadHandler {
+    void uploadFile(Uri uri, UploadCompletion completion) {
+        completion.onComplete("The file " + uri.toString() + " has been uploaded");
+        // upload implementation with completion call
+    }
+}
 ```
 
-## Customising the File Upload UI component
+create a custom `FileUploadProvider` to handle the presentation of the file selection and invoking the `callback`.
+
+## Customizing the File Upload UI component
 
 Configuration and override of the `UploadImage` is available at `UserInputUIProvider()`
 If one want to customize the upload view location, he would have to override the user input layout.
