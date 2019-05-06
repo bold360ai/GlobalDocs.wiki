@@ -2,16 +2,7 @@
 
 ### Custom File Upload Implementation
 
-1. To have upload file implementation firstly register to `ChatControllerDelegate`.
-
-```swift
-// Declare `ChatControllerDelegate`
-ViewController: ChatControllerDelegate
-// Set controller delegate
-self.chatController.delegate = self
-```
-
-2. Implement `didClickUploadFile` optional delegate function.
+1. Implement `didClickUploadFile` optional delegate function.
 
 >`FileUploadInfo` - The info of uploaded file, should be provided by app.
 
