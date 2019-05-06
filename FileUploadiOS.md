@@ -20,7 +20,7 @@ extension FileUploadDemoViewController: ChatControllerDelegate {
 }
 ```
 
-3. Once file upload process was end call the handler with relevant information.
+2. Once file upload process was end call the handler with relevant information.
 
 ```swift
 let infoFile = FileUploadInfo()
