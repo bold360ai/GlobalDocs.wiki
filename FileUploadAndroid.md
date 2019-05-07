@@ -4,16 +4,35 @@
 
 There is a notification `UserEvent.ActionFileUpload` that is being sent from the SDK when the SDK's button has been pressed.
 
-For farther information about the notification subscription [click here](NotificationsSubscriptionAndroid)
+For farther information about the notification subscription [press here](NotificationsSubscriptionAndroid)
+
+#### Customizing the File Upload UI component
+
+Configuration and override of the `UploadImage` is available at `UserInputUIProvider()`
+If one want to customize the upload view location, he would have to override the user input layout.
+
+>*Important Note: The file upload container has to be an `ImageView` with the id: `upload_view`*
+
+For farther information about the chat customizations views, [press here](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
 
 ## Custom upload button
 
 The customer can implement his own upload button but he should hide the SDK's button.
 
-In order to hide the SDK's `FileUpload` component, add the following at the apps `ChatUIProvider`:
+#### Hiding the SDK's default File Upload component:
+
+In order to hide the default component, add the following to the apps `ChatUIProvider`.
 
 ```java
 uiProvider.getUserInputUIProvider().setEnableUpload(false);
+```
+
+#### Checking the Upload feature availability for the current scope:
+
+In order to check if the file upload feature is available for the current scope, the customer needs to use the `isEnable(feature name)` function at the ChatController.
+
+```java
+chatController.isEnabled(FileUploadFtr);
 ```
 
 ## Handle the upload
@@ -68,21 +87,23 @@ public void onActivityResult(int requestCode, int resultCode, Intent resultData)
 }
 
 // custom upload implementation
-private class AppUploadHandler {
-    void uploadFile(Uri uri, UploadCompletion completion) {
-        completion.onComplete("The file " + uri.toString() + " has been uploaded");
-        // upload implementation with completion call
+ private class AppUploadHandler {
+
+        void uploadFile(@NonNull Uri uri, UploadCompletion completion) {
+            
+            String fileName = uri.toString();
+            
+            Activity activity = getActivity();
+
+            if (activity != null) {
+                try (Cursor cursor = getActivity().getContentResolver().query(uri, null, null, null, null)) {
+                    if (cursor != null && cursor.moveToFirst()) {
+                        fileName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
+                    }
+                }
+                completion.onComplete("the file url for the file " + fileName);
+                // upload implementation with completion call
+            }
+        }
     }
-}
 ```
-
-create a custom `FileUploadProvider` to handle the presentation of the file selection and invoking the `callback`.
-
-## Customizing the File Upload UI component
-
-Configuration and override of the `UploadImage` is available at `UserInputUIProvider()`
-If one want to customize the upload view location, he would have to override the user input layout.
-
-#### Important Note: The file upload container has to be an `ImageView` with the id: `upload_view`
-
-For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
