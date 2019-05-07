@@ -43,6 +43,7 @@ The `UploadEvent` inject a system message of the uploaded file.
 ```java
 class AppUploadProvider {
 
+    // Start the file picker activity for result
     void pickFile() {
 
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -54,11 +55,12 @@ class AppUploadProvider {
                     FILE_UPLOAD_REQUEST_CODE);
 
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(getContext(), R.string.FileChooserError, Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), com.nanorep.convesationui.R.string.FileChooserError, Toast.LENGTH_LONG).show();
         }
     }
 }
 
+// Returned from the file picker activity
 @Override
 public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
     super.onActivityResult(requestCode, resultCode, resultData);
@@ -87,23 +89,23 @@ public void onActivityResult(int requestCode, int resultCode, Intent resultData)
 }
 
 // custom upload implementation
- private class AppUploadHandler {
+private class AppUploadHandler {
 
-        void uploadFile(@NonNull Uri uri, UploadCompletion completion) {
-            
-            String fileName = uri.toString();
-            
-            Activity activity = getActivity();
+    void uploadFile(@NonNull Uri uri, UploadCompletion completion) {
 
-            if (activity != null) {
-                try (Cursor cursor = getActivity().getContentResolver().query(uri, null, null, null, null)) {
-                    if (cursor != null && cursor.moveToFirst()) {
-                        fileName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
-                    }
+        String fileName = uri.toString();
+
+        Activity activity = getActivity();
+
+        if (activity != null) {
+            try (Cursor cursor = getActivity().getContentResolver().query(uri, null, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    fileName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
                 }
-                completion.onComplete("the file url for the file " + fileName);
-                // upload implementation with completion call
             }
+            completion.onComplete("the file url for the file " + fileName);
+            // upload implementation with completion call
         }
     }
+}
 ```
