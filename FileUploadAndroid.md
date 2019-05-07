@@ -2,7 +2,7 @@
 
 ## File upload default usage
 
-There is a notification `UserEvent.ActionFileUpload` that is being sent from the SDK when the SDK's button is being clicked.
+There is a notification `UserEvent.ActionFileUpload` that is being sent from the SDK when the SDK's button has been pressed.
 
 For farther information about the notification subscription [click here](NotificationsSubscriptionAndroid)
 
