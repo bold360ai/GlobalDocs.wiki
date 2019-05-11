@@ -1,5 +1,6 @@
 # Welcome message
 ### "On load article" How to configure:
+![](https://raw.githubusercontent.com/wiki/bold360ai/GlobalDocs/images/Android/welcome_article_console.png)
 <img alt='Define "on load" article in console' src='https://raw.githubusercontent.com/wiki/bold360ai/GlobalDocs/images/Android/welcome_article_console.png' width=90%/>
 
 Once configured, article id will be accessible on `cnf` response under `onloadQuestionId` property.   
