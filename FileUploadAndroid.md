@@ -41,7 +41,7 @@ MyUploader.uploadFile(fileUri){
 }
 ```
 
-### Checking the Upload feature availability for the current scope:
+### Checking Upload feature availability:
 
 In order to check if the file upload feature is available for the current scope, use `chatController.isEnable(ChatFeatures)` method.
 
