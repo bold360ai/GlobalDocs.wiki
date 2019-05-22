@@ -19,10 +19,13 @@ To do that, disable the display of the SDK trriger. <sub>(By default set to `tru
 ### 2. Define your file upload mechanisem 
 - **Use SDKs file uploader**
 When user selects the file to upload use `chatController.uploadFile` method, to upload the file via SDK uploader. Upload indication will be added to the chat automatically.
+In order to visualize more clearly the file type, set `type` property of the `FileUploadInfo` object. 
 ```kotlin
 //... user selected the file to upload
 
-chatController.uploadFile(fileUri){ uploadResults ->
+chatController.uploadFile(FileUploadInfo(context, fileUri).apply{
+    type = getFileType(...)
+}) { uploadResults ->
     //.... recieve the UploadResults and do whatever 
 } 
 ```
