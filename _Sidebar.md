@@ -117,8 +117,14 @@ Chat queue position</a>
 Skip Prechat Form</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/End-Live-Chat-Support">
-End Live Chat Support</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
+Skip Prechat Form</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTracking">
+User Tracking</a>
 </li>
 <ul>
 </details>
