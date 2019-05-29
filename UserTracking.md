@@ -6,7 +6,7 @@ In order to follow the user activity during the session, the SDK supplies a uniq
 
 ## Create a custom user ID
 
-In order to create a custom user ID, add it with the key *`user_id`* to the at the app's `SharedPreferences`.
+In order to create a custom user ID, add it with the key *`user_id`* to the app's `SharedPreferences`.
 
 ### Example:
 ```java
