@@ -117,7 +117,7 @@ Chat queue position</a>
 Skip Prechat Form</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTracking">
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTrackingAndroid">
 User Tracking</a>
 </li>
 <ul>
