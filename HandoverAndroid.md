@@ -2,25 +2,26 @@
 
 ## Introduction
 
-Handover is a chat session with a custom provider that is configured and controlled by the SDK's hosting app.
+Handover is a chat session with a custom provider that is configured and controlled by the hosting app.
 The Handover is being controlled by the app at a provided custom `ChatHandler`.
 
 `Chat handlers` are being used at the sdk in order to saperate the chat sessions between different providers such as `BotChat` and `BoldChat`.
+They handle the user actions and the chat events passed from the chat UI.
 
 ### The Chat handlers implement the `ChatUIHandler` interface
 
-- *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (ui interface instance)
+- *`val isLiveChat: Boolean`* - returns whether this handler is a livechat handler or a Bot (for Handover it should return true)
 
-- *`val isLiveChat: Boolean`* - returns weather this handler is a livechat handler or Bot (for Handover it should return true)
+- *`val isActive: Boolean`* - returns whether this handler is active or not
 
-- *`val isActive: Boolean`* - returns weather this handler is active or not
+- *`fun isEnabled(@ChatFeatures featureName: String): Boolean`* - Checks if a SDK feature is enabled for the current handler
 
-- *`fun isEnabled(@ChatFeatures featureName: String): Boolean`* - Checks if a SDK feature is enabled for the handler
+- *`fun getScope(): StatementScope`* - gets the current handler Scope
 
-- *`fun getScope(): StatementScope`* - gets the current StatementScope
+- *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (which is the ui interface instance)
 
-- *`fun startChat(accountInfo: AccountInfo?)`* - Commit actions when the chat has been started.
-The AccountInfo contains data that has been retrived from the server.
+- *`fun startChat(accountInfo: AccountInfo?)`* - Preform actions when the chat has been started.
+    The AccountInfo contains data that has been retrived from the server.
     usage example:
 
 ```java
@@ -36,21 +37,23 @@ The AccountInfo contains data that has been retrived from the server.
     }
 ```
 
-- *`fun endChat(forceClose: Boolean)`* - Commit actions before the handler is being distructed
+- *`fun endChat(forceClose: Boolean)`* - Commit actions when the chat ends (before the handler is being distructed)
     usage example:
 
-    ```java
+```java
     @Override
     public void endChat(boolean forceClose) {
         StateEvent endEvent = new StateEvent(Ended, getScope());
         listener.handleEvent(endEvent.getType(), endEvent);
     }
-    ```
+```
 
-- *`fun post(message: ChatStatement)`* - Here we get the message that the user typed at the sdk's input field.
+- *`fun post(message: ChatStatement)`* - Here we get the message that the user typed at the sdk's input
+    field.
     usage example:
 
-```java @Override
+```java
+    @Override
     public void post(@NotNull ChatStatement message){
         chatDelegate.injectOutgoing(message);
         chatDelegate.updateStatus(message.getTimestamp(), StatusOk); // can be delayed by the handover provider
@@ -97,14 +100,14 @@ As noted above, the Handover is being controlled from a class that implements th
 In order to add the implemented class to the SDK, add the next at the ChatController builder:
 
 ```java
- ChatController.Builder chatBuider = new ChatController.Builder(getContext())
-                ...
-                .chatHandoverHandler(customHandoverHandler);
-                ...
+    ChatController.Builder chatBuider = new ChatController.Builder(getContext())
+            ...
+            .chatHandoverHandler(customHandoverHandler);
+            ...
 ```
 
 ## Set a handover channel at the BoldAI console
 
-Follow the next channel example:
+In order to apply a Handover channel for the account, follow the next channel example:
 
 ![](images/Android/handoverChannel.png)
