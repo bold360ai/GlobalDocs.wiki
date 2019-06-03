@@ -18,11 +18,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         ...
-
-        SharedPreferences.Editor editor = getSharedPreferences("user_id", MODE_PRIVATE).edit();
-        editor.putString("user_id", "MY_CUSTOM_USER_ID");
-        editor.apply();
-        
+        Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
+                        KNOWLEDGE_BASE, SERVER, CONTEXT_MAP); 
+        account.userId("123");
         ...
     }
 }
