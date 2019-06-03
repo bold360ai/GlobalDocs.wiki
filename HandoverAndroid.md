@@ -5,7 +5,7 @@
 Handover is a chat session with a custom provider that is configured and controlled by the customer.
 The Handover is being controlled at the app by a provided custom `ChatHandler`.
 
-`Chat handlers` are being used at the SDK in order to saperate the chat sessions between different providers such as `BotChat` and `BoldChat`.
+`Chat handlers` are being used at the SDK in order to separate the chat sessions between different providers such as `BotChat` and `BoldChat`.
 They handle the user actions and the chat events passed from the chat UI.
 
 ### The Chat handlers implement the `ChatUIHandler` interface
@@ -21,7 +21,7 @@ They handle the user actions and the chat events passed from the chat UI.
 - *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (which is the ui interface instance)
 
 - *`fun startChat(accountInfo: AccountInfo?)`* - Preform actions when the chat has been started.
-    The AccountInfo contains data that has been retrived from the server.
+    The AccountInfo contains data that has been retrieved from the server.
     usage example:
 
 ```java
