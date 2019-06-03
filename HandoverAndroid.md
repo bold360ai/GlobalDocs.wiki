@@ -20,7 +20,7 @@ They handle the user actions and the chat events passed from the chat UI.
 
 - *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (which is the ui interface instance)
 
-- *`fun setListener(listener: EventListener?)`* - Sets the sdk listener which is used to pass events from the handler back to the SDK
+- *`fun setListener(listener: EventListener?)`* - Sets the SDK listener which is used to pass events from the handler back to the SDK
 
 - *`fun destruct()`* - Being mostly used to clear resources
 
@@ -41,7 +41,7 @@ They handle the user actions and the chat events passed from the chat UI.
     }
 ```
 
-- *`fun endChat(forceClose: Boolean)`* - Commit actions when the chat ends (before the handler is being distructed)
+- *`fun endChat(forceClose: Boolean)`* - Commit actions when the chat ends (before the handler is being destructed)
     usage example:
 
 ```java
@@ -64,7 +64,7 @@ They handle the user actions and the chat events passed from the chat UI.
     }
 ```
 
-- *`fun handleEvent(name:String, event: Event)`* - here the handler recieves events from the SDK. It can preform actions before before passing them to the event listener.
+- *`fun handleEvent(name:String, event: Event)`* - here the handler receives events from the SDK. It can preform actions before before passing them to the event listener.
     usage example:
 
     ```java
