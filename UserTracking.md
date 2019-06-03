@@ -10,19 +10,7 @@ In order to create a custom user ID, add it with the key *`user_id`* to the app'
 
 ### Example:
 ```java
-
-public class MainActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        ...
         Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
                         KNOWLEDGE_BASE, SERVER, CONTEXT_MAP); 
         account.userId("123");
-        ...
-    }
-}
-
 ```
