@@ -100,7 +100,7 @@ As noted above, the Handover is being controlled from a class that implements th
 In order to add the implemented class to the SDK, add the next at the ChatController builder:
 
 ```java
-    ChatController.Builder chatBuider = new ChatController.Builder(getContext())
+    ChatController.Builder chatBuilder = new ChatController.Builder(getContext())
             ...
             .chatHandoverHandler(customHandoverHandler);
             ...
