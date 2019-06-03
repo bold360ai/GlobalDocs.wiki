@@ -20,6 +20,10 @@ They handle the user actions and the chat events passed from the chat UI.
 
 - *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (which is the ui interface instance)
 
+- *`fun setListener(listener: EventListener?)`* - Sets the sdk listener which is used to pass events from the handler back to the SDK
+
+- *`fun destruct()`* - Being mostly used to clear resources
+
 - *`fun startChat(accountInfo: AccountInfo?)`* - Preform actions when the chat has been started.
     The AccountInfo contains data that has been retrieved from the server.
     usage example:
@@ -60,8 +64,6 @@ They handle the user actions and the chat events passed from the chat UI.
     }
 ```
 
-- *`fun setListener(listener: EventListener?)`* - Sets the sdk listener which is used to pass events from the handler back to the SDK
-
 - *`fun handleEvent(name:String, event: Event)`* - here the handler recieves events from the SDK. It can preform actions before before passing them to the event listener.
     usage example:
 
@@ -90,8 +92,6 @@ They handle the user actions and the chat events passed from the chat UI.
             }
         }
     ```
-
-- *`fun destruct()`* - Being mostly used to clear resources
 
 ## Handover handler implementation
 
