@@ -2,7 +2,7 @@
 
 # User ID
 
-In order to follow the user activity during the session, the SDK supplies a unique ID for each user's device and using it at the reporting API.
+In order to follow the user activity during the session, the SDK supplies a unique ID for each device and using it at the reporting API.
 
 ## Create a custom user ID
 
