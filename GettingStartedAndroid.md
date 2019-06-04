@@ -45,6 +45,9 @@ android {
 
     //overcome the following error: "More than one file was found with OS independent path..."
     packagingOptions{
+        pickFirst 'META-INF/atomicfu.kotlin_module'
+        
+        // those may also be needed:
         pickFirst 'META-INF/main_debug.kotlin_module'
         pickFirst 'META-INF/main_release.kotlin_module'
     }
