@@ -10,19 +10,9 @@ They handle the user actions and the chat events passed from the chat UI.
 
 ### The Chat handlers implement the `ChatUIHandler` interface
 
-- *`val isLiveChat: Boolean`* - returns whether this handler is a livechat handler or a Bot (for Handover it should return true)
-
-- *`val isActive: Boolean`* - returns whether this handler is active or not
-
-- *`fun isEnabled(@ChatFeatures featureName: String): Boolean`* - Checks if a SDK feature is enabled for the current handler
-
-- *`fun getScope(): StatementScope`* - gets the current handler Scope
-
 - *`fun setChatDelegate(delegate: ChatDelegate)`* - sets the handler's chat delegate (which is the ui interface instance)
 
 - *`fun setListener(listener: EventListener?)`* - Sets the SDK listener which is used to pass events from the handler back to the SDK
-
-- *`fun destruct()`* - Being mostly used to clear resources
 
 - *`fun startChat(accountInfo: AccountInfo?)`* - Preform actions when the chat has been started.
     The AccountInfo contains data that has been retrieved from the server.
@@ -73,6 +63,10 @@ They handle the user actions and the chat events passed from the chat UI.
 
             switch (name) {
                 case State:
+                {...}
+                break;
+
+                case Message:
                 {...}
                 break;
 
