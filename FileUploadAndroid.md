@@ -22,13 +22,17 @@ When user selects the file to upload use `chatController.uploadFile` method, to 
 A `FileUploadInfo` object, should be created for every file that should be uploaded. You can use a constructor with the file Uri or provide the file data separatly (file type, content bytes array, name, etc)  
     ```kotlin
     //... user selected the file to upload
-    val fileInfo = FileUploadInfo(context, fileUri) // auto filled fields
+    val fileInfo = FileUploadInfo() 
     // OR 
-    val fileInfo = FileUploadInfo.apply{
-        type = ...
-        name = ...
-        content = byteArray....
+    val fileInfo = FileUploadInfo(bytes:ByteArray)
+
+    fileInfo.apply{
+        type = ... // as defined in @FileType
+        name = ... // can differ from the actual file name
+        filePath = ... // actual selected file path
+        content = file.readBytes()... // if was not provided on the constructor
     }
+
     chatController.uploadFile(fileInfo) { uploadResults ->
         //.... recieve the UploadResults and do whatever 
     } 
@@ -145,7 +149,7 @@ chatController.subscribeNotifications(notifiableImpl:Notifiable,
                             getTypeface(getContext(), "great_vibes.otf")));
                 setLinkTextColor(Color.GREEN);
                 ...
-                
+
                 adapter
             }
         }  

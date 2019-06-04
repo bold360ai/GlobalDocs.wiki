@@ -16,10 +16,9 @@
 * Once the project is cloned, navigate to App folder and open the project in
   Android Studio
 
-## Installation dependencies
+## buid.gradle
 
-#### build.gradle dependencies:
-<sup>_**Notice, due to use of new gradle import mechanism, using `implementation`, the following imports are needed:**_</sup>
+1. #### Installation dependencies
 
 ```gradle
 implementation "com.bold360ai-sdk.conversation:ui:3.2.3"
@@ -35,4 +34,19 @@ implementation "com.google.code.gson:gson:2.8.2"
 implementation "android.arch.lifecycle:extensions:1.1.1"
 ```
 
-In the strings.xml file, fill in the required values for account_name, knowledge_base, api_key, and server
+2. #### Add the following to the `android{...}` defintions:
+```gradle
+android {
+    
+    kotlinOptions {
+        freeCompilerArgs = ['-Xjvm-default=compatibility']
+        jvmTarget = "1.8"
+    }
+
+    //overcome the following error: "More than one file was found with OS independent path..."
+    packagingOptions{
+        pickFirst 'META-INF/main_debug.kotlin_module'
+        pickFirst 'META-INF/main_release.kotlin_module'
+    }
+}
+```
