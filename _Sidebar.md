@@ -120,6 +120,10 @@ Skip Prechat Form</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTrackingAndroid">
 User Tracking</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoverAndroid">
+Handover support</a>
+</li>
 <ul>
 </details>
 <br>
