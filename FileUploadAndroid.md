@@ -19,7 +19,8 @@ To do that, disable the display of the SDK trriger. <sub>(By default set to `tru
 ### 2. Define your file upload mechanisem 
 - **Use SDKs file uploader**
 When user selects the file to upload use `chatController.uploadFile` method, to upload the file via SDK uploader. Upload indication will be added to the chat automatically.
-A `FileUploadInfo` object, should be created for every file that should be uploaded. You can use a constructor with the file Uri or provide the file data separatly (file type, content bytes array, name, etc)  
+A `FileUploadInfo` object, should be created for every file that will be uploaded. 
+Results will be passed over the callback
     ```kotlin
     //... user selected the file to upload
     val fileInfo = FileUploadInfo() 
@@ -34,12 +35,17 @@ A `FileUploadInfo` object, should be created for every file that should be uploa
     }
 
     chatController.uploadFile(fileInfo) { uploadResults ->
-        //.... recieve the UploadResults and do whatever 
+        //.... got UploadResults and do whatever 
+        uploadsResults.error?.run{
+            Log.e(TAG, "Got an error on ${uploadResults.data.name} file upload: ${uploadsResults.error}")
+            ...
+        }
     } 
     ```
 
 - **Use your own file uploader**
-When user selects the file to upload use your uploader to upload the selected file. In order to have the upload indication in the chat, after upload completed you should pass event to the `chatController` with the upload results as UploadResults object.
+When user selects the file to upload use your uploader to upload the selected file.   
+**In order to have the upload indication in the chat, after upload completed you should pass event to the `chatController` with the upload results.**
     ```kotlin
     //... user selected the file to upload
 
