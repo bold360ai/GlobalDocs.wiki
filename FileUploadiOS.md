@@ -1,4 +1,4 @@
-> This article will help you to upload file with your own implementation.
+> This article will help you to support file upload.
 
 ### Enable file upload.
 
