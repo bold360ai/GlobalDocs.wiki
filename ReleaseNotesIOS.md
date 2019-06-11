@@ -1,4 +1,4 @@
-### Version 3.4.6
+### Version 3.4.7
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
