@@ -4,7 +4,9 @@
 
 File transfer should be enabled on admin console.
 
->Note:: To trigger if file upload enabled on admin console do as below.
+### Checking Upload feature availability
+
+To check if file upload enabled on admin console do as below.
 
 ```swift
 self.chatController.isFileTransferEnabled
