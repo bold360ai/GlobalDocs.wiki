@@ -68,3 +68,7 @@ infoFile.error = error
 // send the info file result.
 self.chatController.handle(BoldEvent.fileUploaded(infoFile))
 ```
+
+### Limitation
+
+File upload is supported only on live chat.
