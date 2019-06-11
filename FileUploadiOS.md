@@ -2,7 +2,15 @@
 
 ### Enable file upload.
 
+File transfer should be enabled on admin console.
 
+>Note:: To trigger if file upload enabled on admin console do as below.
+
+```swift
+self.chatController.isFileTransferEnabled
+```
+
+>This indicator can be used when attaching custom upload button.
 
 ### File Upload Implementation
 
@@ -26,9 +34,11 @@ request.fileName = _{file_name}_
 request.fileType = _{file_type}_ // choose relevant file data from `UploadFileType`.
 request.fileData = _{file_data}_ // Send file data as byte array.
                 
-self.chatController.uploadFile(request) { (info: FileUploadInfo!) in
+self.chatController.uploadFile(request, progress: { (progress) in
+    print("application file upload progress -> %.5f", progress)
+}) { (info: FileUploadInfo!) in
     // Go to step 3.
-}  
+}
 ```
 
    >2.2. **custom upload**.
