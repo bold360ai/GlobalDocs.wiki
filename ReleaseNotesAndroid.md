@@ -2,11 +2,11 @@
 
 **In this version:**
 
-1. Bold Chat - Support "Skip prechat" and extra data configurations provided by app side.
-   https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form
-
+1. Bold Chat - Support "Skip prechat" and extra data configurations provided by app side.|
+   https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_sdk_combined_android_adv_present_forms.html
+   
 2. Bold Chat - Support queue position indication display Queue position UI is both configurable and overridable.
-   https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android
+   https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_sdk_combined_android_adv_chat_queue_position.html
 
 3. LifeCycle events - There were added 2 new state events.
    - InQueue - raised when chat enters the queue
