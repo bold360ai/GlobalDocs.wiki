@@ -1,3 +1,9 @@
+### Version 3.4.6
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+* Support File Upload - Live Chat.
+
 ### Version 3.4.0
 
 Release date: April 28, 2019
