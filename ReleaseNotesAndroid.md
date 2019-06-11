@@ -23,13 +23,13 @@ In this version:
 - Improvements in connections establishing and requests posting.
 - Bugs fixes.
 
-
+#### SDK imports
 ```gradle
-implementation "com.nanorep.core:sdkcore:3.2.4"
-implementation "com.nanorep.conversation:engine:3.2.4"
-implementation "com.nanorep.conversation:chatintegration:3.2.4"
-implementation "com.nanorep.conversation:ui:3.2.4"
-implementation "com.nanorep.core:accessibility:3.2.4"
+implementation "com.bold360ai-sdk.core:sdkcore:3.2.4"
+implementation "com.bold360ai-sdk.conversation:engine:3.2.4"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.2.4"
+implementation "com.bold360ai-sdk.conversation:ui:3.2.4"
+implementation "com.bold360ai-sdk.core:accessibility:3.2.4"
 ```
 
 ---
@@ -52,12 +52,13 @@ implementation "com.nanorep.core:accessibility:3.2.4"
    Support configurations change of the readmore indication.
    - Full article screen redesign, channels redesign.
 
+#### SDK imports
 ```gradle
-implementation "com.nanorep.core:sdkcore:3.2.3"
-implementation "com.nanorep.conversation:engine:3.2.3"
-implementation "com.nanorep.conversation:chatintegration:3.2.3"
-implementation "com.nanorep.conversation:ui:3.2.3"
-implementation "com.nanorep.core:accessibility:3.2.2"
+implementation "com.bold360ai-sdk.core:sdkcore:3.2.3"
+implementation "com.bold360ai-sdk.conversation:engine:3.2.3"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.2.3"
+implementation "com.bold360ai-sdk.conversation:ui:3.2.3"
+implementation "com.bold360ai-sdk.core:accessibility:3.2.2"
 ```
 
 ---
@@ -82,12 +83,13 @@ the Bold360ai SDK.
    - Adding chat disconnected message when a chat with live agent was disconnected, and can't be reconnected.
 
 
+#### SDK imports
 ```gradle
-implementation "com.nanorep.core:sdkcore:3.2.2"
-implementation "com.nanorep.conversation:engine:3.2.2"
-implementation "com.nanorep.conversation:chatintegration:3.2.2"
-implementation "com.nanorep.conversation:ui:3.2.2"
-implementation "com.nanorep.core:accessibility:3.2.2"
+implementation "com.bold360ai-sdk.core:sdkcore:3.2.2"
+implementation "com.bold360ai-sdk.conversation:engine:3.2.2"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.2.2"
+implementation "com.bold360ai-sdk.conversation:ui:3.2.2"
+implementation "com.bold360ai-sdk.core:accessibility:3.2.2"
 ```
 
 ---
