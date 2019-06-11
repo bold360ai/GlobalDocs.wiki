@@ -1,3 +1,39 @@
+
+## Version: 3.2.4
+
+In this version:
+
+### Bot Chat related:
+
+- On load article (welcome message)
+- Custom user id - overriding default generated id
+- Handover support -Third party chat support
+
+
+### Bold Live Chat related:
+
+- Passing user typing indication to agent. agent can now see when the visitor is typing.
+- Chat bar display while live chat is in progress. Enables end live chat.
+- File upload, supports working with SDK default upload mechanism and integrating with self implementation.
+
+
+### General:
+
+- Improve memory usage and images display on different device resolutions.
+- Improvements in connections establishing and requests posting.
+- Bugs fixes.
+
+
+```gradle
+implementation "com.nanorep.core:sdkcore:3.2.4"
+implementation "com.nanorep.conversation:engine:3.2.4"
+implementation "com.nanorep.conversation:chatintegration:3.2.4"
+implementation "com.nanorep.conversation:ui:3.2.4"
+implementation "com.nanorep.core:accessibility:3.2.4"
+```
+
+---
+
 ### Version: 3.2.3
 
 **In this version:**
