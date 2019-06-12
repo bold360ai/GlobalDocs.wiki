@@ -54,7 +54,3 @@ ChatController.Builder(context).build(account, object : ChatLoadedListener {
         }
     })
 ```
-
----
-
-[see bold360ai samples](https://github.com/bold360ai/bold360-mobile-samples-android)
