@@ -6,45 +6,47 @@
 
   > **<U>To start chat with Bot create `BotAccount`:</U>**   
     
-```java
-Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
-                        KNOWLEDGE_BASE, SERVER, CONTEXT_MAP);
-```  
->##### Use Context
+  ```kotlin
+  val account = BotAccount(API_KEY, ACCOUNT_NAME,
+                           KNOWLEDGE_BASE, SERVER, CONTEXT_MAP)
+  ```  
+  - **Context_MAP:** 
+    If using Context, create contexts as follows:
 
-```java
-HashMap nrContext = new HashMap<String, String>();
-nrContext.put("ContextKey", "ContextValue");
-```
+    ```kotlin
+    val contexts = mapOf("ContextKey1" to "ContextValue1",
+                         "ContextKey2" to "ContextValue2",
+                         ... )
+    ```
 
-###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(madatory), CONTEXT_MAP(optional)</sup>
+  ###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(mandatory), 
+  CONTEXT_MAP(optional)</sup>
    
 > **<U>To start chat with Bold create `BoldAccount`:</U>**
 
-```java
-Account account = new BoldAccount(API_KEY);
-```
+  ```kotlin
+  val account = BoldAccount(API_KEY)
+  ```
 
 ---
 
-### 2. Create `ChatController`
-###### ChatController handles the creation of the chat and is used for interactions with the chat SDK.
+### 2. Create a `ChatController`
+###### With ChatController one can create and control a chat.
 
-```java
-ChatController chatController = new ChatController.Builder(getContext())
-                                                          .build(account, ...);
+```kotlin
+val chatController = ChatController.Builder(context)                                                     
+                                     .build(account, ...)
 ```
 
 ---
 
 ### 3. Add chat fragment to the application.
 
-###### In order to receive and add the chat fragment, we need to implement the ChatLoadedListener interface and pass it in the `ChatController.Builder` build method.
+###### In order to add the chat fragment to the application's activity, implement the ChatLoadedListener interface and pass it in the `ChatController.Builder` build method.
 
-```java
-new ChatController.Builder(getContext()).build(account, new ChatLoadedListener() {
-        @Override
-        public void onComplete(ChatLoadResponse result) {
+```kotlin
+ChatController.Builder(context).build(account, object : ChatLoadedListener {
+        override fun onComplete(result: ChatLoadResponse) {
             if (result.getError() != null) {
                 // in case something went wrong with chat load
             } else {
