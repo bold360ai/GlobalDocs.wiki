@@ -45,7 +45,8 @@ import Bold360AI
 extension ViewController {
     @IBAction func setupBoldChat(_ sender: Any) {
         // 1. create account & set
-        let account = LiveAccount(accessKey: "YOUR_KEY")
+        let account = LiveAccount()
+        account.apiKey = {API_KEY}
         self.chatController = ChatController(account: account)
         // 2.  set controller delegate
         self.chatController.delegate = self
