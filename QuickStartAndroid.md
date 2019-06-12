@@ -10,18 +10,17 @@
   val account = BotAccount(API_KEY, ACCOUNT_NAME,
                            KNOWLEDGE_BASE, SERVER, CONTEXT_MAP)
   ```  
-  - **Context_MAP:** 
-    If using Context, create contexts as follows:
+###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(mandatory), CONTEXT_MAP(optional)</sup>
 
-    ```kotlin
-    val contexts = mapOf("ContextKey1" to "ContextValue1",
-                         "ContextKey2" to "ContextValue2",
-                         ... )
-    ```
+  - If the account is using Context, create contexts as follows:
 
-  ###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(mandatory), 
-  CONTEXT_MAP(optional)</sup>
-   
+  ```kotlin
+  val contexts = mapOf("ContextKey1" to "ContextValue1",
+                       "ContextKey2" to "ContextValue2",
+                       ... )
+  ```
+   ##
+
 > **<U>To start chat with Bold create `BoldAccount`:</U>**
 
   ```kotlin
@@ -53,7 +52,7 @@ ChatController.Builder(context).build(account, object : ChatLoadedListener {
               // Chat fragment (result.getFragment()) is now available on the result and be added to the applications activity.
             }
         }
-    });
+    })
 ```
 
 ---
