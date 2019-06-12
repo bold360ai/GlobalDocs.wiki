@@ -9,16 +9,9 @@
 
 ## Setup
 
-* Load Android Studio and select Check out project from Version ChatController
-* Select GitHub from the dropdown list
-* Enter your GitHub credentials, then click Login
-* Fill out the repository form and click clone
-* Once the project is cloned, navigate to App folder and open the project in
-  Android Studio
+In an existing android project, update the application build.gradle file with the following: 
 
-## buid.gradle
-
-1. #### Installation dependencies
+1. #### Add SDK dependencies
 
 ```gradle
 implementation "com.bold360ai-sdk.conversation:ui:3.2.4"
@@ -33,7 +26,7 @@ implementation "com.google.code.gson:gson:2.8.5"
 implementation "android.arch.lifecycle:extensions:1.1.1"
 ```
 
-2. #### Add the following to the `android{...}` defintions:
+2. #### Add the following to the `android{...}` block definition:
 ```gradle
 android {
     
