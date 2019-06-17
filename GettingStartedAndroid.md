@@ -21,7 +21,6 @@ implementation "com.bold360ai-sdk.core:sdkcore:3.2.4"
 implementation "com.bold360ai-sdk.core:accessibility:3.2.4"
 
 implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
-implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.2.1"
 implementation "com.google.code.gson:gson:2.8.5"
 implementation "android.arch.lifecycle:extensions:1.1.1"
 ```
