@@ -12,13 +12,26 @@
   ```  
 ###### <sup> Where: API_KEY (mandatory), ACCOUNT_NAME(mandatory), KNOWLEDGE_BASE(mandatory), SERVER(mandatory), CONTEXT_MAP(optional)</sup>
 
-  - If the account is using Context, create contexts as follows:
+  - If the account is using Context, create account as follows:
 
-  ```kotlin
-  val contexts = mapOf("ContextKey1" to "ContextValue1",
-                       "ContextKey2" to "ContextValue2",
-                       ... )
-  ```
+    ```kotlin
+    val contexts = mapOf("ContextKey1" to "ContextValue1",
+                        "ContextKey2" to "ContextValue2",
+                        ... )
+
+    val account = BotAccount(API_KEY, ACCOUNT_NAME,
+                          KNOWLEDGE_BASE, SERVER, contexts)
+    ```
+
+  - If the welcome message should be customised and override current console configurations, create account as follows:
+
+    ```kotlin
+    val account = BotAccount(API_KEY, ACCOUNT_NAME, KNOWLEDGE_BASE,
+                              SERVER, CONTEXT_MAP).apply {
+                                  welcomeMessage = "64785388"
+                              }
+    ```
+
    ##
 
 > **<U>To start chat with Bold create `BoldAccount`:</U>**
