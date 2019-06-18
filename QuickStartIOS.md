@@ -92,6 +92,20 @@ Context is a key-value parameter, so when you create the `BotAccount` object you
 botAccount.context = ["someKey": "someValue"]
 ```
 
+#### Configure Welcome Message Id
+
+When you create the `BotAccount` object you can set welcome message id.
+
+```swift
+botAccount.welcomeMessageId = "{WELCOME_MESSAGE_ID}"
+```
+
+>To Disable Welcome Message 
+
+```swift
+botAccount.welcomeMessageId = WelcomeMsgIdNone
+```
+
 ### Add Chat View Controller by Implementing Delegate Methods  
 
 >swift
