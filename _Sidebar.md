@@ -124,6 +124,10 @@ User Tracking</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoverAndroid">
 Handover support</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
+Autocompletion Support</a>
+</li>
 <ul>
 </details>
 <br>
