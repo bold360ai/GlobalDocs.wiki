@@ -1,38 +1,45 @@
 # Autocomplete support
 
 ## Bot autocomplete component
-SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.   
-### How to use
-The `BotAutocompleteFragment` can  be added to an activity or to another fragment as with a regular fragment.
+The SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.   
+## How to use
+### 1. Add to the application
+ The `BotAutocompleteFragment` can  be added to an activity or to another fragment as with a regular fragment.
 ```kotlin
 fragmentManager.beginTransaction()
             .add(R.id.root_layout, BotAutocompleteFragment()).commit()
 ```
-### Passing parameters
-When `BotAutocompleteFragment` loads, it requests its parameters from the `ViewModelProvider`, as a `BotCompletionViewModel` object. The `BotCompletionViewModel` object can be obtained in the creating component (activity/fragment) and be filled with needed parameters.   
-#### Obtaining `BotCompletionViewModel`
-When obtaining the `BotCompletionViewModel`, use the containing activity as the source for the ViewModelProvider.   
-```kotlin
-ViewModelProviders.of(activity!!).
+### 2. Pass parameters
+`BotAutocompleteFragment` uses `BotCompletionViewModel` to get its parameters.
+`BotCompletionViewModel` should be obtained from `ViewModelProvider`, and customed as needed.   
+#### - Obtaining `BotCompletionViewModel`
+  When obtaining the `BotCompletionViewModel`, use the containing activity as the source for the ViewModelProvider.   
+  ```kotlin
+  // when fragment's parameters are filled by a fragment:
+  val botViewModel = ViewModelProviders.of(activity!!).
                                 get(BotCompletionViewModel::class.java)
-```
-#### Passing parameters with `BotCompletionViewModel                                
+
+  // when fragment's parameters are filled by the activity:
+  val botViewModel = ViewModelProviders.of(this).
+                                get(BotCompletionViewModel::class.java)                                
+  ```
+#### - Setting `BotCompletionViewModel` values                                
 ```kotlin
+
+val botViewModel = ...
+
 val account = BotAccount(...)
-// when the components creation is activated from a fragment:
-val botViewModel = ViewModelProviders.of(activity!!).
-                                get(BotCompletionViewModel::class.java)
 botViewModel.botChat.account = account 
 // or set the botViewModel.botChat, if there's already an active instance 
 // botViewModel.botChat = myBotChatInstance
 ```
-#### Listening to autocomplete events
-Pass implementation of `BotAutocompletionListener` on the above mentioned `BotCompletionViewModel` object.
+#### 3. Optional - Listening to events
+Set your implementation of `BotAutocompletionListener` in `BotCompletionViewModel` object.
 ```kotlin
-val botViewModel = ViewModelProviders.of(activity!!).
-                                get(BotCompletionViewModel::class.java)
-...
+// obtaining the BotCompletionViewModel object
+val botViewModel =  ...
 
+// sets my listener to be used by the fragment as parameter:
 botViewModel.botCompletionListener = object : BotAutocompletionListener{
     override fun onError(error: NRError) {
         //... do something
