@@ -1,7 +1,7 @@
 # Autocomplete support
 
 ## Bot autocomplete component
-SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.   
+The SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.   
 ### How to use
 The `BotAutocompleteFragment` can  be added to an activity or to another fragment as with a regular fragment.
 ```kotlin
