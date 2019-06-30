@@ -64,7 +64,7 @@ private fun createAutocompleteFrag() {
     // when the BotAutocompleteFragment added as a child fragment:
     childFragmentManager.beginTransaction().apply {
             childFragmentManager.findFragmentByTag("autocompleteFrag")?.run { this@apply.attach(this) }?.commit()
-            // if the fragment is aready exists just re-attach it 
+            // if the fragment is aready exists just re-attach it - exp: on screen rotation
                     ?: run {
                         add(R.id.root_layout, BotAutocompleteFragment(), "autocompleteFrag")
                         .commit()
