@@ -1,7 +1,9 @@
 # Autocomplete support
 
 ## Bot autocomplete component
-The SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.   
+The SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.
+This component supports self state restoring, like on rotation mode changes.
+> Landscape mode is not supported for autocompletion suggestions display. The suggestions to the text changes that were done in `Lanscape mode` will be displayed once device is back on `Portrait mode`. 
 ## How to use
 ### 1. Create autocomplete parameters
 `BotAutocompleteFragment` uses `BotCompletionViewModel` to get its parameters.
@@ -36,44 +38,40 @@ fragmentManager.beginTransaction()
 ```
 
 #### 3. Optional - Listening to events
-Set your implementation of `BotAutocompletionListener` in `BotCompletionViewModel` object.
+Set observers on the events you would like to be notified of.
 ```kotlin
 // obtaining the BotCompletionViewModel object
 val botViewModel =  ...
 
-// sets my listener to be used by the fragment as parameter:
-botViewModel.botCompletionListener = object : BotAutocompletionListener{
-    override fun onError(error: NRError) {
-        //... do something
-    }
+// set observer for errors:
+botViewModel.onError.observe(this, Observer{ error ->
+        error?.run { 
+            //do something
+        }
+    })
 
-    override fun onAutocompleteSelected(articleId: String, selected: Spannable,
-            getArticle: (articleId: String, onReady: ((ArticleFetchResult) -> Unit)?) -> Unit) {
-        // a method reference to a "getArticle" method is passed over selection listening
-        // The fragment provides a "getArticle" method as well that can be used.
-    }
-}
+// set observer for article selection from the suggestions:
+botViewModel.onSelection.observe(this, Observer { selection ->
+        // a utility method "getArticle" is passed over Selection object
+        // BotAutocompleteFragment provides a "getArticle" method as well that can be used.
+        selection?.getArticle?.invoke(selection.articleId) { result ->
+            result.error?.run { 
+                // handle error 
+            } ?: result.data?.run { 
+                // handle article
+            }
+        }
+    })
+
+// set observer for conversationId changes:
+botViewModel.onConversationIdUpdate.observe(this, Observer { id ->
+        // do something
+    })
 ```
 ---
 
-## Tip
-In order to preseve the completion state and the conversation do the following:
-1. Do not re-create the BotAutocompleteFragment, if already exists on your `FragmentManager/ChildFragmentManager`.
-```kotlin
-private fun createAutocompleteFrag() {
-    // when the BotAutocompleteFragment added as a child fragment:
-    childFragmentManager.beginTransaction().apply {
-            childFragmentManager.findFragmentByTag("autocompleteFrag")?.run { this@apply.attach(this) }?.commit()
-            // if the fragment is aready exists just re-attach it - exp: on screen rotation
-                    ?: run {
-                        add(R.id.root_layout, BotAutocompleteFragment(), "autocompleteFrag")
-                        .commit()
-                        // else create it and add/replace it 
-                    }
-        }
-}
-```
-2. Do not override the BotAccount on the `BotCompletionViewModel` object if already exists.
+## <sub>Tip</sub>
+In order to preseve the conversation created on state restoring of the containing activity/fragment, do not override the BotAccount on the `BotCompletionViewModel` object if already exists.
 ```kotlin
 val botViewModel = ViewModelProviders.of(activity!!).get(BotCompletionViewModel::class.java);
         
@@ -86,3 +84,5 @@ if (!botViewModel.botChat.hasSession) {
     )
 }
 ```
+
+
