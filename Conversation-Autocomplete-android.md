@@ -68,6 +68,21 @@ botViewModel.onConversationIdUpdate.observe(this, Observer { id ->
         // do something
     })
 ```
+
+#### 4. Optional - Customize appearance 
+The component UI configuration defined by `AutocompleteViewUIConfig`.
+In order to change the config default properties values, create your own object and pass it on the `BotCompletionViewModel` (passed to the standalone).
+```kotlin
+val botViewModel = ViewModelProviders.of(...
+
+val customedUIConfig = ChatAutocompleteUIConfig(context).apply { 
+    // change properties values
+    ... 
+}
+
+botViewModel.uiConfig = customedUIConfig
+```
+
 ---
 
 ## <sub>Tip</sub>
