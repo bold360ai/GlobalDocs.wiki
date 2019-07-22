@@ -1,5 +1,9 @@
 > This article will help you to manage the lifecycle of chat controller.
 
+## Chat Availability
+
+The availability of the chat can be checked any time, without creating `ChatController` instance.
+
 ## Lifecycle Events
 
 | Name            | Description                                                                                                                        |
