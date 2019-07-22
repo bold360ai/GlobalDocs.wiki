@@ -6,7 +6,7 @@
 
 2. Call static method `checkAvailability` in `ChatAvailability`.
 ```kotlin
-ChatAvailability.checkAvailability(account) { response ->
+ChatAvailability.checkAvailability(account) { result:AvailabilityResult ->
   // Validate no error
   // Check isAvailable 
 }
