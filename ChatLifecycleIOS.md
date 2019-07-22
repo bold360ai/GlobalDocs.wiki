@@ -10,7 +10,7 @@ The availability of the chat can be checked any time, without creating `ChatCont
 
 2. Call `checkAvailability` under `ChatController`.
 ```swift
-ChatController.checkAvailability(self.createAccount()) { (isAvailable, error) in
+ChatController.checkAvailability({YOUR_ACCOUNT}) { (isAvailable, error) in
   // Validate no error
   // Check isAvailable 
 }
