@@ -2,11 +2,11 @@
 
 ## Check chat availability
 
-1. Create `Account`.
+1. Create an `Account`.
 
-2. Call `checkAvailability` under `ChatController`.
+2. Call static method `checkAvailability` in `ChatAvailability`.
 ```kotlin
-ChatController.checkAvailability({YOUR_ACCOUNT}) { (isAvailable, error) in
+ChatAvailability.checkAvailability(account) { response ->
   // Validate no error
   // Check isAvailable 
 }
