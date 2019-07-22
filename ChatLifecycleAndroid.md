@@ -1,5 +1,17 @@
 > This article will take you through the lifecycle of chat controller.
 
+## Check chat availability
+
+1. Create `Account`.
+
+2. Call `checkAvailability` under `ChatController`.
+```kotlin
+ChatController.checkAvailability(self.createAccount()) { (isAvailable, error) in
+  // Validate no error
+  // Check isAvailable 
+}
+```
+
 ## Lifecycle Events
 
 To get lifecycle events implement the interface `ChatEventListener`, and pass it on the `ChatController` builder.
