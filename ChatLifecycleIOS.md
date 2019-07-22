@@ -4,6 +4,18 @@
 
 The availability of the chat can be checked any time, without creating `ChatController` instance.
 
+## Check chat availability
+
+1. Create `Account`.
+
+2. Call `checkAvailability` under `ChatController`.
+```swift
+ChatController.checkAvailability(self.createAccount()) { (isAvailable, error) in
+  // Validate no error
+  // Check isAvailable 
+}
+```
+
 ## Lifecycle Events
 
 | Name            | Description                                                                                                                        |
