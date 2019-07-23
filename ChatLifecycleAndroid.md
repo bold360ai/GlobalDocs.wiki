@@ -8,7 +8,7 @@
 ```kotlin
 ChatAvailability.checkAvailability(account) { result:AvailabilityResult ->
   // Validate no error
-  // Check isAvailable 
+  // Check isAvailable and check the UnavailabilityReason if not 
 }
 ```
 
