@@ -72,6 +72,55 @@ History support</a>
 <details>
 <summary>Advanced Topics</summary>
 <ul>
+<details>
+<summary>Events, states and notifications</summary>
+<ul>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
+Chat Lifecycle</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Listeners-and-subscriptions-android">
+Notifications Subscription</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTrackingAndroid">
+User Tracking</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
+Using History support</a>
+</li>
+</br>
+</details>
+<details>
+<summary>Live Chat</summary>
+<ul>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
+Present Forms</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android">
+Chat queue position</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
+Skip Prechat Form</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Typing-Indication-Android">
+Typing Indication</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoverAndroid">
+Handover support</a>
+</li>
+</br>
+</details>
+<details>
+<summary>Bot Chat</summary>
+<ul>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/On-load-messages-injection-Android">
 On load messages</a>
@@ -80,17 +129,10 @@ On load messages</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Personal_Information">
 Personal Information</a>
 </li>
+</details>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
-Chat Lifecycle</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
-Present Forms</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/NotificationsSubscriptionAndroid">
-Notifications Subscription</a>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
+Autocompletion Support</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations">
@@ -103,30 +145,6 @@ Chat components</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
 File Upload</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Typing-Indication-Android">
-Typing Indication</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android">
-Chat queue position</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
-Skip Prechat Form</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTrackingAndroid">
-User Tracking</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoverAndroid">
-Handover support</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
-Autocompletion Support</a>
 </li>
 <ul>
 </details>
