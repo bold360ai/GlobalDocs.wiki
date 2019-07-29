@@ -52,7 +52,7 @@ File Upload</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
-History support</a>
+History Support</a>
 </li>
 <br>
 <ul>
