@@ -47,6 +47,10 @@ Error Handling</a>
 File Upload</a>
 </li>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatEventsiOS">
+Chat Events</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
 History support</a>
 </li>
