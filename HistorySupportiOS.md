@@ -1,4 +1,4 @@
-This section describes the different operations you can perform with the history service.
+>This section describes the different operations you can perform with the history service.
 
 ## Supported History Features
 
