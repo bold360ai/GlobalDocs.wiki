@@ -81,7 +81,7 @@ func fetch(_ from: Int, handler: (([Any]?) -> Void)!) {
 }
 
 func didReceive(_ item: StorableChatElement!) {
-    print("store")
+    print("receive")
 }
 
 func didRemoveChatElement(_ timestampId: TimeInterval) {
