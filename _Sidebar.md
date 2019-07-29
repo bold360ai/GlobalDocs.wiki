@@ -27,6 +27,10 @@ Personal Information</a>
 Chat Lifecycle</a>
 </li>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatEventsiOS">
+Chat Events</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsIOS">
 Present Forms</a>
 </li>
@@ -75,10 +79,6 @@ History support</a>
 <details>
 <summary>Events, states and notifications</summary>
 <ul>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatEventsiOS">
-Chat Events</a>
-</li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
 Chat Lifecycle</a>
