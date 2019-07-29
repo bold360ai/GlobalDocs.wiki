@@ -3,7 +3,7 @@ This section describes the different operations you can perform with the history
 ## Supported History Features
 
 * **Fetch** - fetches history from DB.
-* **Store** - stores history item.
+* **Receive** - stores history item.
 * **Remove** - removes history item. 
 * **Update** - updates history item 
   > For Example: on failure history item can be updated to success.
