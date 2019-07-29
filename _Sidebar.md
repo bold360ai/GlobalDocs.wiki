@@ -87,10 +87,6 @@ Notifications Subscription</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/UserTrackingAndroid">
 User Tracking</a>
 </li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
-Using History support</a>
-</li>
 </br>
 </details>
 <details>
@@ -141,6 +137,10 @@ Chat View Customizations</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Configurable-components-Android">
 Chat components</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
+Using History support</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
