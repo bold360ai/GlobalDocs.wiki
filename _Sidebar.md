@@ -47,10 +47,6 @@ Error Handling</a>
 File Upload</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatEventsiOS">
-Chat Events</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
 History support</a>
 </li>
@@ -82,6 +78,10 @@ History support</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
 Chat Lifecycle</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatEventsiOS">
+Chat Events</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Listeners-and-subscriptions-android">
