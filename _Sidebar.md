@@ -97,6 +97,10 @@ User Tracking</a>
 <summary>Live Chat</summary>
 <ul>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Chat-bar-with-End-Chat-Support">
+Live Chat bar with End Chat Support</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
 Present Forms</a>
 </li>
