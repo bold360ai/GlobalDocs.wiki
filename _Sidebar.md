@@ -80,6 +80,10 @@ History Support</a>
 <summary>Events, states and notifications</summary>
 <ul>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Chat-Event-Listener">
+Listenning to session events</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
 Chat Lifecycle</a>
 </li>
@@ -153,10 +157,6 @@ Using History support</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
 File Upload</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Chat-Event-Listener">
-Listenning to session events</a>
 </li>
 <ul>
 </details>
