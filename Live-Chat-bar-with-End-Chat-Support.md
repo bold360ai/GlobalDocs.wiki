@@ -12,6 +12,6 @@ The default state of the end live chat support component is `enabled`. In order 
 In order to override the default drawable of the agent, the app needs to add a drawable named "agent" to it's resources directory. 
 This would override the SDK's drawable.
 
-The live chat support component is a part of the **`Chat Bar`**.
+The live chat support component is a part of the **`Live Chat Bar`**.
 Configuration and override of the `ChatBarCmpUiProvider()` is available.
 For farther information, follow the next [link](https://github.com/bold360ai/GlobalDocs/wiki/AndroidChatCustomizations)
