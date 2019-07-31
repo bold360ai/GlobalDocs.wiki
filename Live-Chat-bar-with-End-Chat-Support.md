@@ -1,6 +1,6 @@
 > This article will help you apply the `End Live Chat Support` component and override/configure it. 
 
-The Live Chat Bar presents the current live agent's name an avatar.
+The **`Live Chat Bar`** presents the current live agent's name an avatar.
 It also contains the End Chat button which ends the live chat.
 
 ## Disable The end chat support
