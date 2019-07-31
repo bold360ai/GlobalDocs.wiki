@@ -154,6 +154,10 @@ Using History support</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadAndroid">
 File Upload</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Chat-Event-Listener">
+Listenning to session events</a>
+</li>
 <ul>
 </details>
 <br>
