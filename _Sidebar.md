@@ -101,20 +101,20 @@ User Tracking</a>
 <summary>Live Chat</summary>
 <ul>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Chatbar-android">
-Live Chatbar</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
 Present Forms</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
+Skip Prechat Form</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Bold-chat-queue-position-Android">
 Chat queue position</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
-Skip Prechat Form</a>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Chatbar-android">
+Live Chatbar</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Typing-Indication-Android">
