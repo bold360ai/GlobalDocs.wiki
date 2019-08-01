@@ -1,5 +1,6 @@
+# Chat events and notifications
 
-## Listening to Chat Elements
+## Listening to chat elements changes
 In order to be able to be notified of all elements changes in the chat, implement `ChatElementListener`, and register as follows:
 ```kotlin
 ChatController.Builder(context)....
@@ -14,6 +15,16 @@ chatController.setChatElementListener(listenerImpl)
 `onRemove`(opt) - element was removed from the chat.   
 `onUpdate`(opt) - elemenet data was updated.
 > In order to support chat continuation, provided implemenation should also implement: `onFetch`(opt)
+##
+
+## Ongoing events
+In order to be notified over events that occures during chat lifecycle, implement `ChatEventListener` and pass it on `ChatController` creation, as follows:
+```kotlin
+ChatController.Builder(context)...
+    .chatEventListener(ChatEventListenerImpl)
+```
+##### - Among those events: [lifeCycle events](ttps://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid), links/urls/phone-number selections, etc.
+
 ##
 ## Subscribing to notifications
 ChatController provides a notifications service. You can subscribe to this service by indicating on what notifications you want to be notified of.
