@@ -101,7 +101,7 @@ User Tracking</a>
 <summary>Live Chat</summary>
 <ul>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Chat-bar-with-End-Chat-Support">
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Chatbar-android">
 Live Chat bar with End Chat Support</a>
 </li>
 <li>
