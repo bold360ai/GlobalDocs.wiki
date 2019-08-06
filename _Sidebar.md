@@ -101,10 +101,6 @@ User Tracking</a>
 Present Forms</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Skip-Prechat-Form">
-Skip Prechat Form</a>
-</li>
-<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Components-android">
 Live Chatbar</a>
 </li>
