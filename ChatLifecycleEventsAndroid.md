@@ -1,6 +1,6 @@
 > This article will take you through the lifecycle of chat controller.
 
-## Check chat availability
+## Chat availability check
 
 1. Create an `Account`.
 
