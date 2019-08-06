@@ -30,6 +30,10 @@ implementation "com.bold360ai-sdk.conversation:engine:3.2.4"
 implementation "com.bold360ai-sdk.conversation:chatintegration:3.2.4"
 implementation "com.bold360ai-sdk.conversation:ui:3.2.4"
 implementation "com.bold360ai-sdk.core:accessibility:3.2.4"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
 ```
 
 ---

@@ -1,16 +1,16 @@
-> This article will help you to track user activity at the reporting category at the Console.
+###### This article will help you to track user activity at the reporting category at the Console.
 
-# User ID
+## tracking user activity
+In order to track user activity during chat session, the SDK generates a unique `id` for each device which passed on API requests.
 
-In order to follow the user activity during the session, the SDK supplies a unique ID for each device and using it at the reporting API.
+### How to self generate id
 
-## Create a custom user ID
-
-In order to create a custom user ID use the following setter:
-
-### Example:
-```java
-        Account account = new BotAccount(API_KEY, ACCOUNT_NAME,
-                        KNOWLEDGE_BASE, SERVER, CONTEXT_MAP); 
-        account.userId("123");
+In order to set your own `id` do as follows:
+```kotlin
+val account = BotAccount(API_KEY, ACCOUNT_NAME,
+                KNOWLEDGE_BASE, SERVER, CONTEXT_MAP).apply {
+                        userId(CUSTOMED_ID)
+                } 
+                
+ChatController.Builder(context)...build(account, ...)
 ```
