@@ -80,8 +80,8 @@ History Support</a>
 <summary>Events, states and notifications</summary>
 <ul>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid">
-Chat Lifecycle</a>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleEventsAndroid">
+Chat lifecycle events</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Listeners-and-subscriptions-android">
