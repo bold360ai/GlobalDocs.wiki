@@ -102,7 +102,7 @@ Present Forms</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Live-Components-android">
-Live Chatbar</a>
+Live Chat components</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoverAndroid">
