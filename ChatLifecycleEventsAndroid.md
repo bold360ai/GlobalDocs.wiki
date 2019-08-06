@@ -5,12 +5,12 @@
 1. Create an `Account`.
 
 2. Call `ChatAvailability.checkAvailability` as follows:
-```kotlin
-ChatAvailability.checkAvailability(account) { result:AvailabilityResult ->
-  // Validate no error
-  // Check isAvailable and check the UnavailabilityReason if not 
-}
-```
+    ```kotlin
+    ChatAvailability.checkAvailability(account) { result:AvailabilityResult ->
+    // Validate no error
+    // Check isAvailable and check the UnavailabilityReason if not 
+    }
+    ```
 
 ## Lifecycle Events
 
@@ -62,15 +62,15 @@ an event will be passed to `onChatStateChanged` `StateEvent.ChatWindowDetached` 
                 // do something
                 break;
 
-            case ChatWindowLoaded:
-                // do something
-                break;
-
             case Unavailable:
                 // do something
                 break;
 
             case Ended:
+                // do something
+                break;
+
+            case ChatWindowLoaded:
                 // do something
                 break;
 
