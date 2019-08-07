@@ -1,3 +1,43 @@
+## Version 3.3.0
+
+In this version:
+
+### Bot Chat related
+- Welcome message customization support by integrating app.
+- Autocomplete standalone component
+
+> **Breaking Changes:** 
+* BotAccount location: import com.nanorep.nanoengine.bot.BotAccount
+
+### Bold Live Chat related:
+- Live chatbar: Agent name and avatar display
+- Chat availability check support.
+- Live chat language customization by integrating app
+
+### General:
+- Chat element changes listening support 
+(`import com.nanorep.convesationui.structure.history.ChatElementListener`)
+
+> **Breaking Changes:**
+* HistoryProvider was deprecated and should not be used. 
+Use full implementation of ChatElementListener instead.
+
+
+#### SDK imports
+```gradle
+implementation "com.bold360ai-sdk.core:sdkcore:3.3.0"
+implementation "com.bold360ai-sdk.conversation:engine:3.3.0"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.3.0"
+implementation "com.bold360ai-sdk.conversation:ui:3.3.0"
+implementation "com.bold360ai-sdk.core:accessibility:3.3.0"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+---
+
 
 ## Version: 3.2.4
 
