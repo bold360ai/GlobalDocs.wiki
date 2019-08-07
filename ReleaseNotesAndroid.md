@@ -15,7 +15,7 @@ In this version:
 - Live chat language customization by integrating app
 
 ### General:
-- Chat element changes listening support 
+- Chat element changes listening support    
 (`import com.nanorep.convesationui.structure.history.ChatElementListener`)
 
 > **Breaking Changes:**
