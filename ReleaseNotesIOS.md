@@ -11,7 +11,7 @@ Use full implementation of `ChatElementDelegate` instead.
 > **Bot Chat related**
 - Welcome message customization support by integrating app.
 
-> **Bold Live Chat related:**
+> **Live Chat related:**
 - Chat availability check support.
 
 ### Version 3.4.7
