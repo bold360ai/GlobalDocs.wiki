@@ -2,11 +2,11 @@
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
-> **Breaking Changes**
-
 ```diff
-- `HistoryProvider` was deprecated and should not be used. 
-+ Use full implementation of `ChatElementDelegate` instead.
+! Breaking Changes
+
+`HistoryProvider` was deprecated and should not be used. 
+Use full implementation of `ChatElementDelegate` instead.
 ```
 > **Bot Chat related**
 - Welcome message customization support by integrating app.
