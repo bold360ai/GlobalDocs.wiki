@@ -1,10 +1,11 @@
 ### Version 3.4.8
 
 > **Breaking Changes:**
-> `HistoryProvider` was deprecated and should not be used. 
 
-> Use full implementation of `ChatElementDelegate` instead.
-
+```diff
+- `HistoryProvider` was deprecated and should not be used. 
++ Use full implementation of `ChatElementDelegate` instead.
+```
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 #### Bot Chat related
