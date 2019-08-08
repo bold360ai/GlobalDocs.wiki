@@ -6,9 +6,11 @@ In this version:
 - Welcome message customization support by integrating app.
 - Autocomplete standalone component
 
-> **Breaking Changes:** 
-* BotAccount location: import com.nanorep.nanoengine.bot.BotAccount
+```diff
+! Breaking Changes: 
 
+# BotAccount location: import com.nanorep.nanoengine.bot.BotAccount
+```
 ### Bold Live Chat related:
 - Live chatbar: Agent name and avatar display
 - Chat availability check support.
@@ -18,9 +20,11 @@ In this version:
 - Chat element changes listening support    
 (`import com.nanorep.convesationui.structure.history.ChatElementListener`)
 
-> **Breaking Changes:**
-* HistoryProvider was deprecated and should not be used. 
-Use full implementation of ChatElementListener instead.
+```diff
+! Breaking Changes:
+
+# HistoryProvider was deprecated and should not be used. Use full implementation of ChatElementListener instead.
+```
 
 
 #### SDK imports
