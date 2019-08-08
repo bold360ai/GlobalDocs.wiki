@@ -2,7 +2,7 @@
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
-> **Breaking Changes:**
+> **Breaking Changes**
 
 ```diff
 - `HistoryProvider` was deprecated and should not be used. 
