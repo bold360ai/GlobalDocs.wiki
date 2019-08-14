@@ -33,6 +33,10 @@
 				<a href="https://github.com/bold360ai/GlobalDocs/wiki/LiveChatQueuePositioniOS">
 				Chat Queue Position</a>
 			</li>
+                         <li>
+				<a href="https://github.com/bold360ai/GlobalDocs/wiki/MultiLanguageiOS">
+				Multiple Language</a>
+			</li>
 		<ul>
 	</details>
 	<details>
