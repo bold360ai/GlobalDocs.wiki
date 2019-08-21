@@ -8,6 +8,17 @@ The availability of the chat can be checked any time, without creating `ChatCont
 
 1. Create `Account`.
 
+```swift
+// for example create live account.
+let liveAccount = LiveAccount()
+```
+
+>Note: To check availability for specific department id do as below on `LiveAccount`:
+ 
+```swift
+liveAccount.extraData?.departmentId = "{DEPARTMENT_ID}"
+```
+
 2. Call `checkAvailability` under `ChatController`.
 ```swift
 ChatController.checkAvailability(self.createAccount()) { (isAvailable, reason, error) in
