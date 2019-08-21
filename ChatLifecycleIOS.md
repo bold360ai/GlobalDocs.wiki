@@ -13,7 +13,7 @@ The availability of the chat can be checked any time, without creating `ChatCont
 let liveAccount = LiveAccount()
 ```
 
->Note: To check availability for specific department id do as below on `LiveAccount`:
+>Note: To check availability for specific **department id** do as below on `LiveAccount`:
  
 ```swift
 liveAccount.extraData?.departmentId = "{DEPARTMENT_ID}"
