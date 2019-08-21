@@ -1,6 +1,6 @@
 # Autocomplete support
 
-## Bot autocomplete component
+## Standalone Bot autocomplete component
 The SDK provides a standalone bot autocomplete component, `BotAutocompleteFragment`.
 This component supports self state restoring, like on rotation mode changes.
 > Landscape mode is not supported for autocompletion suggestions display. The suggestions to the text changes that were done in `Lanscape mode` will be displayed once device is back on `Portrait mode`. 
@@ -99,5 +99,83 @@ if (!botViewModel.botChat.hasSession) {
     )
 }
 ```
+#
+## In Chat autocomplete  
+Chat SDK supports autocomplete for `bold ai` chats.     
+While user is typing a query to the bot agent, if feature is enabled, he will be presented with suggested articles
+relevant to the typed content.   
+
+![](./images/Android/chat-autocomplete.png)
+##
+### How to enable/disable chat autocomplete support
+- ### Enable/Disable on "Bold360ai" console</U>   
+  There are 2 ways to set the autocomplete feature status in the console:
+  1. #### [**Set on account settings**](./images/Android/ai-console-account-settings.png) 
+        
+  2. #### [**Set on widget settings**](./images/Android/ai-console-widget-settings.png)
+
+- ### Enable/Disable on client side settings</U>   
+  Set the feature enable status on the `ConversationSettings` that can be provided to `ChatController.Builder`.
+  ```kotlin
+  val settings = ConversationSettings().apply {
+      // ...
+      enableAutocompleteSupport(enable) // enable = true/false
+  }
+
+  val chatController = ChatController.Builder(context)  
+                        .conversationSettings(settings)                                                   
+                        .build(account, ...) 
+                        
+  ```
+    ## 
+  > **!! Notice:** _Client side settings overrides console settings._   
+    But, in case the autocomplete was enabled on the client side but disabled on the bold ai console, on the account settings, though the autocomplete is enabled and passes requests, no suggestions will be received nor displayed.   
+    ##
 
 
+### How to configure
+Autocomplete configurations should be set by `ChatUIProvider.chatInputUIProvider.uiConfig`
+```kotlin
+val uiProvider = ChatUIProvider(context).apply { 
+            
+                    chatInputUIProvider.uiConfig.apply { 
+                        sendImage = ... // set send icon drawable
+                        
+                        popupBackground = // set suggestions window background
+                        
+                        inputStyleConfig = StyleConfig(...) // sets the text style for the input
+
+                        suggestionUIConfig.apply {
+                           
+                            rowStyleConfig = StyleConfig() // sets the text style for each suggestion in the autocomplete window
+                            
+                            // In case another view layout is needed instead of SDK provided:
+                            overrideFactory = object:CustomedAutocompleteUIConfig.SuggestionUIConfig.SuggestionFactory{
+                                override fun create(context: Context, parent: ViewGroup): View {
+                                    return TextView(context)
+                                }
+
+                                override fun update(view: View, text: Spannable?, style: StyleConfig?) {
+                                    
+                                }
+                            }
+                        }
+                    }
+                }
+
+ChatController.Builder(this).apply {
+    chatUIProvider(uiProvider)
+}
+```
+
+### How to override
+Autocomplete view can be replaced by user implementation.   
+```kotlin
+val uiProvider = ChatUIProvider(context).apply { 
+                    chatInputUIProvider.overrideFactory = 
+                        object : ChatInputUIProvider.ChatInputUIProviderFactory {
+                                override fun create(context: Context): ChatInputViewProvider {
+                                    return ... // return implementation here
+                                }
+                        }
+                 }       
