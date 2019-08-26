@@ -1,3 +1,34 @@
+## Version 3.3.1
+
+In this version:
+
+### Bot Chat related
+- Fix for url channel activation.
+- Fix for empty bubble content.
+
+```diff
+- Known issue: 
+
+# Ticket typed channels not working
+```
+
+
+#### SDK imports
+```gradle
+implementation "com.bold360ai-sdk.core:sdkcore:3.3.1"
+implementation "com.bold360ai-sdk.conversation:engine:3.3.1"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.3.1"
+implementation "com.bold360ai-sdk.conversation:ui:3.3.1"
+implementation "com.bold360ai-sdk.core:accessibility:3.3.1"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+---
+
+
 ## Version 3.3.0
 
 In this version:
