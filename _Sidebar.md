@@ -42,10 +42,10 @@
 	<details>
 	<summary>Bot Chat</summary>
 		<ul>
-                        <li>
-                        <a href="https://github.com/bold360ai/GlobalDocs/wiki/On-load-messages-injection-iOS">
-                        On load messages</a>
-                        </li>
+			<li>
+			<a href="https://github.com/bold360ai/GlobalDocs/wiki/On-load-messages-injection-iOS">
+			On load messages</a>
+			</li>
 			<li>
 			<a href="https://github.com/bold360ai/GlobalDocs/wiki/UseContextiOS">
 			Use Context</a>
@@ -115,6 +115,10 @@ User Tracking</a>
 <summary>Live Chat</summary>
 <ul>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/LiveBoldChatAdvanceAndroid">
+Bold Account</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
 Present Forms</a>
 </li>
@@ -140,6 +144,10 @@ On load messages</a>
 Personal Information</a>
 </li>
 </details>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/android_chat_availability">
+Chat availability</a>
+</li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
 Autocompletion Support</a>
