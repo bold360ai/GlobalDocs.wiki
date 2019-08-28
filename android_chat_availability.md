@@ -8,15 +8,15 @@
     ```kotlin
     ChatAvailability.checkAvailability(account, callback = object : ChatAvailability.Callback {
         override fun onComplete(result: ChatAvailability.AvailabilityResult) {
-            // Validate no error
-            // Check isAvailable and check the UnavailabilityReason if not 
+             // validate result.error == null
+             // validate isAvailable is true otherwise UnavailabilityReason is provided
         }
     })
     ```
     > `ChatAvailability.AvailabilityResult` provides the check parameters (apiKey, departmentId, etc) as well as the execution results 
 
 - #### How to check chat availability on a <U>specific department</U>? 
-  Use `ChatAvailability.checkAvailability`call as before just add the departmentId.   
+  Use `ChatAvailability.checkAvailability` call as before just add the departmentId.   
     
   ```kotlin
   ChatAvailability.checkAvailability(account, departmentId, callback = object : ChatAvailability.Callback {
@@ -30,7 +30,7 @@
 
 ##
 
-### How to retrieve availabile departments list
+### How to retrieve available departments list
 1. Create an `Account`.
 
 2. Call `ChatAvailability.availableDepartments` as follows:
@@ -42,7 +42,7 @@
         }
     })
     ```
-> `ChatAvailability.DepartmentsResult` if no errors ocurred will contain a list of `Department` items. Each contains name, id and language of the department.
+> `ChatAvailability.DepartmentsResult` if no errors occurred will contain a list of `Department` items. Each contains name, id and language of the department.
 ---
 * #### <U>Tip:</U> How to start a live chat with a specific department
   1. _create a `BoldAccount`_
@@ -50,7 +50,7 @@
   val account = BoldAccount(apiKey)
   ```
 
-  2. _Add the deprtment id to the account's extraData_
+  2. _Add the department id to the account's extraData_
   ```kotlin
   account.addExtraData(VisitorDataKeys.Department to departmentId)
   ```
