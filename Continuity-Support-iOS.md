@@ -15,79 +15,36 @@
 
 ### Simple Flow  
 
-![](images/iOS/history_SD.png)
-<details>
-  <summary>UML internal code</summary>
-
-```
-@startuml
-
-== Chat Initialization ==
-
-APP -> ChatController: init(Account)
-ChatController --> APP: chatController
-
-== Conform to protocol ==
-
-note over APP, ChatController #aqua
-	conform to ChatElementDelegate
-end note
-
-APP -> ChatController: setChatElementDelegate(self)
-
-== Load History ==
-
-ChatController -> APP: fetch
-APP --> ChatController: array of history elements of type (StorableChatElement)
-ChatController -> ChatController: Loading History Elements
-
-== Manage History ==
-
-ChatController -> APP: receive
-APP -> APP: Add item to DB
-ChatController -> APP: update
-APP -> APP: Update item on DB
-
-@enduml
-```
-</details>
-
 ## Usage  
 
 ### General API Notes  
 
-The following classes/interfaces are the public API for history managment:
+The following classes/interfaces are the public API for continuity managment:
 
-* **`ChatController`** - Use this class to set `ChatElementDelegate`.
-*  Implement **`StorableChatElement`** to have your own storable chat element. (**optional**) 
+* **`ChatController`** - Use this class to set `ContinuityProvider`.
 
 ### Basic Implementation
 
 1. Create conversation view (via `ChatController`)
 
-2. Conform to & Set `ChatElementDelegate`
+2. Conform to & Set `ContinuityProvider`
  
 ```swift
-controller.chatElementDelegate = self
+controller.continuityProvider = self
 ```
 
-3. Implement `ChatElementDelegate` Functions
+3. Implement `ContinuityProvider` Functions
 
 ```swift
-func fetch(_ from: Int, handler: (([Any]?) -> Void)!) {
-    print("fetch")
+func updateContinuityInfo(_ params: [String : String]!) {
+        params.forEach { (key, value) in
+            UserDefaults.standard.set(value, forKey: key)
+        }
+        UserDefaults.standard.synchronize()
 }
-
-func didReceive(_ item: StorableChatElement!) {
-    print("receive")
-}
-
-func didRemoveChatElement(_ timestampId: TimeInterval) {
-    print("remove")
-}
-
-func didUpdateChatElement(_ timestampId: TimeInterval, newTimestamp: TimeInterval, status: StatementStatus) {
-    print("update")
+    
+func fetchContinuity(forKey key: String!, handler: ((String?) -> Void)!) {
+        handler(UserDefaults.standard.value(forKey: key) as? String)
 }
 ``` 
 4. Present Chat viewController.
