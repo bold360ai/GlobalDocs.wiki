@@ -3,7 +3,7 @@
 ## Supported Continuity Features
 
 * **Update** - updates continuity item 
-* **Fetch** - fetches params stored in Update method.
+* **Fetch** - fetches parameters stored in Update method.
   > For Example: on start chat can store chatID.
 
 ## Known Limitations
