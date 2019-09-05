@@ -55,6 +55,9 @@ In this version:
 ! Breaking Changes:
 
 # HistoryProvider was deprecated and should not be used. Use full implementation of ChatElementListener instead.
+
+# ChatUIProvider.customize method became internal and is not accesible for now.
+  Dynamic configurations will be supported in the future.
 ```
 
 

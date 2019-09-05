@@ -116,7 +116,7 @@ User Tracking</a>
 <ul>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/LiveBoldChatAdvanceAndroid">
-Bold Account</a>
+Live chat with BoldAccount</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/PresentFormsAndroid">
