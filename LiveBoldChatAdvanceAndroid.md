@@ -4,7 +4,7 @@ This account is used for starting a live Bold chat with an agent. <sub>[see "Qui
 
 Live chat may start as main chat purpose, or be triggered from chat with BOT.
 
-- #### Initiating with Bold live chat
+- #### Starting chat with Bold live
     A Bold live account should be provided over `ChatController` creation as follows:
     ```kotlin
     val account = BoldAccount(API_KEY)
@@ -13,8 +13,9 @@ Live chat may start as main chat purpose, or be triggered from chat with BOT.
     ```
     ![](images/Android/start_with_live.png)
 
-- #### Starting a live chat from a chat with a Bot
-    Triggered by user selection of a chat typed channel. The basic account details are than passed to the app side over `AccountInfoProvider` interface, in order to provide the BoldAccount that matches those details and to start the chat. (If `AccountInfoProvider` was not provided on `ChatController` creation, the chat will start with default configurations.)   
+- #### Starting chat with Bot and continue to Bold live
+    A chat typed channel should be configured on the Bold360ai console.<sup>[(*)](https://support.nanorep.com/API-Integrations/Chat-Integration/1009694282/How-to-integrate-LiveChat-Inc-chat.htm)</sup>.   
+    Bold live chat can than be triggered by user selection of that channel. The basic account details are than passed to the app side over `AccountInfoProvider` interface, in order to provide the BoldAccount that matches those details. (If `AccountInfoProvider` was not provided on `ChatController` creation, the chat will start with default configurations.)   
     
     ![](images/Android/bot_to_live.png)
 
@@ -27,7 +28,6 @@ val chatController = ChatController.Builder(context)
                     ...
                     .build(account,...)
 ```
-
 
 - When the SDK asks for account from the app, (as in live chat start from bot chat), the `provide` method will be activated.
 - When account's info was updated, as when chat created and prechat submitted, the `update` method will be activated.
