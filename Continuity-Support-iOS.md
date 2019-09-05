@@ -1,16 +1,14 @@
->This section describes the different operations you can perform with the history service.
+>This section describes the different operations you can perform with the continuity service.
 
-## Supported History Features
+## Supported Continuity Features
 
-* **Fetch** - fetches history from DB.
-* **Receive** - stores history item.
-* **Remove** - removes history item. 
-* **Update** - updates history item 
-  > For Example: on failure history item can be updated to success.
+* **Update** - updates continuity item 
+* **Fetch** - fetches params stored in Update method.
+  > For Example: on start chat can store chatID.
 
 ## Known Limitations
 
-* History management is currently not provided by the SDK, <br />
+* Continuity persistent storage is currently not provided by the SDK, <br />
   it should be done by the using app. 
 
 ## Overview
