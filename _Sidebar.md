@@ -72,6 +72,10 @@
 	<a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportiOS">
 	History Support</a>
 	</li>
+        <li>
+	<a href="https://github.com/bold360ai/GlobalDocs/wiki/Continuity-Support-iOS">
+	Continuity Support</a>
+	</li>
 	<br>
 	<ul>
 	</details>
