@@ -14,8 +14,9 @@ Live chat may start as main chat purpose, or be triggered from chat with BOT.
     ![](images/Android/start_with_live.png)
 
 - #### Starting chat with Bot and continue to Bold live
-    A chat typed channel should be configured on the Bold360ai console.<sup>[(*)](https://support.nanorep.com/API-Integrations/Chat-Integration/1009694282/How-to-integrate-LiveChat-Inc-chat.htm)</sup>.   
-    Bold live chat can than be triggered by user selection of that channel. The basic account details are than passed to the app side over `AccountInfoProvider` interface, in order to provide the BoldAccount that matches those details. (If `AccountInfoProvider` was not provided on `ChatController` creation, the chat will start with default configurations.)   
+    - A chat typed channel should be configured on the Bold360ai console.<sup>[(*)](https://support.nanorep.com/API-Integrations/Chat-Integration/1009694282/How-to-integrate-LiveChat-Inc-chat.htm)</sup>.   
+    - Bold live chat can than be triggered by user selection of that channel.    
+    - App will be asked to `provide` (over `AccountInfoProvider`), the BoldAccount that matches the details provided by that channel. (If `AccountInfoProvider` implementation was not provided, the chat will start with default configurations.)   
     
     ![](images/Android/bot_to_live.png)
 
@@ -80,8 +81,8 @@ While a live chat goes through the chat lifecycle, chat info will be updated wit
  
 
 ### How to configure the created chat
-Some configurations may be applied over the account in order to define aspects of the created chat. like langauge, pre define the details that will appear on the prechat form, passing `visitorId` to enable continuation of previous chats. (agent will be able to see previous chats history).    
-For that purpose we have the `extraData` on the account `info` member. Checkout `VisitorDataKeys` for the list of configurable data.
+Some configurations may be applied over the account in order to define aspects of the created chat. _like langauge, prechat form fields values, passing `visitorId` to enable continuation of previous chats, etc.    
+For that purpose we have the `extraData` on the account `info` member. (see `VisitorDataKeys` for the list of configurable data)
 
 - How to set chat language:
   
