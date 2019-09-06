@@ -23,7 +23,7 @@ Account.createChat(...)
 > Chat object will be provided on `(void)bcAccount:(BCAccount *)account didCreateChat` under `BCCreateChatSessionDelegate`
 
 
-#### Note: The chat creation may success or fail and you will get 
+**Note**: The chat creation may success or fail and you will get 
 
 
 > Android
@@ -95,7 +95,7 @@ Under `BCChatStateDelegate` you have a method:
 
 5. At this point the user can start the actual chat with the agent.
 
-#### For more documentation checkout our docs portal:
+**For more documentation checkout our docs portal:**
 
 > Android
 
