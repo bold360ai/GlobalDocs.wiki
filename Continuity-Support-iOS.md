@@ -12,8 +12,8 @@
   it should be done by the using app. 
 
 ## Overview
-When the implementing the ContinuityProvider, on Chat start the fetchContinuity method will be called.
-Using updateContinuityInfo method can be used to store or expose data of each chat. e.g. Retrieving the chatID of the previews chat.
+When implementing the `ContinuityProvider`, on chat start the `fetchContinuity` method will be called.
+Using `updateContinuityInfo` method can be used to store or expose data of each chat. e.g. Retrieving the `chatID` of the previews chat.
  
 ### Simple Flow  
 
@@ -21,7 +21,7 @@ Using updateContinuityInfo method can be used to store or expose data of each ch
 
 ### General API Notes  
 
-The following classes/interfaces are the public API for continuity managment:
+The following classes/interfaces are the public API for continuity management:
 
 * **`ChatController`** - Use this class to set `ContinuityProvider`.
 

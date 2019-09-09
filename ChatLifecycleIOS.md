@@ -1,5 +1,27 @@
 > This article will help you to manage the lifecycle of chat controller.
 
+## Chat Departments Fetch
+
+The departments list can be fetched any time, without creating `ChatController` instance.
+
+## Fetch Departments
+
+1. Create `Account`.
+
+```swift
+// for example create live account.
+let liveAccount = LiveAccount()
+```
+
+2. Call `fetchDepartments` under `ChatController`.
+```swift
+ChatController.fetchDepartments(self.createAccount()) { result in
+    if let departments = result?.departments {
+        self.departments = departments
+    }
+}
+```
+
 ## Chat Availability
 
 The availability of the chat can be checked any time, without creating `ChatController` instance.

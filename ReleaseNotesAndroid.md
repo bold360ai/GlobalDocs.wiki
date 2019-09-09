@@ -1,3 +1,30 @@
+## Version 3.3.2
+
+In this version:
+
+### Bot Chat related
+- Fix for ticket channel activation.
+- Reopen `customize` method in `ChatUIProvider`.
+
+### Bold Chat related
+- Fix operator changes to default config, in chatbar, when user types.
+
+
+#### SDK imports
+```gradle
+implementation "com.bold360ai-sdk.core:sdkcore:3.3.1"
+implementation "com.bold360ai-sdk.core:accessibility:3.3.1"
+implementation "com.bold360ai-sdk.conversation:engine:3.3.2"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.3.2"
+implementation "com.bold360ai-sdk.conversation:ui:3.3.2"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+---
+
 ## Version 3.3.1
 
 In this version:
