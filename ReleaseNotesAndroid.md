@@ -1,13 +1,13 @@
-## Version 3.3.2
+# Version 3.3.2
 
 In this version:
 
-### Bot Chat related
-- Fix for ticket channel activation.
+## Bot Chat related
+- Fixed an issue with ticket channel activation.
 - Reopen `customize` method in `ChatUIProvider`.
 
 ### Bold Chat related
-- Fix operator changes to default config, in chatbar, when user types.
+- Fixed an issue that caused the agent’s details to change in the chatbar as the customer was typing.
 
 
 #### SDK imports
@@ -36,7 +36,7 @@ In this version:
 ```diff
 - Known issue: 
 
-# Ticket typed channels not working
+Ticket typed channels not working
 ```
 
 
