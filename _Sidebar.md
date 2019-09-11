@@ -153,12 +153,16 @@ Personal Information</a>
 Chat availability</a>
 </li>
 <li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
-Autocompletion Support</a>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatSettingsAndroid">
+Chat Settings</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatCustomizationsAndroid">
 Chat UI Customizations</a>
+</li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
+Autocompletion Support</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Incoming-component-Android">
