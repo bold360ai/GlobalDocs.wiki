@@ -28,7 +28,7 @@ ChatController.Builder(context)...
 The SDK listens to url clicks from articles/quick options and channels.
 The url event is being sent to the app by the `onUrlLinkSelected(url: String)` method that is located at the `ChatEventListener`.
 
-> Note: in order to configure in-app navigation from a channel please follow this guide.
+> Note: in order to configure in-app navigation from a channel please follow this [guide](https://github.com/bold360ai/GlobalDocs/wiki/Bold360ai-Console-Configurations#configure-in-app-navigation-channel).
 
 ##### - Among those events: [lifeCycle events](ttps://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid), links/urls/phone-number selections, etc.
 
