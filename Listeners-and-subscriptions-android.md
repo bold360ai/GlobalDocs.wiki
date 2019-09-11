@@ -23,6 +23,13 @@ In order to be notified over events that occures during chat lifecycle, implemen
 ChatController.Builder(context)...
     .chatEventListener(ChatEventListenerImpl)
 ```
+
+### Listening to url navigation
+The SDK listens to url clicks from articles/quick options and channels.
+The url event is being sent to the app by the `onUrlLinkSelected(url: String)` method that is located at the `ChatEventListener`.
+
+> Note: in order to configure in-app navigation from a channel please follow this guide.
+
 ##### - Among those events: [lifeCycle events](ttps://github.com/bold360ai/GlobalDocs/wiki/ChatLifecycleAndroid), links/urls/phone-number selections, etc.
 
 ##
