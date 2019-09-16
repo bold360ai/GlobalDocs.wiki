@@ -29,7 +29,15 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 3. Set the controller account.
 
 ```swift
-controller.account = self.account
+controller.account = self.createAccount()
+
+// Set relevant account params
+func createAccount() -> Account {
+        let account = BotAccount()
+        account.account = ""
+        account.knowledgeBase = ""
+        return account
+}
 ```
 
 4. Set view configurations on controller.
