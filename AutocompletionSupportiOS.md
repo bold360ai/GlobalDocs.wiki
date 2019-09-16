@@ -19,7 +19,7 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
     }
 }
 ```
-2. Update suggestions open side by setting `autoCompleteOnTop`.
+2. Update suggestions open direction by setting `autoCompleteOnTop`.
 
 ```swift
 // foe example
