@@ -43,6 +43,7 @@ func createAccount() -> Account {
 4. Set view configurations on controller.
 
 ```swift
+// For example
 controller.view.layer.borderColor = UIColor.red.cgColor
 controller.view.layer.borderWidth = 2.0
 ```
