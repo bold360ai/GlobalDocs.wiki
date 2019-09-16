@@ -17,10 +17,6 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
     guard let controller = segue.destination as? SearchViewController else {
         return
     }
-    
-    if segue.identifier == "Top" {
-        controller.autoCompleteOnTop = true
-    }
 }
 ```
 2. Update suggestions open side by setting `autoCompleteOnTop`.
