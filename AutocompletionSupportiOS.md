@@ -91,3 +91,17 @@ extension AutoCompleteViewController: SearchViewControllerDelegate {
 }
 ```
 
+## How to configure
+
+Autocomplete configurations should be set by `AutoCompleteConfiguration`.
+
+```swift
+let config = SearchViewConfiguration()
+let autoCompleteConfig = AutoCompleteConfiguration()
+autoCompleteConfig.textColor = UIColor.red
+config.autoCompleteConfiguration = autoCompleteConfig
+controller.configuration = config
+```
+
+
+
