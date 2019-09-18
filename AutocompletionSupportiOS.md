@@ -93,7 +93,7 @@ extension AutoCompleteViewController: SearchViewControllerDelegate {
 
 ## How to configure
 
-Autocomplete configurations should be set by `AutoCompleteConfiguration`.
+Autocomplete configurations should be set by `AutoCompleteConfiguration` under `SearchViewConfiguration`.
 
 ```swift
 let config = SearchViewConfiguration()
