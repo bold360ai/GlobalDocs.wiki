@@ -153,6 +153,10 @@ Personal Information</a>
 </li>
 </details>
 <li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatRestoringAndroid">
+Chat restoring</a>
+</li>
+<li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/android_chat_availability">
 Chat availability</a>
 </li>
