@@ -151,6 +151,10 @@ On load messages</a>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Personal_Information">
 Personal Information</a>
 </li>
+<li>
+<a href="https://github.com/bold360ai/GlobalDocs/wiki/Incoming-component-Android">
+The Bot incoming component</a>
+</li>
 </details>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/ChatRestoringAndroid">
@@ -171,10 +175,6 @@ Chat UI Customizations</a>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/Conversation-Autocomplete-android">
 Autocompletion Support</a>
-</li>
-<li>
-<a href="https://github.com/bold360ai/GlobalDocs/wiki/Incoming-component-Android">
-The Incoming component</a>
 </li>
 <li>
 <a href="https://github.com/bold360ai/GlobalDocs/wiki/HistorySupportAndroid">
