@@ -99,6 +99,7 @@ For that purpose we have the `extraData` on the account `info` member. (see `Vis
                             VisitorDataKeys.Email to "a@gmail.com",
                             ...)
 
-- How to set the `visitorId`:
+- How to set the `visitorId`:   
+
       account.info.visitorId = ...
  
