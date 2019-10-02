@@ -1,3 +1,63 @@
+
+# Version 3.4.0
+In this version:
+
+## General
+- **Autocomplete support** -    
+New input field component was introduced. This field supports autocomplete, which is currently available only on Bot chats.
+  ```diff
+  - Breaking Changes: Input field configurations are now available via `ChatInputUIProvider`
+  ```
+- **AccountInfo improvements** -    
+   ```diff
+   - Breaking Changes on Account class hierarchy.
+     Account.info is now of type `SessionInfo`. (was ByteArray)   
+     Account details such as `chatId`, `visitorId`, `providerConfig`, etc are available via this object.
+  ```
+- **Improving chat restore support**
+
+- **_Deprecated method `onAccountUpdate`_ in ChatEventListener**   
+  Account updates are received by AccountInfoProvider implementation.
+
+
+## Bot related
+- **_Deprecated - Conversation class_**   
+BotAccount uses `SessionInfo` instead (id, holds the last conversationId)
+-	**_Deprecated method `updateAccountInfo`_ in `AccountInfoProvider`**   
+Use `update` method instead.
+-	**_Deprecated property `lastConversation`_ in BotAccount**  
+Use `info` member instead
+- **Persistent options, incoming element UI customization**   
+`PersistentOptionsUIProvider` supports customization of wrapping bubble element.
+- **Fixes** - 
+  - fixes related to feedback and readmore articles
+  - fix for ticket typed channel activation
+  - some UI fixes
+
+
+## Bold related
+- **_Deprecated - VisitorInfo class_**   
+BoldAccount uses `SessionInfo` instead (id, holds the visitorId)
+- **Department availability and Departments list**, requests support.   
+Via `ChatAvailability` 
+- **ChatId exposure** -    
+chatId is available once a live chat is created and account is updated, via `BoldAccount.info` member.
+- **Bot chat transcript to live agent** -    
+Once a Bot chat is escalated to a live Bold chat, the bot chat content is passed to the live agent.
+- **Live chatbar customization** 
+  ```diff 
+  - Breaking Changes:
+    - was ChatBarComponent.ChatBarViewProvider now ChatbarCmpAdapter
+    - Configuration for End component is handled by `configEndCmp` (was `updateUI)
+    - Configuration for agent details component is handled by `configAgentCmp` (was `updateUI)
+  ```
+
+- **Fixes** - 
+  - double event raising on upload press
+
+  
+---
+
 # Version 3.3.2
 
 In this version:
