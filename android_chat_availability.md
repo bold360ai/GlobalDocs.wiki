@@ -8,15 +8,15 @@
     ```kotlin
     ChatAvailability.checkAvailability(account, callback = object : ChatAvailability.Callback {
         override fun onComplete(result: ChatAvailability.AvailabilityResult) {
-             // validate result.error == null
-             // validate isAvailable is true otherwise UnavailabilityReason is provided
+            // Validate no error
+            // Check isAvailable and check the UnavailabilityReason if not 
         }
     })
     ```
     > `ChatAvailability.AvailabilityResult` provides the check parameters (apiKey, departmentId, etc) as well as the execution results 
 
 - #### How to check chat availability on a <U>specific department</U>? 
-  Use `ChatAvailability.checkAvailability` call as before just add the departmentId.   
+  Use `ChatAvailability.checkAvailability` call as before, just add the departmentId.   
     
   ```kotlin
   ChatAvailability.checkAvailability(account, departmentId, callback = object : ChatAvailability.Callback {
