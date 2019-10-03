@@ -6,7 +6,8 @@ In this version:
 - **Autocomplete support** -    
 New input field component was introduced. This field supports autocomplete, which is currently available only on Bot chats.
   ```diff
-  - Breaking Changes: Input field configurations are now available via `ChatInputUIProvider`
+  - Breaking Changes: 
+    Input field configurations are now available via `ChatInputUIProvider`
   ```
 - **AccountInfo improvements** -    
    ```diff
@@ -16,16 +17,16 @@ New input field component was introduced. This field supports autocomplete, whic
   ```
 - **Improving chat restore support**
 
-- **_Deprecated method `onAccountUpdate`_ in ChatEventListener**   
+- **_`Deprecated` method `onAccountUpdate`_ in ChatEventListener**   
   Account updates are received by AccountInfoProvider implementation.
 
 
 ## Bot related
-- **_Deprecated - Conversation class_**   
+- **_`Deprecated` - Conversation class_**   
 BotAccount uses `SessionInfo` instead (id, holds the last conversationId)
--	**_Deprecated method `updateAccountInfo`_ in `AccountInfoProvider`**   
+-	**_`Deprecated` method `updateAccountInfo`_ in `AccountInfoProvider`**   
 Use `update` method instead.
--	**_Deprecated property `lastConversation`_ in BotAccount**  
+-	**_`Deprecated` property `lastConversation`_ in BotAccount**  
 Use `info` member instead
 - **Persistent options, incoming element UI customization**   
 `PersistentOptionsUIProvider` supports customization of wrapping bubble element.
@@ -36,7 +37,7 @@ Use `info` member instead
 
 
 ## Bold related
-- **_Deprecated - VisitorInfo class_**   
+- **_`Deprecated` - VisitorInfo class_**   
 BoldAccount uses `SessionInfo` instead (id, holds the visitorId)
 - **Department availability and Departments list**, requests support.   
 Via `ChatAvailability` 
@@ -55,7 +56,21 @@ Once a Bot chat is escalated to a live Bold chat, the bot chat content is passed
 - **Fixes** - 
   - double event raising on upload press
 
-  
+##
+#### SDK imports
+```gradle
+implementation "com.bold360ai-sdk.core:sdkcore:3.4.0"
+implementation "com.bold360ai-sdk.core:accessibility:3.4.0"
+implementation "com.bold360ai-sdk.conversation:engine:3.4.0"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.4.0"
+implementation "com.bold360ai-sdk.conversation:ui:3.4.0"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.31"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+
 ---
 
 # Version 3.3.2
