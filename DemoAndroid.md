@@ -13,4 +13,4 @@ Official version will be published on `Google Play`‎ soon.
 * Feedback
 * Channels 
 
-Download url: https://github.com/bold360ai/GlobalDocs/raw/master/Demo%20APKs/v3.3.2/demo3-3-2.apk
+Download url: [demo3.3.2](https://github.com/bold360ai/GlobalDocs/raw/master/Demo%20APKs/v3.3.2/demo3-3-2.apk)
