@@ -191,5 +191,3 @@ File Upload</a>
 [Samples](https://github.com/bold360ai/bold360-mobile-samples-android)
 
 [Release Notes](ReleaseNotesAndroid)
-
-[Demo](DemoAndroid)
