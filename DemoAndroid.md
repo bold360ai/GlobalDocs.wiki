@@ -1,5 +1,5 @@
 ```diff
-!This Demo version are not official.
+!Below Demo versions are not official.
 Official version will be published on `Google Play`‎ soon.
 ```
 
