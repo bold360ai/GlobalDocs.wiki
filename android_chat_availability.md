@@ -1,6 +1,6 @@
-## Chat availability check
+# Chat availability check
 
-### How to check chat availability status
+## How to check chat availability status
 
 1. Create an `Account`.
 
@@ -15,7 +15,7 @@
     ```
     > `ChatAvailability.AvailabilityResult` provides the check parameters (apiKey, departmentId, etc) as well as the execution results 
 
-- #### How to check chat availability on a <U>specific department</U>? 
+- ### How to check chat availability on a <U>specific department</U>? 
   Use `ChatAvailability.checkAvailability` call as before, just add the departmentId.   
     
   ```kotlin
@@ -27,8 +27,6 @@
   ```
 
   > <U>**Notice:**</U> In order to get availability status of the different departments in your organization, [make sure your api access key is not configured](./images/Android/bold-console-api-access-key.png) to work with a specific department.
-
-##
 
 ### How to retrieve available departments list
 1. Create an `Account`.
