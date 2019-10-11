@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="supported-continuity-features">
+    <title>Supported Continuity Features</title>
+    <body>
+        <p>This section describes the different operations you can perform with the continuity
+            service.</p>
+        <ul>
+            <li><p><b>Update</b> - updates continuity item</p></li>
+            <li><p><b>Fetch</b> - fetches parameters stored in update method.</p><lq><p>For Example:
+                        on start chat can store chatID.</p></lq></li>
+        </ul>
+    </body>
+    <topic id="known-limitations">
+        <title>Known Limitations</title>
+        <body>
+            <ul>
+                <li><p>Continuity persistent storage is currently not provided by the SDK, it should
+                        be done by the using app.</p></li>
+            </ul>
+        </body>
+    </topic>
+    <topic id="overview">
+        <title>Overview</title>
+        <body>
+            <p>When implementing the <codeph>ContinuityProvider</codeph>, on chat start the
+                    <codeph>fetchContinuity</codeph> method will be called. Using
+                    <codeph>updateContinuityInfo</codeph> method can be used to store or expose data
+                of each chat. e.g. Retrieving the <codeph>chatID</codeph> of the previews chat.</p>
+        </body>
+        <topic id="simple-flow">
+            <title>Simple Flow</title>
+            <body/>
+        </topic>
+    </topic>
+    <topic id="usage">
+        <title>Usage</title>
+        <body/>
+        <topic id="general-api-notes">
+            <title>General API Notes</title>
+            <body>
+                <p>The following classes/interfaces are the public API for continuity
+                    management:</p>
+                <ul>
+                    <li><p><b><codeph>ChatController</codeph></b> - Use this class to set
+                                <codeph>ContinuityProvider</codeph>.</p></li>
+                </ul>
+            </body>
+        </topic>
+        <topic id="basic-implementation">
+            <title>Basic Implementation</title>
+            <body>
+                <ol>
+                    <li><p>Create conversation view (via <codeph>ChatController</codeph>)</p></li>
+                    <li><p>Conform to &amp; Set <codeph>ContinuityProvider</codeph></p></li>
+                </ol>
+                <codeblock xml:space="preserve" outputclass="swift">controller.continuityProvider = self</codeblock>
+                <ol>
+                    <li><p>Implement <codeph>ContinuityProvider</codeph> Functions</p></li>
+                </ol>
+                <codeblock xml:space="preserve" outputclass="swift">func updateContinuityInfo(_ params: [String : String]!) {
+        params.forEach { (key, value) in
+            UserDefaults.standard.set(value, forKey: key)
+        }
+        UserDefaults.standard.synchronize()
+}
+    
+func fetchContinuity(forKey key: String!, handler: ((String?) -&gt; Void)!) {
+        handler(UserDefaults.standard.value(forKey: key) as? String)
+}</codeblock>
+                <ol>
+                    <li><p>Present Chat viewController.</p></li>
+                </ol>
+            </body>
+        </topic>
+    </topic>
+</topic>

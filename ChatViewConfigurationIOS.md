@@ -1,10 +1,9 @@
-> This article will help you customize initial chat view UI, and instruct you how to change UI on runtime according to live data.
-
-## Customizing UI components 
+# Customizing UI components 
+This article will help you customize initial chat view UI, and show you how to change UI on runtime according to live data.
 
 In order to change and override provided SDK implementations and customizations, one need to provide his own changed `ChatConfiguration` instance on `ChatController.viewConfiguration`. 
 
-### Supported Configurations
+## Supported Configurations
 
 
 | Configuration Class Name     | Configuration Options                                                                                                               |

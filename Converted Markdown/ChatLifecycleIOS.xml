@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="chat-departments-fetch">
+    <title>Chat Departments Fetch</title>
+    <body>
+        <p>This article will help you to manage the lifecycle of a chat controller.</p>
+        <p>The departments list can be fetched any time, without creating
+                <codeph>ChatController</codeph> instance.</p>
+    </body>
+    <topic id="fetch-departments">
+        <title>Fetch Departments</title>
+        <body>
+            <ol>
+                <li><p>Create <codeph>Account</codeph>.</p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">// for example create live account.
+let liveAccount = LiveAccount()</codeblock>
+            <ol>
+                <li><p>Call <codeph>fetchDepartments</codeph> under
+                        <codeph>ChatController</codeph>.</p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">ChatController.fetchDepartments(self.createAccount()) { result in
+    if let departments = result?.departments {
+        self.departments = departments
+    }
+}</codeblock>
+        </body>
+    </topic>
+    <topic id="chat-availability">
+        <title>Chat Availability</title>
+        <body>
+            <p>The availability of the chat can be checked any time, without creating
+                    <codeph>ChatController</codeph> instance.</p>
+        </body>
+    </topic>
+    <topic id="check-chat-availability">
+        <title>Check chat availability</title>
+        <body>
+            <ol>
+                <li><p>Create <codeph>Account</codeph>.</p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">// for example create live account.
+let liveAccount = LiveAccount()</codeblock>
+            <lq><p>Note: To check availability for specific <b>department id</b> do as below on
+                        <codeph>LiveAccount</codeph>:</p></lq>
+            <codeblock xml:space="preserve" outputclass="swift">liveAccount.extraData?.departmentId = "{DEPARTMENT_ID}"</codeblock>
+            <ol>
+                <li><p>Call <codeph>checkAvailability</codeph> under
+                        <codeph>ChatController</codeph>.</p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">ChatController.checkAvailability(self.createAccount()) { (isAvailable, reason, error) in
+   // Validate no error
+   // Check isAvailable
+   // If not available check reason
+}</codeblock>
+        </body>
+    </topic>
+    <topic id="lifecycle-events">
+        <title>Lifecycle Events</title>
+        <body>
+            <table>
+                <tgroup cols="2">
+                    <colspec colname="col1"/>
+                    <colspec colname="col2"/>
+                    <thead>
+                        <row>
+                            <entry>Name</entry>
+                            <entry>Description</entry>
+                        </row>
+                    </thead>
+                    <tbody>
+                        <row>
+                            <entry>ChatPreparing</entry>
+                            <entry>Initial state, once the chat creation has started.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatStarted</entry>
+                            <entry>When the chat was successfully started (not yet accepted by
+                                agent). At this point the User can start posting messages on the
+                                chat.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatPending</entry>
+                            <entry>User chat was assigned to an agent, and waiting for an agent
+                                acceptance.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatInQueue</entry>
+                            <entry>User chat is in the waiting queue, and waiting to be assigned to
+                                an agent. In this event the position in the queue is passed.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatAccepted</entry>
+                            <entry>Agent accepted &amp; Live chat started.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatEnding</entry>
+                            <entry>Live Chat ending.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatEnded</entry>
+                            <entry>Live Chat ended.</entry>
+                        </row>
+                        <row>
+                            <entry>ChatUnavailable</entry>
+                            <entry>Live Chat unavailable.</entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </table>
+            <p>To get lifecycle events firstly register to <codeph>ChatControllerDelegate</codeph>
+                then implement <codeph>didUpdate</codeph> method.</p>
+            <lq><p>ChatStateEvent: To get <codeph>ChatStateEvent</codeph> options open
+                        <codeph>ChatStateEvent.h</codeph> file.</p></lq>
+            <codeblock xml:space="preserve" outputclass="swift">func didUpdateState(_ event: ChatStateEvent!) {
+        switch event.state {
+        case .preparing:
+            print("ChatPreparing")
+        case .started:
+            print("ChatStarted")
+        case .accepted:
+            print("ChatAccepted")
+        case .ending:
+            print("ChatEnding")
+        case .ended:
+            print("ChatEnded")
+        case .unavailable:
+            print("ChatUnavailable")
+        }
+    }</codeblock>
+        </body>
+        <topic id="unavailable-case">
+            <title>Unavailable Case</title>
+            <body>
+                <lq><p>Note: For <codeph>unavailable</codeph> state you will get
+                            <codeph>ChatStateUnavailableEvent</codeph></p></lq>
+                <p>On this case you should use casting to get from <codeph>ChatStateEvent</codeph>
+                    the <codeph>ChatStateUnavailableEvent</codeph>.</p>
+            </body>
+        </topic>
+    </topic>
+    <topic id="lifecycle-methods">
+        <title>Lifecycle Methods</title>
+        <body/>
+        <topic id="end-chat">
+            <title>End Chat</title>
+            <body>
+                <p>To end the current chat you can call the <codeph>endChat</codeph> method under
+                        <codeph>ChatController</codeph>.</p>
+                <lq><p>Note: <codeph>endChat</codeph> will end current chat only, means, if you
+                        started with bot and then moved to live agent when calling
+                            <codeph>endChat</codeph> only the chat with live agent will be
+                        ended.</p></lq>
+                <lq><p>swift</p></lq>
+                <codeblock xml:space="preserve" outputclass="swift">self.chatController.endChat()</codeblock>
+            </body>
+        </topic>
+        <topic id="terminate-chat">
+            <title>Terminate Chat</title>
+            <body>
+                <p>To terminate the chat you can call the <codeph>terminate</codeph> method under
+                        <codeph>ChatController</codeph>.</p>
+                <lq><p>Note: <codeph>terminate</codeph> will terminate whole chat
+                    controller.</p></lq>
+                <lq><p>swift</p></lq>
+                <codeblock xml:space="preserve" outputclass="swift">self.chatController.terminate()</codeblock>
+            </body>
+        </topic>
+        <topic id="code-sample">
+            <title>Code Sample</title>
+            <body>
+                <p><xref href="https://github.com/bold360ai/bold360ai-mobile-samples" format="html"
+                        scope="external">bold360ai samples</xref></p>
+            </body>
+        </topic>
+    </topic>
+</topic>

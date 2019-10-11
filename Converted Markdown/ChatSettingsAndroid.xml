@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="conversation-settings">
+    <title>Conversation settings</title>
+    <body>
+        <p>Chat features are configured by the various consoles available for every chat type, and
+            by SDK pre defined options.<?linebreak?>In order to intervene in those configurations
+            from the app side, we provide you the option to pass your customed
+                <codeph>ConversatioSettings</codeph> on chat creation.</p>
+        <codeblock xml:space="preserve" outputclass="kotlin">val settings = ConversationSettings()
+    // do some customed change
+
+val chatController = ChatController.Builder(context).apply {
+                        conversationSettings(settings)
+                        ....
+                     }.build(account...)</codeblock>
+    </body>
+    <topic id="enabledisable-chat-records-request">
+        <title>Enable/Disable chat records request</title>
+        <body>
+            <p>In order to change and control which chat scope can request the preceding chat
+                records, use the following:</p>
+            <codeblock xml:space="preserve" outputclass="kotlin">val conversationSettings = ConversationSettings()
+                            .enableChatLogRequest(Requesting_Scope, isEnabled)</codeblock>
+            <lq><p>Exp: In order to enable passing preceding bot chat records to the live
+                agent:</p></lq>
+            <codeblock xml:space="preserve" outputclass="kotlin">ConversationSettings().enableChatLogRequest(StatementScope.BoldScope, true)         </codeblock>
+            <ul>
+                <li><p>By default, <codeph>BoldScope</codeph> chat is enabled to request preceding
+                        chats.</p></li>
+            </ul>
+        </body>
+    </topic>
+</topic>

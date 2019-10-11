@@ -26,7 +26,7 @@
   })
   ```
 
-  > <U>**Notice:**</U> In order to get availability status of the different departments in your organization, [make sure your api access key is not configured](./images/Android/bold-console-api-access-key.png) to work with a specific department.
+  > <U>**Important:**</U> In order to get availability status of the different departments in your organization, [make sure your api access key is not configured](./images/Android/bold-console-api-access-key.png) to work with a specific department.
 
 ### How to retrieve available departments list
 1. Create an `Account`.
@@ -42,8 +42,8 @@
     ```
 > `ChatAvailability.DepartmentsResult` if no errors occurred will contain a list of `Department` items. Each contains name, id and language of the department.
 ---
-* #### <U>Tip:</U> How to start a live chat with a specific department
-  1. _create a `BoldAccount`_
+#### How to start a live chat with a specific department
+  1. create a `BoldAccount`
   ```
   val account = BoldAccount(apiKey)
   ```

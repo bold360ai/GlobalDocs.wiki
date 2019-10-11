@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="chat-events">
+    <title>Chat Events</title>
+    <body/>
+    <topic id="chat-element-event">
+        <title>Chat Element Event</title>
+        <body>
+            <p>To be triggered by <codeph>didReceiveChatElement</codeph> follow below steps:</p>
+            <ol>
+                <li><p>Create conversation view (via <codeph>ChatController</codeph>)</p></li>
+                <li><p>Conform to &amp; Set <codeph>ChatElementDelegate</codeph></p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">controller.chatElementDelegate = self</codeblock>
+            <ol>
+                <li><p>Implement <codeph>didReceiveChatElement</codeph> under
+                            <codeph>ChatElementDelegate</codeph></p></li>
+            </ol>
+            <codeblock xml:space="preserve" outputclass="swift">func didReceive(_ item: StorableChatElement!) {
+   // use chat element 
+}</codeblock>
+        </body>
+    </topic>
+</topic>

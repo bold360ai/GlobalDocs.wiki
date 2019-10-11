@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="chat-restoring">
+    <title>Chat Restoring</title>
+    <body>
+        <p>In order to restore a chat, the integrating app should implement
+                <codeph>ChatElementListener.onFetch</codeph>. <xref href="./HistorySupportAndroid"
+                format="html"><sub>Read more</sub></xref></p>
+    </body>
+    <topic id="restore-chat-after-activity-destroy">
+        <title>Restore chat after activity destroy</title>
+        <body>
+            <p>In case ChatController is being created by the activity, and is being destroyed with
+                the activity. Once the activity is restored, the ChatController <b>should be
+                    recreated</b>.</p>
+            <p><b><i><sub> In case the chat fragment is restored, with the activity, it should be
+                            removed from the activity, before the new ChatController
+                        creation.</sub></i></b></p>
+        </body>
+    </topic>
+    <topic id="restore-chat-with-consistent-chatcontroller">
+        <title>Restore chat with consistent ChatController</title>
+        <body>
+            <p>In case the ChatController outlive the chat containing activity, as in the case of
+                device rotation, while activity doesn't handle rotation changes. When activity gets
+                restored, the ChatController can be applied with the newely created chat Fragment.
+                Chat will be restarted with the provided account, unless
+                    <codeph>ChatElementListener.onFetch</codeph> is implemented.</p>
+            <codeblock xml:space="preserve" outputclass="kotlin">chatController.onChatFragmentRestored(restoredFragment, accountInfo)</codeblock>
+            <p><i>In order to <b>restore</b> the chat, the integrating app should implement
+                        <codeph>ChatElementListener.onFetch</codeph>.</i></p>
+        </body>
+    </topic>
+    <topic id="device-rotation---orientation-changes">
+        <title>Device rotation - Orientation changes</title>
+        <body>
+            <ul>
+                <li><p>In case the containing <i>activity is destroyed on rotation changes</i>, a
+                        chat restore can be done as mentioned above.</p></li>
+                <li><p>In case the containing activity is configured to <i>handle rotation
+                            changes</i>, the activity and its fragments won't be destroyed, and
+                        therefore no further handling is needed.</p></li>
+            </ul>
+        </body>
+    </topic>
+</topic>

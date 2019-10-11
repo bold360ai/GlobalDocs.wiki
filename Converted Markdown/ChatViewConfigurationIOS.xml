@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="customizing-ui-components">
+    <title>Customizing UI components</title>
+    <body>
+        <p>This article will help you customize initial chat view UI, and show you how to change UI
+            on runtime according to live data.</p>
+        <p>In order to change and override provided SDK implementations and customizations, one need
+            to provide his own changed <codeph>ChatConfiguration</codeph> instance on
+                <codeph>ChatController.viewConfiguration</codeph>.</p>
+    </body>
+    <topic id="supported-configurations">
+        <title>Supported Configurations</title>
+        <body>
+            <table>
+                <tgroup cols="2">
+                    <colspec colname="col1"/>
+                    <colspec colname="col2"/>
+                    <thead>
+                        <row>
+                            <entry>Configuration Class Name</entry>
+                            <entry>Configuration Options</entry>
+                        </row>
+                    </thead>
+                    <tbody>
+                        <row>
+                            <entry><codeph>ChatViewConfiguration</codeph></entry>
+                            <entry>backgroundColor, backgroundImage, dateStampColor,
+                                customFont</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>IncomingBotConfiguration</codeph></entry>
+                            <entry>quickOptionConfig, persistentOptionConfig</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>IncomingLiveConfiguration</codeph></entry>
+                            <entry>backgroundColor, backgroundImage, dateStampColor, customFont,
+                                avatar, textColor</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>OutgoingConfiguration</codeph></entry>
+                            <entry>backgroundColor, backgroundImage, dateStampColor, customFont,
+                                avatar, textColor, sentSuccessfullyIcon, sentFailureIcon,
+                                pendingIcon</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>CarouselConfiguration</codeph></entry>
+                            <entry>backgroundColor, backgroundImage, dateStampColor, customFont,
+                                avatar, textColor</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>SystemMessageConfiguration</codeph></entry>
+                            <entry>backgroundColor, backgroundImage, dateStampColor, customFont,
+                                avatar, textColor</entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </table>
+        </body>
+        <topic id="hot-to-set-configuration">
+            <title>Hot To Set Configuration</title>
+            <body>
+                <p>In following sample we will customize chat view.</p>
+                <codeblock xml:space="preserve" outputclass="swift">self.chatController.viewConfiguration.chatViewConfig.backgroundImage = UIImage(named: "ww_back_light")
+self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.black</codeblock>
+            </body>
+        </topic>
+        <topic id="set-custom-font">
+            <title>Set Custom Font</title>
+            <body>
+                <p>To set custom font first make sure to add the relevant file to project, then:</p>
+                <codeblock xml:space="preserve" outputclass="swift">// For example our custom font is: `{CUSTOM_FONT_NAME}.ttf`
+let font = CustomFont()
+font.fontFileName = "{CUSTOM_FONT_NAME}.ttf"
+font.font = UIFont(name: "{CUSTOM_FONT_NAME}", size: 15)
+let font1 = CustomFont()
+font1.fontFileName = "{CUSTOM_FONT_NAME}.otf"
+font1.font = UIFont(name: "{CUSTOM_FONT_NAME}", size: 20)
+self.chatController.viewConfiguration.outgoingConfig.customFont = font
+self.chatController.viewConfiguration.incomingBotConfig.customFont = font1
+self.chatController.viewConfiguration.incomingLiveConfig.customFont = font
+</codeblock>
+            </body>
+        </topic>
+    </topic>
+    <topic id="avatar-positioning">
+        <title>Avatar Positioning</title>
+        <body>
+            <p><codeph>ChatElementConfiguration</codeph> has a property
+                    <codeph>avatarPosition</codeph> of type <codeph>AvatarPosition</codeph> the
+                default value for outgoing element is <codeph>AvatarPositionBottomLeft</codeph> and
+                for incoming element is <codeph>AvatarPositionBottomRight</codeph> for changing the
+                position:</p>
+            <codeblock xml:space="preserve" outputclass="swift">self.chatController.viewConfiguration.incomingBotConfig.avatarPosition = .topLeft</codeblock>
+        </body>
+        <topic id="avatar-position-options">
+            <title>Avatar Position Options</title>
+            <body>
+                <codeblock xml:space="preserve" outputclass="Objective">typedef NS_ENUM(NSInteger, AvatarPosition) {
+    AvatarPositionTopLeft,
+    AvatarPositionBottomLeft,
+    AvatarPositionTopRight,
+    AvatarPositionBottomRight
+};</codeblock>
+            </body>
+        </topic>
+    </topic>
+</topic>

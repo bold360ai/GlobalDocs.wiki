@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="start-chat-with-bold-agent">
+    <title>Start chat with bold agent</title>
+    <body>
+        <ol>
+            <li><p>Create the bold session</p></li>
+        </ol>
+        <lq><p><b>Android</b></p></lq>
+        <p>Chat session creation:</p>
+        <codeblock xml:space="preserve">Account.createChat(...)</codeblock>
+        <lq><p>Chat object (session) will be provided on the
+                    <codeph>CreateChatListener.onChatCreated</codeph> event.</p></lq>
+        <lq><p><b>iOS</b></p></lq>
+        <codeblock xml:space="preserve">    _createChatCancelable = [_account createChatSessionWithDelegate:self
+                                                           language:@"en-US"
+                                                          visitorId:visitorId
+                                                     // Make sure to set relevant bool
+                                                        skipPreChat:NO
+                                                     externalParams:self.extraParams];</codeblock>
+        <lq><p>Chat object will be provided on <codeph>(void)bcAccount:(BCAccount *)account
+                    didCreateChat</codeph> under
+            <codeph>BCCreateChatSessionDelegate</codeph></p></lq>
+        <p><b>Note</b>: The chat creation may success or fail and you will get</p>
+        <lq><p>Android</p></lq>
+        <codeblock xml:space="preserve">CreateChatListener.onChatCreated
+CreateChatListener.onChatCreateFailed
+CreateChatListener.onChatUnavailable</codeblock>
+        <lq><p>iOS</p></lq>
+        <p>Implement following delegate:</p>
+        <codeblock xml:space="preserve">BCCreateChatSessionDelegate</codeblock>
+        <ol>
+            <li><p>Once chat session was created successfully we need to</p></li>
+        </ol>
+        <lq><p>Android</p></lq>
+        <p>activate <codeph>startChat</codeph>, Chat start may success or fail and you will get.</p>
+        <codeblock xml:space="preserve">ChatStartListener.onChatStarted
+ChatStartListener.onChatStartFailed
+ChatStartListener.onChatUnavailable</codeblock>
+        <lq><p>iOS</p></lq>
+        <p>First make sure session created, when created you should:</p>
+        <codeblock xml:space="preserve">[self.chatSession.chat addChatStateDelegate:self];</codeblock>
+        <p>Then implement following delegate:</p>
+        <codeblock xml:space="preserve">BCChatStateDelegate</codeblock>
+        <ol>
+            <li><p>At this point we can display a message to the user, notifying his call is in
+                    waiting state.</p></li>
+        </ol>
+        <p><codeph>Waiting for an agent…</codeph></p>
+        <p>If all succeeded, user can start passing messages to a live agent. The users messages
+            will appear on the agent screen in the incoming message box.</p>
+        <lq><p>Notice: If agent answer timeout has been configured in the console, the users chat
+                may be rejected, in case the agent didn’t accept the chat within the time
+            limit.</p></lq>
+        <ol>
+            <li><p>In order to validate that the agent accepted the chat</p></li>
+        </ol>
+        <lq><p>Android</p></lq>
+        <p>you need to listen to <codeph>ChatListener.onChatUpdated</codeph> event. Once the
+                <codeph>Chat.answered</codeph> property is no longer <codeph>null</codeph>, it means
+            that the agent accepted the user chat.</p>
+        <lq><p>iOS</p></lq>
+        <p>Under <codeph>BCChatStateDelegate</codeph> you have a method:</p>
+        <codeblock xml:space="preserve">- (void)bcChatDidAccept:(id&lt;BCChat&gt;)chat</codeblock>
+        <ol>
+            <li><p>At this point the user can start the actual chat with the agent.</p></li>
+        </ol>
+        <p><b>For more documentation checkout our docs portal:</b></p>
+        <lq><p>Android</p></lq>
+        <p>https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_android_introduction.html</p>
+        <lq><p>iOS</p></lq>
+        <p>https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration.html</p>
+    </body>
+</topic>

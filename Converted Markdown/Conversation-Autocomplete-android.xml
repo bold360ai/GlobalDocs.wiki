@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="autocomplete-support">
+    <title>Autocomplete support</title>
+    <topic id="standalone-bot-autocomplete-component">
+        <title>Standalone Bot autocomplete component</title>
+        <body>
+            <p>The SDK provides a standalone bot autocomplete component,
+                    <codeph>BotAutocompleteFragment</codeph>. This component supports self state
+                restoring, like on rotation mode changes. Landscape mode is not supported for
+                autocompletion suggestions display. The suggestions to the text changes that were
+                done in <codeph>Lanscape mode</codeph> will be displayed once device is back on
+                    <codeph>Portrait mode</codeph>.</p>
+        </body>
+    </topic>
+    <topic id="setup">
+        <title>Setup</title>
+        <body/>
+        <topic id="create-autocomplete-parameters">
+            <title>Create autocomplete parameters</title>
+            <body>
+                <p><codeph>BotAutocompleteFragment</codeph> uses
+                        <codeph>BotCompletionViewModel</codeph> to get its parameters.
+                        <codeph>BotCompletionViewModel</codeph> should be obtained from
+                        <codeph>ViewModelProvider</codeph>, and customed as needed.</p>
+            </body>
+        </topic>
+        <topic id="obtaining-botcompletionviewmodel">
+            <title>Obtaining <codeph>BotCompletionViewModel</codeph></title>
+            <body>
+                <p>When obtaining the <codeph>BotCompletionViewModel</codeph>, use the containing
+                    activity as the source for the ViewModelProvider.</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">  // when fragment's parameters are filled by a fragment:
+  val botViewModel = ViewModelProviders.of(activity!!).
+                                get(BotCompletionViewModel::class.java)
+
+  // when fragment's parameters are filled by the activity:
+  val botViewModel = ViewModelProviders.of(this).
+                                get(BotCompletionViewModel::class.java)                                </codeblock>
+            </body>
+        </topic>
+        <topic id="setting-botcompletionviewmodel-values">
+            <title>Setting <codeph>BotCompletionViewModel</codeph> values</title>
+            <body>
+                <codeblock xml:space="preserve" outputclass="kotlin">
+val botViewModel = ...
+
+val account = BotAccount(...)
+botViewModel.botChat.account = account 
+// or set the botViewModel.botChat, if there's already an active instance 
+// botViewModel.botChat = myBotChatInstance</codeblock>
+            </body>
+        </topic>
+        <topic id="add-to-the-application">
+            <title>Add to the application</title>
+            <body>
+                <p>The <codeph>BotAutocompleteFragment</codeph> can be added to an activity or to
+                    another fragment as with a regular fragment.</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">fragmentManager.beginTransaction()
+            .add(R.id.root_layout, BotAutocompleteFragment()).commit()</codeblock>
+            </body>
+        </topic>
+        <topic id="optional---listening-to-events">
+            <title>Optional - Listening to events</title>
+            <body>
+                <p>Set observers on the events you would like to be notified of.</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">// obtaining the BotCompletionViewModel object
+val botViewModel =  ...
+
+// set observer for errors:
+botViewModel.onError.observe(this, Observer{ error -&gt;
+        error?.run { 
+            //do something
+        }
+    })
+
+// set observer for article selection from the suggestions:
+
+botViewModel.onSelection.observe(this, Observer { selection -&gt;
+        // a utility method "getArticle" is passed over Selection object
+        // BotAutocompleteFragment provides a "getArticle" method as well that can be used.
+        selection?.getArticle?.invoke(selection.articleId) { result -&gt;
+            result.error?.run { 
+                // handle error 
+            } ?: result.data?.run { 
+                // handle article
+            }
+        }
+    })
+
+// set observer for conversationId changes:
+botViewModel.onConversationIdUpdate.observe(this, Observer { id -&gt;
+        // do something
+    })
+    </codeblock>
+            </body>
+        </topic>
+        <topic id="optional---customize-appearance">
+            <title>Optional - Customize appearance</title>
+            <body>
+                <p>The component UI configuration defined by
+                        <codeph>AutocompleteViewUIConfig</codeph>. In order to change the config
+                    default properties values, create your own object and pass it on the
+                        <codeph>BotCompletionViewModel</codeph> (passed to the standalone).</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">val botViewModel = ViewModelProviders.of(...
+
+val customedUIConfig = ChatAutocompleteUIConfig(context).apply { 
+    // change properties values
+}
+
+botViewModel.uiConfig = customedUIConfig</codeblock>
+                <p><b>Tip</b> In order to preseve the conversation created on state restoring of the
+                    containing activity/fragment, do not override the BotAccount on the
+                        <codeph>BotCompletionViewModel</codeph> object if already exists.</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">val botViewModel = ViewModelProviders.of(activity!!).get(BotCompletionViewModel::class.java);
+        
+if (!botViewModel.botChat.hasSession) {
+    botViewModel.botChat.account = BotAccount(
+        "8bad6dea-8da4-4679-a23f-b10e62c84de8",
+        "jio",
+        "Staging_Updated",
+        "qa07"
+    )
+}</codeblock>
+            </body>
+        </topic>
+    </topic>
+    <topic id="in-chat-autocomplete">
+        <title>In Chat autocomplete</title>
+        <body>
+            <p>Chat SDK supports autocomplete for <codeph>bold ai</codeph> chats.<?linebreak?>While
+                user is typing a query to the bot agent, if feature is enabled, he will be presented
+                with suggested articles relevant to the typed content.</p>
+            <image href="./images/Android/chat-autocomplete.png" placement="break"/>
+        </body>
+        <topic id="how-to-enabledisable-chat-autocomplete-support">
+            <title>How to enable/disable chat autocomplete support</title>
+            <body/>
+            <topic id="enabledisable-on-bold360ai-console">
+                <title>Enable/Disable on "Bold360ai" console</title>
+                <body>
+                    <p>There are 2 ways to set the autocomplete feature status in the console:</p>
+                    <ol>
+                        <li><p><xref href="./images/Android/ai-console-account-settings.png"
+                                    format="png"><b>Set on account settings</b></xref></p></li>
+                        <li><p><xref href="./images/Android/ai-console-widget-settings.png"
+                                    format="png"><b>Set on widget settings</b></xref></p></li>
+                    </ol>
+                </body>
+            </topic>
+        </topic>
+        <topic id="enabledisable-on-client-side-settings">
+            <title>Enable/Disable on client side settings</title>
+            <body>
+                <p>Set the feature enable status on the <codeph>ConversationSettings</codeph> that
+                    can be provided to <codeph>ChatController.Builder</codeph>.</p>
+                <codeblock xml:space="preserve" outputclass="kotlin">  val settings = ConversationSettings().apply {
+      // ...
+      enableAutocompleteSupport(enable) // enable = true/false
+  }
+
+  val chatController = ChatController.Builder(context)  
+                        .conversationSettings(settings)                                                   
+                        .build(account, ...) 
+                        </codeblock>
+                <codeblock xml:space="preserve">## </codeblock>
+                <p><b>!! Notice:</b>
+                    <i>Client side settings overrides console settings.</i><?linebreak?>But, in case
+                    the autocomplete was enabled on the client side but disabled on the bold ai
+                    console, on the account settings, though the autocomplete is enabled and passes
+                    requests, no suggestions will be received nor displayed.<?linebreak?>##</p>
+            </body>
+        </topic>
+    </topic>
+    <topic id="how-to-configure">
+        <title>How to configure</title>
+        <body>
+            <p>Autocomplete configurations should be set by
+                    <codeph>ChatUIProvider.chatInputUIProvider.uiConfig</codeph></p>
+            <codeblock xml:space="preserve" outputclass="kotlin">val uiProvider = ChatUIProvider(context).apply { 
+            
+                    chatInputUIProvider.uiConfig.apply { 
+                        sendImage = ... // set send icon drawable
+                        
+                        popupBackground = // set suggestions window background
+                        
+                        inputStyleConfig = StyleConfig(...) // sets the text style for the input
+
+                        suggestionUIConfig.apply {
+                           
+                            rowStyleConfig = StyleConfig() // sets the text style for each suggestion in the autocomplete window
+                            
+                            // In case another view layout is needed instead of SDK provided:
+                            overrideFactory = object:CustomedAutocompleteUIConfig.SuggestionUIConfig.SuggestionFactory{
+                                override fun create(context: Context, parent: ViewGroup): View {
+                                    return TextView(context)
+                                }
+
+                                override fun update(view: View, text: Spannable?, style: StyleConfig?) {
+                                    
+                                }
+                            }
+                        }
+                    }
+                }
+
+ChatController.Builder(this).apply {
+    chatUIProvider(uiProvider)
+}</codeblock>
+        </body>
+    </topic>
+    <topic id="how-to-override">
+        <title>How to override</title>
+        <body>
+            <p>Autocomplete view can be replaced by user implementation.</p>
+            <codeblock xml:space="preserve" outputclass="kotlin">val uiProvider = ChatUIProvider(context).apply { 
+                    chatInputUIProvider.overrideFactory = 
+                        object : ChatInputUIProvider.ChatInputUIProviderFactory {
+                                override fun create(context: Context): ChatInputViewProvider {
+                                    return ... // return implementation here
+                                }
+                        }
+                 }       </codeblock>
+        </body>
+    </topic>
+</topic>
