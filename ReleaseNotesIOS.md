@@ -1,4 +1,4 @@
-### Version 3.4.8
+# Version 3.4.8
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
@@ -14,13 +14,13 @@ Use full implementation of `ChatElementDelegate` instead.
 > **Live Chat related:**
 - Chat availability check support.
 
-### Version 3.4.7
+# Version 3.4.7
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 * Support File Upload - Live Chat.
 
-### Version 3.4.0
+# Version 3.4.0
 
 Release date: April 28, 2019
 
@@ -29,7 +29,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 * Support History
 * Support restore chat
 
-### Version 3.3.9
+# Version 3.3.9
 
 Release date: April 17, 2019
 
@@ -38,7 +38,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 * Support all chat view controller attachments (modal, navigation, child vc...).
 * Framework stabilization.
 
-### Version 3.3.2
+# Version 3.3.2
 
 Release date: April 14, 2019
 
@@ -46,7 +46,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 * Icon Positioning
 
-### Version 3.3.1
+# Version 3.3.1
 
 Release date: March 31, 2019
 
@@ -59,7 +59,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 * Class name `AccountParams` was replaced by `BotAccount`.
 
-### Version 3.3.0
+# Version 3.3.0
 
 Release date: March 14, 2019
 
@@ -70,7 +70,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 * Native typing indication by design.
 * New default bot/ agent icons.
 
-### Version 3.2.1
+# Version 3.2.1
 
 Release date: February 14, 2019
 
@@ -80,7 +80,7 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 * Typing indication Support.
 * Minor search view input fixes.
 
-### Version 3.2.0
+# Version 3.2.0
 
 Release date: January 30, 2019
 
@@ -93,7 +93,7 @@ This release contains the following bold360ai iOS SDK Features:
 * Chat UI Customizations.
 * Start Directly with Live Agent (No Bot first).
 
-### Version 3.0.0
+# Version 3.0.0
 
 Release date: December 5, 2018
 

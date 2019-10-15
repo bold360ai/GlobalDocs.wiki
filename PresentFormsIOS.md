@@ -1,10 +1,8 @@
-> This article will help you to present your own implementations to chat forms.
-
-## Forms
-
+# Forms for iOS
+This article will help you to present your own implementations to chat forms.
 > Supported forms are: `preChat`, `postChat`, `unavailable`.
 
-### Custom Form Implementation
+## Custom Form Implementation
 
 1. Implement `ChatControllerDelegate`.
 

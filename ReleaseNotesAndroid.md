@@ -57,7 +57,7 @@ Once a Bot chat is escalated to a live Bold chat, the bot chat content is passed
   - double event raising on upload press
 
 ##
-#### SDK imports
+### SDK imports
 ```gradle
 implementation "com.bold360ai-sdk.core:sdkcore:3.4.0"
 implementation "com.bold360ai-sdk.core:accessibility:3.4.0"
