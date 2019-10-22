@@ -4,7 +4,7 @@
 
 * Java 8 or higher.
 * Gradle 5.1.1 or higher.
-* Android API 19 or higher.
+* Android API 16 or higher. <sub>**(since version 3.5.0**)</sub>
 * Android Studio.
 
 ## Setup
