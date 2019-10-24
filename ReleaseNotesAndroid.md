@@ -1,4 +1,40 @@
 
+# Version 3.5.0
+In this version:
+
+- **SDK supports API 16+**
+ ```diff
+ - Known issue:
+  Ticket form is not loaded properly on devices with API < 19
+```
+- **Fixes:**
+  - While on TalkBack mode, only items with action are described with "double tap to activate.." instruction.
+  ```diff
+  -Known issue:
+  While in `TalkBack` mode internal links are not being activated properly.
+  ```
+  - Improved Carousel items height calculation 
+
+  - Improved parssing of span tag with style attribute
+
+##
+### SDK imports
+```gradle
+implementation "com.bold360ai-sdk.core:sdkcore:3.5.0"
+implementation "com.bold360ai-sdk.core:accessibility:3.5.0"
+implementation "com.bold360ai-sdk.conversation:engine:3.5.0"
+implementation "com.bold360ai-sdk.conversation:chatintegration:3.5.0"
+implementation "com.bold360ai-sdk.conversation:ui:3.5.0"
+
+implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.50"
+implementation "com.google.code.gson:gson:2.8.5"
+implementation "android.arch.lifecycle:extensions:1.1.1"
+```
+
+
+---
+
+
 # Version 3.4.0
 In this version:
 
