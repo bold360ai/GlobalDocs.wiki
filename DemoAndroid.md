@@ -1,9 +1,9 @@
+# v3.3.2
+
 ```diff
-!Below Demo versions are not official.
+Below Demo versions are not official.
 Official version will be published on `Google Play`‎ soon.
 ```
-
-# v3.3.2
 
 **Supported:**
 

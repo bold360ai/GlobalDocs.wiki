@@ -1,4 +1,4 @@
-### iOS
+# iOS
 
 [Introduction](IntroductioniOS)
 
@@ -91,7 +91,7 @@
 
 ---
 
-### Android
+# Android
 
 [Introduction](IntroductionAndroid)
 

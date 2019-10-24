@@ -1,10 +1,10 @@
-> This article will help you to support file upload.
+# Enable file upload.
 
-### Enable file upload.
+This article will help you to support file upload.
 
-File transfer should be enabled on admin console.
+File transfer should be enabled in the admin console.
 
-### Checking Upload feature availability
+## Checking Upload feature availability
 
 To check if file upload enabled on admin console do as below.
 

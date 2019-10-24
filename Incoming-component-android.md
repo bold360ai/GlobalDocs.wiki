@@ -1,7 +1,6 @@
+# Incoming chat component
 
-## Incoming chat component
-
-### Readmore indication <sub><sup>(configurable only)</sub></sup>
+## Readmore indication <sub><sup>(configurable only)</sub></sup>
 - `readmore` indication view is configurable via `ReadmoreAdapter`, as follows:   
 
 ```kotlin
