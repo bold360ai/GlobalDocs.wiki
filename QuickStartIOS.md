@@ -116,9 +116,9 @@ extension ViewController: ChatControllerDelegate {
         print(error.localizedDescription)
     }
     
-    func shouldPresentChatViewController(_ viewController: UIViewController!) {
+    func shouldPresentChatViewController(_ viewController: UINavigationController!) {
         // 4. get chat view controller and show
-        self.navigationController?.pushViewController(viewController, animated: true)
+        self.navigationController?.present(viewController, animated: false, completion: nil)
     }
 }
 ```
