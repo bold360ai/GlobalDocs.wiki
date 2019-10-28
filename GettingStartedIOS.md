@@ -12,7 +12,12 @@ This article will help you get started with the development of bold360ai's SDK f
 ## Setup
 
 >Note: Using CocoaPods on an existing Xcode project will modify the project file, so you may want to make a backup before doing this.
-1. Create a file named `Podfile` in the root directory of your project
+1. Create a Podfile in the root directory of your project.
+
+```sh
+$ pod init
+```
+
 2. Add Official CocoaPods PodSpecs repository to your Podfile:
 
 ```ruby
