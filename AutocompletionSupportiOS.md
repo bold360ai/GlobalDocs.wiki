@@ -28,7 +28,6 @@ chatController.viewConfiguration.searchViewConfig.autoCompleteConfiguration?.tex
 ```
 ## Standalone Bot autocomplete component
 The SDK provides a standalone bot autocomplete component, `SearchViewController`.
-> This component supports self state restoring, like on rotation mode changes.
 ## How to use
 1. Override `prepare` to get `SearchViewController`.
 ```swift
