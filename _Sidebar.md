@@ -54,6 +54,10 @@
 			<a href="https://github.com/bold360ai/GlobalDocs/wiki/PersonalInformationiOS">
 			Personal Information</a>
 			</li>
+                        <li>
+	                <a href="https://github.com/bold360ai/GlobalDocs/wiki/AutocompletionSupportiOS">
+	                Autocompletion Support</a>
+	                </li>
 		<ul>
 	</details>
 	<li>
@@ -63,10 +67,6 @@
 	<li>
 	<a href="https://github.com/bold360ai/GlobalDocs/wiki/ErrorHandlingiOS">
 	Error Handling</a>
-	</li>
-        <li>
-	<a href="https://github.com/bold360ai/GlobalDocs/wiki/AutocompletionSupportiOS">
-	Autocompletion Support</a>
 	</li>
 	<li>
 	<a href="https://github.com/bold360ai/GlobalDocs/wiki/FileUploadiOS">
