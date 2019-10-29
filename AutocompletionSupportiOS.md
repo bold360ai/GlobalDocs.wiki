@@ -76,26 +76,21 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
     if segue.identifier == "Top" {
         controller.autoCompleteOnTop = true
     }
-    controller.delegate = self
+    controller.articlePickDelegate = self
     controller.account = self.account
     controller.view.layer.borderColor = UIColor.red.cgColor
     controller.view.layer.borderWidth = 2.0
 }
 ```
 ### Listening to events
-> Please implement `SearchViewControllerDelegate`.
+> Please implement `AutoCompletePickDelegate`.
 ```swift
-extension AutoCompleteViewController: SearchViewControllerDelegate {
-    func didSelectSuggestion(_ suggestion: [String : NSCopying]) {
+extension AutoCompleteViewController: AutoCompletePickDelegate {
+   func didSelectSuggestion(_ articleId: String, query: String) {     
     }
-    
-    func didSubmitText(_ text: String) {
+    func didFetchArticle(_ article: NRConversationalResponse) {     
     }
-    
-    func speechRecognitionDidFail(with status: NRSpeechRecognizerAuthorizationStatus) {
-    }
-    
-    func updateHeight(with diffHeight: CGFloat) {
+    func didFailToFetchAnArticleWithError(_ error: Error) {
     }
 }
 ```
