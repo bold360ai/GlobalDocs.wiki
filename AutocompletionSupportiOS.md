@@ -2,13 +2,6 @@
 Chat SDK supports autocomplete for `bold ai` chats.     
 While user is typing a query to the bot agent, if feature is enabled, he will be presented with suggested articles
 relevant to the typed content.
-
-### Optional - Customize appearance 
-The component UI configuration defined by `SearchViewConfiguration`.
-In order to change the config default properties values, create your own object and pass it on the `SearchViewController` (passed to the standalone).
-```swift
-chatController.viewConfiguration.searchViewConfig.autoCompleteConfiguration?.backgroundColor = UIColor.red
-```
 ## In Chat autocomplete  
 ![](./images/iOS/chat-autocomplete.png)
 ### How to enable/disable chat autocomplete support
