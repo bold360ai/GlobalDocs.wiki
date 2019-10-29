@@ -10,7 +10,7 @@ In order to change the config default properties values, create your own object 
 chatController.viewConfiguration.searchViewConfig.autoCompleteConfiguration?.backgroundColor = UIColor.red
 ```
 ## In Chat autocomplete  
-![](./images/Android/chat-autocomplete.png)
+![](./images/iOS/chat-autocomplete.png)
 ### How to enable/disable chat autocomplete support
 #### Enable/Disable on "Bold360ai" console   
   To set the autocomplete feature status in the console:
