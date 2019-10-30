@@ -1,3 +1,17 @@
+# Version 3.5.1
+
+This release contains the following bold360ai iOS SDK Features/ Fixes:
+
+> **New**
+- Support iOS 13.
+- Standalone autocomplete feature. 
+
+> **Bot Chat related**
+- Autocomplete is supported.
+
+> **Live Chat related:**
+- Bot conversation transcript is sent to live console.
+
 # Version 3.4.8
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
