@@ -87,11 +87,11 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 ```swift
 extension AutoCompleteViewController: AutoCompletePickDelegate {
    func didSelectSuggestion(_ articleId: String, query: String) {     
-    }
-    func didFetchArticle(_ article: NRConversationalResponse) {     
-    }
-    func didFailToFetchAnArticleWithError(_ error: Error) {
-    }
+   }
+   func didFetchArticle(_ article: NRConversationalResponse) {     
+   }
+   func didFailToFetchAnArticleWithError(_ error: Error) {
+   }
 }
 ```
 ## How to configure
