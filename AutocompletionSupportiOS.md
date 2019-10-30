@@ -63,7 +63,7 @@ controller.view.layer.borderWidth = 2.0
 ```
 5. Register to controller's delegate `AutoCompletePickDelegate`.
 ```swift
-controller. articlePickDelegate = self
+controller.articlePickDelegate = self
 ```
 > Note: at the end `prepare` method should look like below:
 ```swift
