@@ -97,4 +97,4 @@ account.info = ["department":"{DEPARTMENT_ID}","name": "{NAME}"]
  
 ### Code Sample
 
-[bold360ai forms samples](https://github.com/bold360ai/bold360ai-mobile-samples/tree/master/iOS/FormsBasicSample)
+[bold360ai forms samples](https://github.com/bold360ai/bold360-mobile-samples-ios/tree/master/iOS/FormsBasicSample)
