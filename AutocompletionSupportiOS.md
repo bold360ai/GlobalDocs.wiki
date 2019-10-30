@@ -19,7 +19,7 @@ chatController.viewConfiguration.searchViewConfig.autoCompleteConfiguration?.isE
 ##
 
 ### How to configure
-Autocomplete configurations should be set by `ChatController.ChatConfiguration.SearchViewConfiguration`
+Autocomplete configurations should be set by `ChatController.ChatConfiguration.SearchViewConfiguration.AutoCompleteConfiguration`
 ```swift
 chatController.viewConfiguration.searchViewConfig.textColor = UIColor.green
 chatController.viewConfiguration.searchViewConfig.font = UIFont(name: "Times New Roman", size: 50)
