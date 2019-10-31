@@ -117,8 +117,8 @@ extension ViewController: ChatControllerDelegate {
     }
     
     func shouldPresentChatViewController(_ viewController: UINavigationController!) {
-        // 4. get chat view controller and show
-        self.navigationController?.present(viewController, animated: false, completion: nil)
+        // 4. present modally chat view controller over your view controller. 
+       {YOUR_VIEW_CONTROLLER}.present(viewController, animated: false, completion: nil)
     }
 }
 ```
