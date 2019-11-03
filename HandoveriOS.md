@@ -19,10 +19,12 @@ class HandOverHandler: NSObject, ChatHandler {
     
     var chatHandlerProvider: ChatHandlerProvider!
     
+    // See 'File Upload' doc
     var isFileTransferEnabled: Bool {
         return false
     }
     
+    // See 'Autocompletion Support' doc
     var isAutocompleteEnabled: Bool {
         return false
     }
