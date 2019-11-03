@@ -37,7 +37,6 @@
 				<a href="https://github.com/bold360ai/GlobalDocs/wiki/HandoveriOS">
 				Handover Support</a>
 			</li>
-
                          <li>
 				<a href="https://github.com/bold360ai/GlobalDocs/wiki/MultiLanguageiOS">
 				Multiple Language</a>
