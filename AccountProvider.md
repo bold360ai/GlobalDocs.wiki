@@ -18,6 +18,10 @@ liveAccount.extraData.initial_question = "{INITIAL_QUESTION}"
 or
 liveAccount.extraData.setExtraParams(["first_name":"{FIRST_NAME}","address":"{ADDRESS}"])
 ```
+**Tip**
+For the setExtraParams() method:
+Existing keys values are being overided and new keys are created with the custom_ prefix
+ The default keys are listed in https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration_chat_session.html
 2. Set AccountProvider:
 ```swift
 chatController.accountProvider = self
