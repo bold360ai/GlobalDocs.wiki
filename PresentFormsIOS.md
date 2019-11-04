@@ -90,9 +90,14 @@ account.shouldDisablePreChat = skipPrechat.isOn
 When skipping prechat is used, you can provide some details regarding the account by using the accounts `extraData`
 
 ```swift
-account.info = ["department":"{DEPARTMENT_ID}","name": "{NAME}"]
+account.extraData.initial_question = "what is your favorite pet?"
 
+or
+
+account.extraData.setExtraParams(["department":"{DEPARTMENT_ID}","name": "{NAME}"])
 ```
+
+
 [see available fields here](https://developer.bold360.com/help/EN/Bold360API/Bold360API/c_bc_sdk_ios_core_integration_chat_session.html)
  
 ### Code Sample
