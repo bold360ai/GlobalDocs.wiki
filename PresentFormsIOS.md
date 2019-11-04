@@ -90,11 +90,12 @@ account.shouldDisablePreChat = skipPrechat.isOn
 When skipping prechat is used, you can provide some details regarding the account by using the accounts `extraData`
 
 ```swift
-account.extraData.initial_question = "what is your favorite pet?"
+account.extraData.name = "{NAME}"
+account.extraData.department = "{DEPARTMENT_ID}"
 
 or
 
-account.extraData.setExtraParams(["department":"{DEPARTMENT_ID}","name": "{NAME}"])
+account.extraData.setExtraParams(["department":"{DEPARTMENT_ID}","name": "{NAME}", "address": "{ADDRESS}"])
 ```
 
 
