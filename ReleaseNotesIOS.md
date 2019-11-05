@@ -2,6 +2,12 @@
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
+```diff
+! Breaking Changes
+
+Passing `LiveAccount` data is done using `account.extraData` instead of `account.info`
+```
+
 > **New**
 - Support iOS 13.
 - Standalone autocomplete feature. 
@@ -12,11 +18,6 @@ This release contains the following bold360ai iOS SDK Features/ Fixes:
 > **Live Chat related:**
 - Bot conversation transcript is sent to live console.
 
-```diff
-! Breaking Changes
-
-Passing LiveAccount data is done using account.extraData instead of account.info
-```
 # Version 3.4.8
 
 This release contains the following bold360ai iOS SDK Features/ Fixes:
