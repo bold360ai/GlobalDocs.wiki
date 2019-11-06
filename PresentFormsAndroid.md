@@ -1,9 +1,10 @@
 # Forms for Android
 This article will help you to present your own implementations to chat forms.
-> Supported forms are: `preChat`, `postChat`, `unavailable`.
+> Supported forms are: `PreChat`, `PostChat`, `Unavailable`.
 
 ## Using custom forms
-In order to change SDK provided implementation, or add implementations that are not available .  
+The SDK provides a default Bold Forms implementation, in order to change it please follow the next steps:
+
 1. Implement the `FormProvider` interface.    
 When a form should be displayed, the `presentForm` method will be called. 
    ```kotlin
