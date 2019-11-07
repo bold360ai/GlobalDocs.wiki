@@ -14,7 +14,7 @@ liveAccount = LiveAccount()
 ## To add account information
 1. Add data:
 ```swift
-liveAccount.extraData.initial_question = "{INITIAL_QUESTION}"
+liveAccount.extraData.initialQuestion = "{INITIAL_QUESTION}"
 or
 liveAccount.extraData.setExtraParams(["first_name":"{FIRST_NAME}","address":"{ADDRESS}"])
 ```
