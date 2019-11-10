@@ -138,7 +138,9 @@ relevant to the typed content.
 ##
 
 ### How to configure the Autocomplete Hint
- [**Set on widget settings**](./images/Android/ai-console-widget-settings.png)
+ [**Set on widget settings**](./images/Android/autocomplete-hint-config.png)
+ **NOTE:** If the SDK starts with Bold Account (without the ai), the hint would be taken from the String rescource with the ID: `R.String.type_message_here`
+ This String can be overridden by the hosting App.
 
 ### How to configure
 Autocomplete configurations should be set by `ChatUIProvider.chatInputUIProvider.uiConfig`
