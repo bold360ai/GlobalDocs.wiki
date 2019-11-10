@@ -137,6 +137,8 @@ relevant to the typed content.
     But, in case the autocomplete was enabled on the client side but disabled on the bold ai console, on the account settings, though the autocomplete is enabled and passes requests, no suggestions will be received nor displayed.   
 ##
 
+### How to configure the Autocomplete Hint
+ [**Set on widget settings**](./images/Android/ai-console-widget-settings.png)
 
 ### How to configure
 Autocomplete configurations should be set by `ChatUIProvider.chatInputUIProvider.uiConfig`
