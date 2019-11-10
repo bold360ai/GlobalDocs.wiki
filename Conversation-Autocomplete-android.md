@@ -132,10 +132,10 @@ relevant to the typed content.
                         .build(account, ...) 
                         
 ```
-    ## 
+## 
  **!! Notice:** _Client side settings overrides console settings._   
     But, in case the autocomplete was enabled on the client side but disabled on the bold ai console, on the account settings, though the autocomplete is enabled and passes requests, no suggestions will be received nor displayed.   
-    ##
+##
 
 
 ### How to configure
