@@ -137,9 +137,10 @@ relevant to the typed content.
     But, in case the autocomplete was enabled on the client side but disabled on the bold ai console, on the account settings, though the autocomplete is enabled and passes requests, no suggestions will be received nor displayed.   
 ##
 
-### How to configure the Autocomplete Hint
+### How to configure the Autocomplete Hin
  [**Set on widget settings**](./images/Android/autocomplete-hint-config.png)
- **NOTE:** If the SDK starts with Bold Account (without the ai), the hint would be taken from the String rescource with the ID: `R.String.type_message_here`
+
+ * **NOTE:** If the SDK starts with Bold Account (without the ai), the hint would be taken from the String rescource with the ID: `R.String.type_message_here`
  This String can be overridden by the hosting App.
 
 ### How to configure
