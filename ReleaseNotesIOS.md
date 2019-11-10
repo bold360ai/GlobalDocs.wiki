@@ -1,5 +1,12 @@
 # Version 3.5.4
 
+> **New**
+- Passing account data when escalating from botChat to liveAgent.
+- Predefined pre chat form with extra data.
+- Minor bug fixes.
+
+# Version 3.5.2
+
 This release contains the following bold360ai iOS SDK Features/ Fixes:
 
 ```diff
