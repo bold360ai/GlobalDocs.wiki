@@ -4,19 +4,20 @@
 Firstly register to `AccountProvider` 
 ```swift
 class BotDemoViewController: UIViewController, AccountProvider
-var liveAccount: LiveAccount!
+var accountExtraData: AccountExtraData!
 ```
-Then create LiveAccount:
+Then create AccountExtraData():
 ```swift
 // for example create live account.
-liveAccount = LiveAccount()
+chatController = ChatController(account: createAccount())
+accountExtraData = AccountExtraData()
 ```
 ## To add account information
 1. Add data:
 ```swift
-liveAccount.extraData.initialQuestion = "{INITIAL_QUESTION}"
+accountExtraData.initialQuestion = "{INITIAL_QUESTION}"
 or
-liveAccount.extraData.setExtraParams(["first_name":"{FIRST_NAME}","address":"{ADDRESS}"])
+accountExtraData.setExtraParams(["first_name":"{FIRST_NAME}","address":"{ADDRESS}"])
 ```
 **Tip**
 
