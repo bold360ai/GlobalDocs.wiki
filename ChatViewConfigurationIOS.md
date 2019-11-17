@@ -30,12 +30,12 @@ self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.bl
 
 1. Configure Chat Date Format
 
-<img align="right" src="images/iOS/date-format.jpeg" width="300" height="600">
-
 ```swift
 let dateFormatter = DateFormatter(),dateFormatter.dateFormat = "yyyy-MM-dd"
 chatController.viewConfiguration.incomingBotConfig.dateFormatter = dateFormatter
 ```
+
+<img src="images/iOS/date-format.jpeg" width="300" height="600">
 
 ----
 
@@ -46,6 +46,8 @@ let timeFormatter = DateFormatter()
 timeFormatter.dateFormat = "HH:mm:ss"
 chatController.viewConfiguration.incomingBotConfig.timeFormatter = timeFormatter
 ```
+
+<img src="images/iOS/time-format.jpeg" width="300" height="600">
 
 ### Set Custom Font
 
