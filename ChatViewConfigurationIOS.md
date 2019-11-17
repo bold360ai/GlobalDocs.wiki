@@ -28,7 +28,11 @@ self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.bl
 
 ----
 
-## Chat Date/ Time Format
+### Chat Element Date/ Time Format
+
+To update chat element Date/ Time please choose chat element and update configuration.
+
+>Note: Below sample changes only `incomingBotConfig` chat element.
 
 1. Configure Chat Date Format
 
