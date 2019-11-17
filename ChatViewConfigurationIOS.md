@@ -25,6 +25,24 @@ In following sample we will customize chat view.
 self.chatController.viewConfiguration.chatViewConfig.backgroundImage = UIImage(named: "ww_back_light")
 self.chatController.viewConfiguration.chatViewConfig.dateStampColor = UIColor.black
 ```
+### Set Chat Element Date Format
+
+To set chat element date format do following steps
+
+1. Choose the chat element type for example `IncomingBotConfiguration`.
+2. Set date format
+
+```swift
+let dateFormatter = DateFormatter()
+              dateFormatter.dateFormat = "yyyy-MM-dd"
+
+        chatController.viewConfiguration.incomingBotConfig.dateFormatter = dateFormatter
+        let timeFormatter = DateFormatter()
+        timeFormatter.dateFormat = "HH:mm:ss +zzzz"
+        chatController.viewConfiguration.incomingBotConfig.timeFormatter = timeFormatter
+```
+
+3. Do 1-2 steps for other chat element types.
 
 ### Set Custom Font
 
