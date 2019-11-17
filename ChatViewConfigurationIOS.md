@@ -34,12 +34,12 @@ To set chat element date format do following steps
 
 ```swift
 let dateFormatter = DateFormatter()
-              dateFormatter.dateFormat = "yyyy-MM-dd"
+      dateFormatter.dateFormat = "yyyy-MM-dd"
+chatController.viewConfiguration.incomingBotConfig.dateFormatter = dateFormatter
 
-        chatController.viewConfiguration.incomingBotConfig.dateFormatter = dateFormatter
-        let timeFormatter = DateFormatter()
-        timeFormatter.dateFormat = "HH:mm:ss +zzzz"
-        chatController.viewConfiguration.incomingBotConfig.timeFormatter = timeFormatter
+let timeFormatter = DateFormatter()
+timeFormatter.dateFormat = "HH:mm:ss +zzzz"
+chatController.viewConfiguration.incomingBotConfig.timeFormatter = timeFormatter
 ```
 
 3. Do 1-2 steps for other chat element types.
