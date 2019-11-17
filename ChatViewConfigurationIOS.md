@@ -35,7 +35,9 @@ Solarized dark             |  Solarized Ocean
 ```swift
 let dateFormatter = DateFormatter(),dateFormatter.dateFormat = "yyyy-MM-dd"
 chatController.viewConfiguration.incomingBotConfig.dateFormatter = dateFormatter
-``` |  <img src="images/iOS/date-format.jpeg" width="300" height="600">
+```  |  <img src="images/iOS/date-format.jpeg" width="300" height="600">
+
+ 
 
 2. Configure Chat Element Time Format
 
