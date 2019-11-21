@@ -9,7 +9,8 @@ placeholderConfig.text = "Placeholder text"
 placeholderConfig.textColor = UIColor.red
 placeholderConfig.font = UIFont(name: "Times New Roman", size: 20)
 placeholderConfig.backgroundColor = UIColor.likeGreen()
-chatController.viewConfiguration.searchViewConfig.placeholderConfiguration = placeholderConfig```
+chatController.viewConfiguration.searchViewConfig.placeholderConfiguration = placeholderConfig
+```
 
 ## 
  **!! Notice:** _Client side settings overrides console settings._   
