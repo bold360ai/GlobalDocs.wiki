@@ -57,13 +57,19 @@ ChatUIProvider(context).apply {
 }
 ```
 
-### Channel Icon
+### Channels
+Channels are escalation options that are configured at the Bold360ai console.
+At the SDK, the channels are aligned together with the quick options.
+And they dissapears after user selection.
 
+## How to configure
 The channels icons are configurable via the Bold360ai console:
 
 ![](images/Android/ai-console-channeling-icons.png)
 
-If no icon has been defined at the console, the SDK applies its own default icons from the next rescources:
+If no icon has been defined at the console, the SDK applies its own default icons.
+
+In order to change those defaults, override the next drawable rescources:
 
 - Phone : `R.drawable.call_channel`
 - Chat : `R.drawable.chat_channel`
