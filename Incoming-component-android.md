@@ -56,3 +56,15 @@ ChatUIProvider(context).apply {
                 }
 }
 ```
+
+### Channel Icon
+
+The channels icons are configurable via the Bold360ai console:
+
+![](images/Android/ai-console-channeling-icons.png)
+
+If no icon has been defined at the console, the SDK applies its own default icons from the next rescources:
+
+- Phone : `R.drawable.call_channel`
+- Chat : `R.drawable.chat_channel`
+- Ticket: `R.drawable.email_channel`
