@@ -19,7 +19,7 @@ ChatUIProvider(context).apply {
 ```
 - `readmore` indication text, is a string resource (`R.string.read_more`), and can be override by the integrating app.
 
-### Persistent options
+## Persistent options
 Incoming bot response can have persistent options. Those options will not dissappear after user selection.   
 #### How to customize
 This kind of incoming element can be customized by overriding default implementation of the PersistentOptionsUIProvider.
@@ -56,70 +56,64 @@ ChatUIProvider(context).apply {
 }
 ```
 
-### QuickOptions
+## QuickOptions
 
-Incoming bot response can have quick options. Those options will dissappear after user selection.
-Channels are escalation options that are configured at the Bold360ai console.
-At the SDK, the channels behavior is as the quick options and they are aligned together with them.
+Incoming bot response can have several options to the user to choose from. Those options are not constant and will dissappear after user action.
+
 
 #### How to customize
-This kind of incoming element can be customized by overriding default implementation of the QuickOptionUIProvider.
-
-The margins of the quick options can be configured by:
-
-- The margin between the options can be configured by `quickOptionsUIProvider.optionsMargin`
-- The start margin of the options can be configured by `quickOptionsUIProvider.startMargin`
-
-```kotlin
-uiProvider.chatElementsUIProvider
-    .incomingUIProvider.quickOptionsUIProvider.apply { 
-            optionsMargin = 20
-            startMargin = 20
-    }
-
-```
-
-- Options look can be customized by override as follows:
-
-```kotlin
-ChatUIProvider(context).apply {
-    
-    chatElementsUIProvider.incomingUIProvider.quickOptionsUIProvider.overrideFactory = 
-        object : QuickOptionUIProvider.QuickOptionsFactory {
-            override fun info(): ViewInfo {
-                 /* return your own ViewInfo object - 
-                                which defines the layout resource for the options */
+1. ##### Customization by override.   
+    Apply your own layout resource. 
+    ```kotlin
+    ChatUIProvider(context).apply {
+        
+        chatElementsUIProvider.incomingUIProvider.quickOptionsUIProvider.overrideFactory = 
+            object : QuickOptionUIProvider.QuickOptionsFactory {
+                override fun info(): ViewInfo {
+                    /* return your own ViewInfo object - 
+                                    which defines the layout resource for the options */
+                }
             }
+    ```
+2. ##### Customization by changing UI properties configuration.   
+    Currently there are 2 properties available in`QuickOptionsUIProvider`, `optionsMargin` and `startMargin`
+
+    ```kotlin
+    uiProvider.chatElementsUIProvider
+        .incomingUIProvider.quickOptionsUIProvider.apply { 
+                optionsMargin = 20
+                startMargin = 20
         }
-```
+    ```
 
 ### Channels
 
-Channels are user escalation actions that can be configured a the Bold360ai console.
-Channels can be presented at the Chat as part of the quick options (and there behavior is the same) or at the Article view.
+Channels are a sub type of QuickOptions. Channels are used for user escalation actions.   
+Channels may appear as response options or on article page.  
+Channels can be created on the [Bold360ai console](https://support.bold360.com/ai).
 
-The channels icons are configurable via the Bold360ai console:
+#### <U>Customizing channels icons</U>
+- #### By setting the icons via the Bold360ai console:
+    ![](images/Android/ai-console-channeling-icons.png)
 
-![](images/Android/ai-console-channeling-icons.png)
+- #### By overriding SDK default icons. 
+    
+   - By overriding the channels drawable rescources:
 
-If no icon has been defined at the console, the SDK applies its own default icons.
+        - Phone : `R.drawable.call_channel`
+        - Chat : `R.drawable.chat_channel`
+        - Ticket: `R.drawable.email_channel`
 
-In order to change those defaults, override the next drawable rescources:
+    - By overriding the icons generating method:
 
-- Phone : `R.drawable.call_channel`
-- Chat : `R.drawable.chat_channel`
-- Ticket: `R.drawable.email_channel`
+    ```kotlin
 
-- The function that returns the default icons `generateDefaultChannelImage` can also be overrided:
+    ChatUIProvider(context).apply {
 
-```kotlin
-
-ChatUIProvider(context).apply {
-
-    chatElementsUIProvider.incomingUIProvider.quickOptionsUIProvider.overrideFactory =
-        object : QuickOptionUIProvider.QuickOptionsFactory {
-            override fun generateDefaultChannelImage(context: Context, channelType: Int): Drawable? {
-                 /* This is the function that returns the default channel icons */
+        chatElementsUIProvider.incomingUIProvider.quickOptionsUIProvider.overrideFactory =
+            object : QuickOptionUIProvider.QuickOptionsFactory {
+                override fun generateDefaultChannelImage(context: Context, channelType: Int): Drawable? {
+                    /* This is the function that returns the default channel icons */
+                }
             }
-        }
-```
+    ```
