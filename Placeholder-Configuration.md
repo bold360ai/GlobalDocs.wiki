@@ -15,4 +15,5 @@ chatController.viewConfiguration.searchViewConfig.placeholderConfiguration = pla
 ## 
  **!! Notice:** _Client side settings overrides console settings._   
    To configure console settings:
+![](./images/iOS/searchView-placeholder-configuration.png)
 ##
