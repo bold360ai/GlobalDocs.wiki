@@ -2,7 +2,11 @@
 
 This article will help you to support file upload.
 
-File transfer should be enabled in the admin console.
+## Enable file transfer in the admin console
+
+1. Open [https://admin.bold360.com/](https://admin.bold360.com/) and log in.
+2. Go to CHANNELS -> Chat -> Chat Windows -> Choose relevant window -> File Transfer section.
+3. Check `Enable` and choose: `Agent to customer` , `Customer to agent`.
 
 ## Checking Upload feature availability
 
