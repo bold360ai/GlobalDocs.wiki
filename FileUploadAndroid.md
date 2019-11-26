@@ -40,6 +40,8 @@ The Upload results would be passed through the callback
     val fileInfo = FileUploadInfo()
     // OR
     val fileInfo = FileUploadInfo(bytes:ByteArray)
+    // OR
+    val fileInfo = chosenFileUri.toFileUploadInfo(this, fileSizeLimit)
 
     fileInfo.apply{
         type = ... // as defined in @FileType
