@@ -21,7 +21,7 @@ To do that, disable the display of the SDK trriger at the conversation settings.
 ```kotlin
      val settings = ConversationSettings().apply {
             ...
-            displayUploadIndication(true)
+            displayUploadIndication(false)
             ...
      }
 
