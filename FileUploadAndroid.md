@@ -7,16 +7,15 @@ The SDK provides an upload mechanism, but enables you to use your own mechanism.
 ## 1.  Define your file upload trigger
 
 - **Use SDK trigger.**  
-The SDK provides an upload trigger which will be positioned inside the input field. Trigger icon can be changed via ui provider configuration.
+The SDK provides an upload trigger which will be positioned inside the input field.    
+  - Trigger icon can be changed via ui provider configuration.
 
-Kotlin:
+    ```kotlin
+      uiProvider.chatInputUIProvider.uiConfig.uploadImage(...)
+    ```
 
-```kotlin
-    uiProvider.chatInputUIProvider.uiConfig.uploadImage(...)
-```
-
-- **Use your own trigger.**
-To do that, disable the display of the SDK trriger at the conversation settings. <sub>(By default set to `true`)</sub>
+- **Use your own trigger.**   
+  - Disable the display of the SDKs default trigger at the conversation settings. <sub>(By default set to `true`)</sub>
 
 ```kotlin
      val settings = ConversationSettings().apply {
@@ -32,43 +31,39 @@ To do that, disable the display of the SDK trriger at the conversation settings.
     }
 ```
 
-> Note: Insure that the upload is enabled at the Bold Console as explained
-[here](#Bold-Console-configuration)
+
 
 ## 2. Define your file upload mechanisem
 
 ### Use the SDK's file uploader
 
-In order to upload the user's selected file, use `chatController.uploadFile`.
+- In order to upload the user's selected file, use `chatController.uploadFile`.   
+  A `FileUploadInfo` object, should be created for every selected file.
 
-Upload indication will be added to the chat automatically.
+    ```kotlin
+        //... user selected the file to upload
+        val fileInfo = FileUploadInfo()
+        // OR
+        val fileInfo = FileUploadInfo(bytes:ByteArray)
+        // OR
+        val fileInfo = chosenFileUri.toFileUploadInfo(this, fileSizeLimit)
 
-A `FileUploadInfo` object, should be created for every selected file.
-The Upload results would be passed through the callback
-
-```kotlin
-    //... user selected the file to upload
-    val fileInfo = FileUploadInfo()
-    // OR
-    val fileInfo = FileUploadInfo(bytes:ByteArray)
-    // OR
-    val fileInfo = chosenFileUri.toFileUploadInfo(this, fileSizeLimit)
-
-    fileInfo.apply{
-        type = ... // as defined in @FileType
-        name = ... // can differ from the actual file name
-        filePath = ... // actual selected file path
-        content = file.readBytes()... // if was not provided on the constructor
-    }
-
-    chatController.uploadFile(fileInfo) { uploadResults ->
-        //.... got UploadResults and do whatever
-        uploadsResults.error?.run{
-            Log.e(TAG, "Got an error on ${uploadResults.data.name} file upload: ${uploadsResults.error}")
-            ...
+        fileInfo.apply{
+            type = ... // as defined in @FileType
+            name = ... // can differ from the actual file name
+            filePath = ... // actual selected file path
+            content = file.readBytes()... // if was not provided on the constructor
         }
-    }
-```
+
+        chatController.uploadFile(fileInfo) { uploadResults ->
+            //.... got UploadResults and do whatever
+            uploadsResults.error?.run{
+                Log.e(TAG, "Got an error on ${uploadResults.data.name} file upload: ${uploadsResults.error}")
+                ...
+            }
+        }
+    ```
+- The Upload results are passed over the provided callback.
 
 ### Use your own file uploader
 
@@ -91,12 +86,13 @@ When user selects the file to upload use your uploader to upload the selected fi
 ## Extra
 
 ### Checking Upload feature availability
+- Insure that the upload is enabled at the Bold Console as explained [here](#Bold-Console-configuration)
+- Check if the file upload feature is available for the current scope.
 
-In order to check if the file upload feature is available for the current scope, use `chatController.isEnable(ChatFeatures)` method.
+    ```kotlin
+    chatController.isEnabled(ChatFeatures.FileUpload);
+    ```
 
-```kotlin
-chatController.isEnabled(ChatFeatures.FileUpload);
-```
 
 ### Listening to upload notifications
 
@@ -139,66 +135,45 @@ chatController.subscribeNotifications(notifiableImpl:Notifiable,
 
 #### Uploads progress indication
 
-- <u>**Using SDK provided progress indication**</u> - enables customizations of bar location and other visual properties, as declared in `UploadsCmpAdapter` interface.
+- <u>**Using SDK provided progress indication**</u>    
+Enables customizations of bar location and other visual properties, as declared in `UploadsCmpAdapter` interface.
 
-```kotlin
-        // display uploads summary bar as floating component which also displays
-        // notifications of start and stop of uploads
-        chatUIProvider.uploadsCmpUIProvider.configure = { adapter:UploadsCmpAdapter->
-            adapter.apply{
-                gravity(Gravity.CENTER);
-                layoutGravity(Gravity.TOP);
-                isFloating  = true;
-                showNotifications = true;
-                notificationsGravity(Gravity.END);
-                notificationsTextStyle(StyleConfig(14, context.resources.getColor(R.color.colorTextLight)))
-            }
-            adapter
+    ```kotlin
+    // display uploads summary bar as floating component which also displays
+    // notifications of start and stop of uploads
+    chatUIProvider.uploadsCmpUIProvider.configure = { adapter:UploadsCmpAdapter->
+        adapter.apply {
+            ...            
         }
-```
+    }
+    ```
 
-- <u>**Using overriding customed component**</u> - One can create a customed uploads progress component and display it while uploads progress.
+- <u>**Using overriding customed component**</u>   
+One can create a customed uploads progress component and display it while uploads progress.
 
-```kotlin
-        chatUIProvider.uploadsCmpUIProvider.overrideFactory =
-                object: UploadsbarCmpUIProvider.UploadFactory {
-                    override fun create(context: Context): UploadsCmpAdapter {
-                        val myComponent = .... // create customed component
-                        return myComponent
-                    }
+    ```kotlin
+    chatUIProvider.uploadsCmpUIProvider.overrideFactory =
+            object: UploadsbarCmpUIProvider.UploadFactory {
+                override fun create(context: Context): UploadsCmpAdapter {
+                    return .... // create customed component
                 }
-```
+            }
+    ```
+      
+    - In order to notify the SDK that the component done with the uploads display and should be removed, pass `CmpEvent` to the `ChatController`:
 
-In order to notify the SDK that the component done with the uploads display and should be removed, pass `CmpEvent` to the `ChatController`:
-
-```kotlin
+        ```kotlin
         chatController.handleEvent(CmpEvent.EventName,
-                            CmpEvent(ComponentType.UploadsStripCmp,
-                                        CmpEvent.Idle))
-```
-
-If configurations were defined in `UploadsbarCmpUIProvider` if the customed view implements the `UploadsCmpAdapter` methods, its UI will be configured accordingly.
+                        CmpEvent(ComponentType.UploadsStripCmp, CmpEvent.Idle))
+        ```
+    - uploadsCmpUIProvider.configure settings will apply to your customed component as well.
 
 #### Upload outgoing bubble
 
-- <u>**File type images**</u> can be changed by supplying new drawable resources in app resources with the following ids: picture_ico,       default_ico, excel_ico, archive_ico.
+- <u>**File type images**</u>   
+Icons can be override by providing new drawable resources in app resources with the following ids: _picture_ico, default_ico, excel_ico, archive_ico._
 
-- <u>**bubble can be configured**</u> as with other chat bubbles, by overriding the default configure method on `UploadElementUIProvider`
-
-```kotlin
-        ChatUIProvider.chatElementsUIProvider.uploadUIProvider.configure = { adapter ->
-
-            adapter.apply {
-                setBackground(new ColorDrawable(Color.RED));
-                setTextStyle(new StyleConfig(18, Color.GREEN,
-                            getTypeface(getContext(), "great_vibes.otf")));
-                setLinkTextColor(Color.GREEN);
-                ...
-
-                adapter
-            }
-        }  
-```
+##
 
 ## Bold Console configuration
 
