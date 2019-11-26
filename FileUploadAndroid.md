@@ -9,20 +9,31 @@ The SDK provides an upload mechanism, but enables you to use your own mechanism.
 - **Use SDK trigger.**  
 The SDK provides an upload trigger which will be positioned inside the input field. Trigger icon can be changed via ui provider configuration.
 
-```java
-    uiProvider.getChatInputUIProvider().getUiConfig().setUploadImage(...)
+Kotlin:
+
+```kotlin
+    uiProvider.chatInputUIProvider.uiConfig.uploadImage(...)
 ```
 
 - **Use your own trigger.**
 To do that, disable the display of the SDK trriger at the conversation settings. <sub>(By default set to `true`)</sub>
 
-```java
-    displayUploadIndication(false)
+```kotlin
+     val settings = ConversationSettings().apply {
+            ...
+            displayUploadIndication(true)
+            ...
+     }
+
+    val chatController = ChatController.Builder(this).apply {
+            ...
+            conversationSettings(settings)
+            ...
+    }
 ```
 
 > Note: Insure that the upload is enabled at the Bold Console as explained
 [here](#Bold-Console-configuration)
-
 
 ## 2. Define your file upload mechanisem
 
