@@ -63,7 +63,7 @@
 			Personal Information</a>
 			</li>
                         <li>
-	                <a href="https://github.com/bold360ai/GlobalDocs/wiki/AutocompletionSupportiOS">
+	                <a href="https://github.com/bold360ai/GlobalDocs/wiki/Autocompletion-Support-iOS">
 	                Autocompletion Support</a>
 	                </li>
 		<ul>
