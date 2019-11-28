@@ -1,3 +1,11 @@
+# Version 3.5.5
+
+> **New**
+- Chat bar attachment (Agent information & End chat button).
+- Event tracker attachment.
+- Search view place holder attachment.
+- Minor file upload bug fixes.
+
 # Version 3.5.4
 
 > **New**
