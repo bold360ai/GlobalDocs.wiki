@@ -55,7 +55,7 @@ func didUpdateState(_ event: ChatStateEvent!) {
 
 ## 3. Handle File Upload Button Tap
 
-Once button tapped, ad file selection view.
+Once button tapped, add file selection view.
 
 ## 4. Once file was picked create upload request.
 
