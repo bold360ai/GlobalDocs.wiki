@@ -13,6 +13,11 @@ In this version:
 - Channels icons as configured in bold360ai console
 - Hint text for input field as configured in bold360ai console
 
+## Breaking Changes
+- StatementScope.isLive is no longer a function, but a property.
+- ErrorCodes relocated to package "com.integration.core.annotations"
+
+
 ##
 ### SDK imports
 ```gradle
