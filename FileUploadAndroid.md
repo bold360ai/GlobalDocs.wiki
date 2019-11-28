@@ -1,98 +1,93 @@
 # Add File Upload support
 
-This article will help you to configure your disired file upload mechanism.
+The SDK provides an upload mechanism, but enables you to use your own.   
+So, how to integrate upload functionality to your chat:
 
-The SDK provides an upload mechanism, but enables you to use your own mechanism.
+## 1.  Define your file upload trigger   
+The UI component the user will use to trigger the upload. 
 
-## 1.  Define your file upload trigger
+- ### Use SDK provided trigger   
+  The SDK provides an upload trigger (attach icon) which will be positioned inside the input field.  In order to be notified when the user had activated the trigger in order to do some uploads, you need to implement `onUploadFileRequest` in `ChatEventListener`.
+  ```kotlin
+    override fun onUploadFileRequest(){
+        // user wants to upload content to the agent
+    }
+  ```
 
-- **Use SDK trigger.**  
-The SDK provides an upload trigger which will be positioned inside the input field.    
-  - Trigger icon can be changed via ui provider configuration.
+  - #### Customize upload icon: 
+    via `ChatInputUIProvider` config object.
 
     ```kotlin
-      uiProvider.chatInputUIProvider.uiConfig.uploadImage(...)
-    ```
-
-- **Use your own trigger.**   
-  - Disable the display of the SDKs default trigger at the conversation settings. <sub>(By default set to `true`)</sub>
-
-```kotlin
-     val settings = ConversationSettings().apply {
-            ...
-            displayUploadIndication(false)
-            ...
-     }
-
     val chatController = ChatController.Builder(this).apply {
-            ...
-            conversationSettings(settings)
-            ...
+        ...
+        chatUIProvider(ChatUIProvider().apply{
+            chatInputUIProvider.uiConfig.uploadImage(...)
+        })
+        ...
     }
-```
-
-
-
-## 2. Define your file upload mechanisem
-
-### Use the SDK's file uploader
-
-- In order to upload the user's selected file, use `chatController.uploadFile`.   
-  A `FileUploadInfo` object, should be created for every selected file.
-
-    ```kotlin
-        //... user selected the file to upload
-        val fileInfo = FileUploadInfo()
-        // OR
-        val fileInfo = FileUploadInfo(bytes:ByteArray)
-        // OR
-        val fileInfo = chosenFileUri.toFileUploadInfo(this, fileSizeLimit)
-
-        fileInfo.apply{
-            type = ... // as defined in @FileType
-            name = ... // can differ from the actual file name
-            filePath = ... // actual selected file path
-            content = file.readBytes()... // if was not provided on the constructor
-        }
-
-        chatController.uploadFile(fileInfo) { uploadResults ->
-            //.... got UploadResults and do whatever
-            uploadsResults.error?.run{
-                Log.e(TAG, "Got an error on ${uploadResults.data.name} file upload: ${uploadsResults.error}")
-                ...
-            }
-        }
     ```
-- The Upload results are passed over the provided callback.
 
-### Use your own file uploader
-
-When user selects the file to upload use your uploader to upload the selected file.
-
-**In order to have the upload indication in the chat after the upload has been completed, you should pass event to the `chatController` with the upload results.**
-
-```kotlin
-    //... user selected the file to upload
-
-    MyUploader.uploadFile(...){
-        //.... do upload stuff
-
-        // pass results to the SDK
-        val uploadResults = UploadResults(FileUploadInfo?, NRError?)
-        chatController.handleEvent(Upload, new UploadEvent(uploadResult));
-    }
-```
-
-## Extra
-
-### Checking Upload feature availability
-- Insure that the upload is enabled at the Bold Console as explained [here](#Bold-Console-configuration)
-- Check if the file upload feature is available for the current scope.
-
+- #### Use your own trigger   
+  - Apply your own upload UI component.   
+    Insure that upload feature is enabled, before you display the UI to the user:
     ```kotlin
     chatController.isEnabled(ChatFeatures.FileUpload);
     ```
+    > Learn how to enable/disable file transfer on admin console [here](./images/Android/ai-console-upload.png)
+  - Hide the SDKs upload icon:
 
+    ```kotlin
+    val chatController = ChatController.Builder(this).apply {
+        ...
+        chatUIProvider(ChatUIProvider().apply{
+            chatInputUIProvider.uiConfig.showUpload = false
+        })
+        ...
+    }
+    ```
+
+
+## 2. Choose an upload provider
+
+- ### Use SDK's provided uploader
+    Create a `FileUploadInfo` object, and pass it to `chatController.uploadFile` to start an upload.
+
+    ```kotlin
+    //... user selected the file to upload
+    val uploadInfo = FileUploadInfo().apply{
+        type = ... // as defined in @FileType
+        name = ... // can differ from the actual file name
+        filePath = ... // actual selected file path
+        content = file.readBytes()... // if was not provided on the constructor
+    }
+
+    chatController.uploadFile(uploadInfo) { uploadResults ->
+        //.... got UploadResults and do whatever
+        uploadsResults.error?.run{
+            Log.e(TAG, "Got an error on ${uploadResults.data.name} 
+                                file upload: ${uploadsResults.error}")
+            ...
+        }
+    }
+    ```
+    Upload results are passed over the provided callback.
+
+- ### Use your own uploader
+
+    - When user triggers an upload and chooses the content to be uploaded, upload that content with your uploader.
+    - Pass an UploadEvent to the `chatController` with the upload results, in order to have the upload bubble in the chat.
+
+      ```kotlin
+      MyUploader.upload(...){
+          //.... do upload stuff
+
+          // pass results to the SDK
+          val uploadResults = UploadResults(FileUploadInfo?, NRError?)
+          chatController.handleEvent(Upload, new UploadEvent(uploadResult));
+      }
+      ```
+
+## Extra
 
 ### Listening to upload notifications
 
@@ -133,32 +128,31 @@ chatController.subscribeNotifications(notifiableImpl:Notifiable,
 
 ### Customizations
 
-#### Uploads progress indication
+- #### Customizing uploads progress indication
+   The SDK provides uploads propress indication bar   
 
-- <u>**Using SDK provided progress indication**</u>    
-Enables customizations of bar location and other visual properties, as declared in `UploadsCmpAdapter` interface.
+  <img alt='uploads bar' src='images/Android/uploads_bar_1.png' width=50% style="margin:16px"/>
 
-    ```kotlin
-    // display uploads summary bar as floating component which also displays
-    // notifications of start and stop of uploads
-    chatUIProvider.uploadsCmpUIProvider.configure = { adapter:UploadsCmpAdapter->
-        adapter.apply {
-            ...            
+    - The uploads bar can customized via `ChatUIProvider.uploadsCmpUIProvider.configure`.
+
+        ```kotlin
+        // display uploads summary bar as floating component 
+        chatUIProvider.uploadsCmpUIProvider.configure = { adapter:UploadsCmpAdapter->
+            adapter.apply {
+                ...            
+            }
         }
-    }
-    ```
+        ```
 
-- <u>**Using overriding customed component**</u>   
-One can create a customed uploads progress component and display it while uploads progress.
-
-    ```kotlin
-    chatUIProvider.uploadsCmpUIProvider.overrideFactory =
+    - The uploads bar can be overrided with your own implementation, via `ChatUIProvider.uploadsCmpUIProvider.overrideFactory`   
+      ```kotlin
+      chatUIProvider.uploadsCmpUIProvider.overrideFactory =
             object: UploadsbarCmpUIProvider.UploadFactory {
                 override fun create(context: Context): UploadsCmpAdapter {
                     return .... // create customed component
                 }
             }
-    ```
+      ```
       
     - In order to notify the SDK that the component done with the uploads display and should be removed, pass `CmpEvent` to the `ChatController`:
 
@@ -166,17 +160,12 @@ One can create a customed uploads progress component and display it while upload
         chatController.handleEvent(CmpEvent.EventName,
                         CmpEvent(ComponentType.UploadsStripCmp, CmpEvent.Idle))
         ```
-    - uploadsCmpUIProvider.configure settings will apply to your customed component as well.
+      > Customizations that were configured with `UploadsCmpUIProvider.configure` will be applied on your customed component as well.
 
-#### Upload outgoing bubble
+- #### Customizing upload outgoing bubble
+  Same as regular [outgoing bubble customizations](./ChatCustomizationsAndroid).
 
-- <u>**File type images**</u>   
-Icons can be override by providing new drawable resources in app resources with the following ids: _picture_ico, default_ico, excel_ico, archive_ico._
-
-##
-
-## Bold Console configuration
-
-In order to enable the Mobile SDK file upload feature, the Bold administrator must enable it for the current department's Chat Window as follows:
-
-![](./images/Android/ai-console-upload.png)
+  - ##### Customizing upload content type images
+    Provided icons can be override by appying new drawables resources in the app resources with matching reasources ids.   
+    > picture_ico, default_ico, excel_ico, archive_ico
+---

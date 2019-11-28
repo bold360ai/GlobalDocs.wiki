@@ -75,22 +75,22 @@ Incoming bot response can have several options to the user to choose from. Those
                 }
             }
     ```
-2. ##### Customization by changing UI properties configuration.   
-    Currently there are 2 properties available in`QuickOptionsUIProvider`, `optionsMargin` and `startMargin`
+2. ##### Customization by properties change on `QuickOptionsUIProvider`.   
+    
 
     ```kotlin
     uiProvider.chatElementsUIProvider
         .incomingUIProvider.quickOptionsUIProvider.apply { 
-                optionsMargin = 20
-                startMargin = 20
+                optionsMargin = xxx // dp value
+                startMargin = xxx // dp value
         }
     ```
 
 ### Channels
 
-Channels are a sub type of QuickOptions. Channels are used for user escalation actions.   
-Channels may appear as response options or on article page.  
-Channels can be created on the [Bold360ai console](https://support.bold360.com/ai).
+- Channels are a sub type of QuickOptions. Channels are used for user escalation actions.   
+- Channels may appear as response options or on article page.  
+- Channels can be created on the [Bold360ai console](https://support.bold360.com/ai).
 
 #### <U>Customizing channels icons</U>
 - #### By setting the icons via the Bold360ai console:
@@ -106,14 +106,12 @@ Channels can be created on the [Bold360ai console](https://support.bold360.com/a
 
     - By overriding the icons generating method:
 
-    ```kotlin
-
-    ChatUIProvider(context).apply {
-
+      ```kotlin
+      ChatUIProvider(context).apply {
         chatElementsUIProvider.incomingUIProvider.quickOptionsUIProvider.overrideFactory =
             object : QuickOptionUIProvider.QuickOptionsFactory {
                 override fun generateDefaultChannelImage(context: Context, channelType: Int): Drawable? {
-                    /* This is the function that returns the default channel icons */
+                    // return drawable according to channelType
                 }
             }
-    ```
+      ```
