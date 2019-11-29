@@ -11,7 +11,7 @@ In this version:
 
 ## Fixes
   - Fixed an issue that disabled the upload feature when the upload icon is configured as hidden.
-
+  - 
 ## Breaking Changes
 - StatementScope.isLive is no longer a function, but a property
 - ErrorCodes are now located in `com.integration.core.annotations`

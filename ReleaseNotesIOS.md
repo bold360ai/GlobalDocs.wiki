@@ -4,7 +4,7 @@
 - **Agent information** and **End chat** are now added to the chat bar attachment
 - **Event tracker** attachment is now available.
 - A place holder for the  upcoming **Search view** feature
-- Minor file upload bug fixes.
+- Minor bug fixes.
 
 # Version 3.5.4
 
