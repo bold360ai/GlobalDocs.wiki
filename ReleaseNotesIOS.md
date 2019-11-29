@@ -1,16 +1,16 @@
 # Version 3.5.5
 
-> **New**
-- Chat bar attachment (Agent information & End chat button).
-- Event tracker attachment.
-- Search view place holder attachment.
+## General improvements
+- **Agent information** and **End chat** are now added to the chat bar attachment
+- **Event tracker** attachment is now available.
+- A place holder for the  upcoming **Search view** feature
 - Minor file upload bug fixes.
 
 # Version 3.5.4
 
-> **New**
-- Passing account data when escalating from botChat to liveAgent.
-- Predefined pre chat form with extra data.
+## General Improvements
+- Account data is now passed when escalating a case from a bot to a live agent
+- The prechat form now contains extra data.
 - Minor bug fixes.
 
 # Version 3.5.2

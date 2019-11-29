@@ -3,19 +3,18 @@
 In this version:
 
 ## Bold live chat related
-- **Postchat form, SDKs implementation**
- 
-- **Fixes:**
-  - Upload feature became disabled when upload icon configured as hidden.
-    > Important: Upload image visibility configuration chage
+- The SDK can now be used to configure a postchat form
 
 ## Bot ai chat related
-- Channels icons as configured in bold360ai console
-- Hint text for input field as configured in bold360ai console
+- Channel icons now look the same as the Bold360ai console
+- Tool tips are now configured for input fields
+
+## Fixes
+  - Fixed an issue that disabled the upload feature when the upload icon is configured as hidden.
 
 ## Breaking Changes
-- StatementScope.isLive is no longer a function, but a property.
-- ErrorCodes relocated to package "com.integration.core.annotations"
+- StatementScope.isLive is no longer a function, but a property
+- ErrorCodes are now located in `com.integration.core.annotations`
 
 
 ##
