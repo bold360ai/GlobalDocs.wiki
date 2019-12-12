@@ -11,16 +11,16 @@ account.apiKey = < API_KEY >
 
 2. Add .supportCenter to your faq configurations:
 ```swift
- NanoRep.shared()?.prepare(with: account)
-            NanoRep.shared()?.fetchConfiguration = { (configuration: NRConfiguration?, error: Error?) -> Void in
-                guard let config = configuration else {
-                    print(error.debugDescription)
-                    return
-                }
-                config.faqPresentationType = .supportCenter
-                DispatchQueue.main.async {
-                    let widgetViewController = NRWidgetViewController()
-                    self.navigationController?.pushViewController(widgetViewController, animated: true)
-                }
-            }
+NanoRep.shared()?.prepare(with: account)
+NanoRep.shared()?.fetchConfiguration = { (configuration: NRConfiguration?, error: Error?) -> Void in
+  guard let config = configuration else {
+    print(error.debugDescription)
+    return
+  }
+  config.faqPresentationType = .supportCenter
+  DispatchQueue.main.async {
+    let widgetViewController = NRWidgetViewController()
+    self.navigationController?.pushViewController(widgetViewController, animated: true)
+  }
+}
 ```
