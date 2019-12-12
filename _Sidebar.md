@@ -92,6 +92,10 @@
 	<a href="https://github.com/bold360ai/GlobalDocs/wiki/Continuity-Support-iOS">
 	Continuity Support</a>
 	</li>
+	<li>
+	<a href="https://github.com/bold360ai/GlobalDocs/wiki/Support-Center">
+	Support Center</a>
+	</li>
 	<br>
 	<ul>
 	</details>
