@@ -4,8 +4,8 @@ This article will help you to add Support Center variation to your project.
 1. Configure apiKey for your account:
 ```swift
 let account = BotAccount()
-account.account = <ACCOUNT>
-account.knowledgeBase = <KNOWLEDGE_BASE>
+account.account = < ACCOUNT >
+account.knowledgeBase = < KNOWLEDGE_BASE >
 account.apiKey = < API_KEY >
 ```
 
