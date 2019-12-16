@@ -1,3 +1,17 @@
+# Version 3.5.7
+
+> **New**
+
+- Continuity bug fixes.
+
+# Version 3.5.6
+
+> **New**
+
+- Supporting post chat.
+- Search view improvement.
+
+
 # Version 3.5.5
 
 > **New**
