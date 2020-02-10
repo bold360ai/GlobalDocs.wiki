@@ -101,7 +101,7 @@
 	</details>
 <br>
 
-[Samples](https://github.com/bold360ai/bold360ai-mobile-samples)
+[Samples](https://github.com/bold360ai/bold360-mobile-samples-ios)
 
 [Release Notes](ReleaseNotesIOS)
 
